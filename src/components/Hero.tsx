@@ -17,11 +17,13 @@ export default function Hero() {
           <div className="hero-copy">
             <h1 className="hero-title" id="hero-title">
               <span className="title-line">
-                <span className="word">FAHAM</span>
+                <span className="word">
+                  FAH<span className="thin">A</span>M
+                </span>
               </span>
               <span className="title-line">
                 <span className="word">
-                  FAH<span className="thin">IM</span>
+                  FAH<span className="thin">I</span>M
                 </span>
               </span>
             </h1>
