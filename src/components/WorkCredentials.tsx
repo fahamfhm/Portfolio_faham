@@ -23,21 +23,33 @@ function ExperienceTimelineColumn({
 
       <ol className="experience-timeline-list">
         {entries.map((entry) => (
-          <li className="experience-timeline-entry" key={`${entry.period}-${entry.role}`}>
-            <span className="experience-timeline-period">{entry.period}</span>
-            <h4>{entry.role}</h4>
-            <p className="experience-timeline-organization">{entry.organization}</p>
-            {entry.arrangement ? (
-              <span className="experience-timeline-arrangement">{entry.arrangement}</span>
+          <li
+            className={`experience-timeline-entry${entry.logo ? " experience-timeline-entry--with-logo" : ""}`}
+            key={`${entry.period}-${entry.role}`}
+          >
+            {entry.logo ? (
+              <span className="timeline-logo timeline-logo--dark">
+                <img src={entry.logo} alt="" />
+              </span>
             ) : null}
-            {entry.summary ? <p className="experience-timeline-summary">{entry.summary}</p> : null}
-            {entry.highlights ? (
-              <ul className="experience-timeline-highlights">
-                {entry.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
-                ))}
-              </ul>
-            ) : null}
+            <div className="experience-timeline-content">
+              {entry.logo ? (
+                <div className="experience-timeline-heading">
+                  <h4>{entry.role}</h4>
+                  <span className="experience-timeline-period">{entry.period}</span>
+                </div>
+              ) : (
+                <>
+                  <span className="experience-timeline-period">{entry.period}</span>
+                  <h4>{entry.role}</h4>
+                </>
+              )}
+              <p className="experience-timeline-organization">{entry.organization}</p>
+              {entry.arrangement ? (
+                <span className="experience-timeline-arrangement">{entry.arrangement}</span>
+              ) : null}
+              <p className="experience-timeline-summary">{entry.summary}</p>
+            </div>
           </li>
         ))}
       </ol>
@@ -57,7 +69,7 @@ export default function WorkCredentials() {
           kicker="Experience — professional work & volunteering"
           titleId="work-credentials-title"
           title="Professional work. Community impact."
-          epigraph="A two-column timeline of my software engineering roles and volunteer contributions, with qualifications and credential status below."
+          epigraph="A two-column overview of my software engineering roles and volunteer contributions, with descriptions grounded in the work and service I’ve shared."
         />
 
         <div className="experience-highlight-grid">

@@ -1,3 +1,12 @@
+import alAzharLogo from "@/assets/images/institutions/al-azhar-college-hemmatagama.jpg";
+import alBadriyaLogo from "@/assets/images/institutions/al-badriya-mv-kahatowita.jpg";
+import universityOfPeopleLogo from "@/assets/images/institutions/university-of-the-people.jpg";
+import universityOfSriJayewardenepuraLogo from "@/assets/images/institutions/university-of-sri-jayewardenepura.png";
+import britishWayLogo from "@/assets/images/organizations/british-way-english-academy.png";
+import gamageRecruitersLogo from "@/assets/images/organizations/gamage-recruiters.png";
+import itStarterLogo from "@/assets/images/organizations/it-starter.png";
+import universityOfMoratuwaLogo from "@/assets/images/organizations/university-of-moratuwa.jpg";
+
 export interface NavItem {
   id: string;
   label: string;
@@ -39,6 +48,7 @@ export interface EducationEntry {
   period: string;
   qualification: string;
   institution: string;
+  logo: string;
 }
 
 export const educationHistory: EducationEntry[] = [
@@ -46,21 +56,25 @@ export const educationHistory: EducationEntry[] = [
     period: "2026 — Present",
     qualification: "BBA",
     institution: "University of the People",
+    logo: universityOfPeopleLogo,
   },
   {
     period: "2024 — Present",
     qualification: "BICT (Hons) — Network Technology",
     institution: "University of Sri Jayewardenepura",
+    logo: universityOfSriJayewardenepuraLogo,
   },
   {
     period: "2021 — 2023",
     qualification: "GCE A/L (E Tech)",
     institution: "KG/MW Al Azhar NS — Hemmathagama",
+    logo: alAzharLogo,
   },
   {
     period: "2009 — 2019",
     qualification: "GCE O/L",
     institution: "WP/GM Al Badriya MV — Kahatowita",
+    logo: alBadriyaLogo,
   },
 ];
 
@@ -68,11 +82,22 @@ export interface ProfessionalQualification {
   title: string;
   year: string;
   issuer: string;
+  logo: string;
 }
 
 export const professionalQualifications: ProfessionalQualification[] = [
-  { title: "Trainee Full-Stack Development", year: "2023", issuer: "UOM" },
-  { title: "Diploma in English", year: "2020", issuer: "BWEA" },
+  {
+    title: "Trainee Full-Stack Development",
+    year: "2023",
+    issuer: "University of Moratuwa",
+    logo: universityOfMoratuwaLogo,
+  },
+  {
+    title: "Diploma in English",
+    year: "2020",
+    issuer: "British Way English Academy (BWEA)",
+    logo: britishWayLogo,
+  },
 ];
 
 export interface ExperienceTimelineEntry {
@@ -80,8 +105,8 @@ export interface ExperienceTimelineEntry {
   role: string;
   organization: string;
   arrangement?: string;
-  summary?: string;
-  highlights?: string[];
+  logo?: string;
+  summary: string;
 }
 
 export const professionalWorkExperience: ExperienceTimelineEntry[] = [
@@ -90,24 +115,18 @@ export const professionalWorkExperience: ExperienceTimelineEntry[] = [
     role: "Software Engineering Intern",
     organization: "IT Starter (Pvt) Ltd",
     arrangement: "Internship · Hybrid",
-    highlights: [
-      "Developed web applications using Laravel and PHP.",
-      "Implemented middleware for security and request handling.",
-      "Worked as a frontend developer and tester on the Moto project.",
-      "Built hands-on experience in full-stack development, testing and scalable solution design.",
-    ],
+    logo: itStarterLogo,
+    summary:
+      "At IT Starter, I built web applications with Laravel and PHP, added middleware for secure request handling, and contributed to frontend development and testing on the Moto project. The role strengthened my experience in full-stack delivery, software testing and scalable solution design.",
   },
   {
     period: "Feb 2025 — Aug 2026",
     role: "Software Engineering Intern",
     organization: "Gamage Recruiters (Pvt) Ltd",
     arrangement: "Internship · Remote",
-    highlights: [
-      "Developed responsive React, Tailwind CSS and JavaScript interfaces in a MERN environment.",
-      "Collaborated with backend developers to integrate REST APIs.",
-      "Implemented Google OAuth, task CRUD, PDF generation and responsive layouts.",
-      "Optimized components for performance across devices.",
-    ],
+    logo: gamageRecruitersLogo,
+    summary:
+      "At Gamage Recruiters, I developed responsive interfaces with React, Tailwind CSS and JavaScript in a MERN environment. I collaborated with backend developers on REST APIs and delivered Google OAuth, task CRUD and PDF generation, while optimizing layouts and component performance across devices.",
   },
 ];
 
@@ -117,24 +136,31 @@ export const volunteerExperience: ExperienceTimelineEntry[] = [
     role: "EXCO Member",
     organization: "Undergraduates Association — Kahatowita",
     arrangement: "Ongoing volunteer role",
+    summary:
+      "I volunteer as an EXCO Member with the Undergraduates Association in Kahatowita, contributing to its student community.",
   },
   {
     period: "Jan 2025 — Present",
     role: "Media and Marketing Crew",
     organization: "Muslim Majlis — University of Sri Jayewardenepura",
     arrangement: "Ongoing volunteer role",
+    summary:
+      "I contribute to the Muslim Majlis at the University of Sri Jayewardenepura as part of its Media and Marketing Crew.",
   },
   {
     period: "Jan 2021 — Present",
     role: "Technical Lead",
     organization: "SEDO_Kahatowita",
     arrangement: "Ongoing volunteer role",
+    summary:
+      "I serve as Technical Lead at SEDO_Kahatowita, providing technical leadership in a volunteer capacity.",
   },
   {
     period: "Dec 2025 — Apr 2026",
     role: "Finance Crew Member — CryptX 2.0",
     organization: "ICTS — Information and Communication Technology Society",
     arrangement: "Volunteer",
+    summary: "I served on the finance crew for CryptX 2.0, organized by ICTS.",
   },
   {
     period: "Sep 2025",
@@ -142,19 +168,23 @@ export const volunteerExperience: ExperienceTimelineEntry[] = [
     organization: "Disrupt Asia",
     arrangement: "Volunteer",
     summary:
-      "Supported Disrupt Asia Innovation Festival 2025 for startups, technology enthusiasts and innovators.",
+      "I supported Disrupt Asia Innovation Festival 2025, an event for startups, technology enthusiasts and innovators.",
   },
   {
     period: "Jan 2025 — Dec 2025",
     role: "Media Crew Member",
     organization: "IEEE EMBS Student Branch Chapter — University of Sri Jayewardenepura",
     arrangement: "Volunteer",
+    summary:
+      "I was part of the Media Crew for the IEEE EMBS Student Branch Chapter at the University of Sri Jayewardenepura.",
   },
   {
     period: "Dates not specified",
     role: "Media and Marketing Team Member — Jpura Xtreme 2.0",
     organization: "IEEE CS Student Branch Chapter — University of Sri Jayewardenepura",
     arrangement: "Volunteer",
+    summary:
+      "I served on the Media and Marketing Team for Jpura Xtreme 2.0 through the IEEE CS Student Branch Chapter.",
   },
   {
     period: "Oct 2023 — Jun 2024",
@@ -162,7 +192,7 @@ export const volunteerExperience: ExperienceTimelineEntry[] = [
     organization: "WP/GM Al-Badriya MV — Kahatowita",
     arrangement: "Full-time · On-site",
     summary:
-      "Taught ICT to A/L students, connecting theory with practical learning and guiding them through advanced concepts and programming.",
+      "I taught ICT to A/L students at WP/GM Al-Badriya MV in Kahatowita, connecting theory with practical learning and guiding them through advanced concepts and programming.",
   },
 ];
 

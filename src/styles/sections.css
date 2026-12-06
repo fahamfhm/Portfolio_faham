@@ -287,62 +287,72 @@
 }
 
 .education-timeline-list {
-  position: relative;
-  padding: 18px 18px 4px;
+  padding: 18px 16px 4px;
   margin: 0;
   list-style: none;
 }
 
-.education-timeline-list::before {
-  position: absolute;
-  top: 28px;
-  bottom: 28px;
-  left: 21px;
-  width: 1px;
-  background: var(--line-strong);
-  content: "";
-}
-
 .education-timeline-entry {
-  position: relative;
-  padding: 0 0 18px 22px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: start;
+  gap: 11px;
+  padding: 0 0 16px;
 }
 
 .education-timeline-entry:last-child {
-  padding-bottom: 12px;
+  padding-bottom: 10px;
 }
 
-.education-timeline-entry::before {
-  position: absolute;
-  top: 5px;
-  left: 0;
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--cyan);
-  border-radius: 50%;
-  background: var(--panel);
-  content: "";
+.timeline-logo {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  overflow: hidden;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: #fff;
 }
 
-.education-timeline-period,
-.education-timeline-index {
+.timeline-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.timeline-logo--dark {
+  background: #111827;
+}
+
+.education-timeline-content {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.education-timeline-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.education-timeline-period {
+  flex: 0 0 auto;
   color: var(--cyan);
   font-family: var(--f-mono);
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.education-timeline-index {
-  float: right;
-  color: var(--dim);
-}
-
 .education-timeline-entry h3 {
-  margin: 5px 0 3px;
+  min-width: 0;
+  margin: 0;
   color: var(--ink);
-  font-size: 0.95rem;
-  line-height: 1.4;
+  font-size: 0.88rem;
+  line-height: 1.35;
 }
 
 .education-timeline-entry p {
@@ -353,49 +363,16 @@
 }
 
 .about-qualification-list {
-  padding: 4px 16px 0;
   margin: 0;
   list-style: none;
 }
 
 .about-qualification-entry {
-  position: relative;
-  padding: 12px 0 12px 14px;
   border-bottom: 1px solid var(--line);
 }
 
 .about-qualification-entry:last-child {
   border-bottom: 0;
-}
-
-.about-qualification-entry::before {
-  position: absolute;
-  top: 13px;
-  left: 0;
-  color: var(--cyan);
-  content: "✓";
-  font-size: 0.72rem;
-  line-height: 1;
-}
-
-.about-qualification-period,
-.about-qualification-entry p {
-  color: var(--dim);
-  font-family: var(--f-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-}
-
-.about-qualification-entry h3 {
-  margin: 3px 0;
-  color: var(--ink-2);
-  font-size: 0.8rem;
-  line-height: 1.4;
-}
-
-.about-qualification-entry p {
-  margin: 0;
-  color: var(--cyan);
 }
 
 .figure {
@@ -492,11 +469,17 @@
 }
 
 .experience-highlight-column {
+  --timeline-accent: var(--cyan);
   min-width: 0;
   padding: clamp(18px, 2.4vw, 28px);
   border: 1px solid var(--line);
+  border-top: 2px solid var(--timeline-accent);
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.48);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.82), rgba(11, 18, 32, 0.7));
+}
+
+.experience-highlight-column:nth-child(2) {
+  --timeline-accent: var(--violet);
 }
 
 .experience-highlight-head {
@@ -512,6 +495,7 @@
   margin: 0;
   color: var(--ink);
   font-size: clamp(0.9rem, 1.4vw, 1.08rem);
+  letter-spacing: -0.02em;
 }
 
 .experience-highlight-head > span {
@@ -531,8 +515,8 @@
 
 .experience-timeline-entry {
   position: relative;
-  padding: 0 0 22px 18px;
-  margin-left: 5px;
+  padding: 0 0 24px 20px;
+  margin-left: 6px;
   border-left: 1px solid var(--line-strong);
 }
 
@@ -541,23 +525,66 @@
   border-left-color: transparent;
 }
 
+.experience-timeline-entry--with-logo {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 11px;
+  padding-left: 0;
+  margin-left: 0;
+  border-left-color: transparent;
+}
+
+.experience-timeline-entry--with-logo::before {
+  display: none;
+}
+
+.experience-timeline-entry--with-logo:last-child {
+  padding-bottom: 2px;
+}
+
+.experience-timeline-content {
+  min-width: 0;
+}
+
 .experience-timeline-entry::before {
   position: absolute;
-  top: 4px;
-  left: -4px;
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--cyan);
+  top: 3px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--timeline-accent);
   border-radius: 50%;
   background: var(--panel);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.2);
   content: "";
 }
 
+.experience-highlight-column:nth-child(2) .experience-timeline-entry::before {
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.2);
+}
+
 .experience-timeline-period {
-  color: var(--cyan);
+  color: var(--timeline-accent);
   font-family: var(--f-mono);
   font-size: 0.64rem;
   letter-spacing: 0.06em;
+}
+
+.experience-timeline-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.experience-timeline-entry--with-logo .experience-timeline-heading h4 {
+  min-width: 0;
+  margin: 0;
+}
+
+.experience-timeline-heading .experience-timeline-period {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .experience-timeline-entry h4 {
@@ -576,34 +603,35 @@
 .experience-timeline-arrangement {
   display: inline-flex;
   margin-top: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.45);
   color: var(--muted);
   font-family: var(--f-mono);
   font-size: 0.58rem;
   letter-spacing: 0.05em;
+  line-height: 1.4;
 }
 
 .experience-timeline-summary {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
-.experience-timeline-highlights {
-  display: grid;
-  gap: 5px;
-  padding-left: 16px;
-  margin: 9px 0 0;
-  color: var(--muted);
-  font-size: 0.76rem;
-}
-
-.experience-timeline-highlights li::marker {
-  color: var(--cyan);
+  margin: 10px 0 0;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  line-height: 1.65;
 }
 
 @media (max-width: 640px) {
   .experience-highlight-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .experience-timeline-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
   }
 }
 

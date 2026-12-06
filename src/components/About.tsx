@@ -138,12 +138,18 @@ export default function About() {
                 <span className="mono-sm">Academic history</span>
               </div>
               <ol className="education-timeline-list">
-                {educationHistory.map((entry, index) => (
+                {educationHistory.map((entry) => (
                   <li className="education-timeline-entry" key={entry.period}>
-                    <span className="education-timeline-period">{entry.period}</span>
-                    <span className="education-timeline-index">0{index + 1}</span>
-                    <h3>{entry.qualification}</h3>
-                    <p>{entry.institution}</p>
+                    <span className="timeline-logo">
+                      <img src={entry.logo} alt="" />
+                    </span>
+                    <div className="education-timeline-content">
+                      <div className="education-timeline-heading">
+                        <h3>{entry.qualification}</h3>
+                        <span className="education-timeline-period">{entry.period}</span>
+                      </div>
+                      <p>{entry.institution}</p>
+                    </div>
                   </li>
                 ))}
               </ol>
@@ -154,12 +160,22 @@ export default function About() {
                 <span className="mono">Professional qualifications</span>
                 <span className="mono-sm">Training record</span>
               </div>
-              <ul className="about-qualification-list">
+              <ul className="education-timeline-list about-qualification-list">
                 {professionalQualifications.map((qualification) => (
-                  <li className="about-qualification-entry" key={qualification.title}>
-                    <span className="about-qualification-period">{qualification.year}</span>
-                    <h3>{qualification.title}</h3>
-                    <p>{qualification.issuer}</p>
+                  <li
+                    className="education-timeline-entry about-qualification-entry"
+                    key={qualification.title}
+                  >
+                    <span className="timeline-logo">
+                      <img src={qualification.logo} alt="" />
+                    </span>
+                    <div className="education-timeline-content">
+                      <div className="education-timeline-heading">
+                        <h3>{qualification.title}</h3>
+                        <span className="education-timeline-period">{qualification.year}</span>
+                      </div>
+                      <p>{qualification.issuer}</p>
+                    </div>
                   </li>
                 ))}
               </ul>
