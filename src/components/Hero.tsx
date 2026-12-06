@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, FileText, X } from "lucide-react";
 import {
   FaDiscord,
@@ -45,12 +45,139 @@ const socialProfiles: SocialProfile[] = [
   { id: "whatsapp", label: "WhatsApp", Icon: FaWhatsapp, href: "https://wa.me/94771692525" },
 ];
 
+type TerminalSegment = {
+  kind: "command" | "name" | "label" | "value";
+  text: string;
+};
+
+const terminalFields = [
+  { label: "focus", value: profile.positioning[0] },
+  { label: "study", value: profile.positioning[1] },
+  { label: "location", value: profile.location },
+];
+
+const terminalSegments: TerminalSegment[] = [
+  { kind: "command", text: "whoami" },
+  { kind: "name", text: profile.name },
+  { kind: "command", text: "cat profile.txt" },
+  ...terminalFields.flatMap(({ label, value }) => [
+    { kind: "label" as const, text: label },
+    { kind: "value" as const, text: value },
+  ]),
+];
+
 export default function Hero() {
   const [cvNote, setCvNote] = useState(false);
   const [socialStatus, setSocialStatus] = useState("");
+  const [typedTerminal, setTypedTerminal] = useState(() => terminalSegments.map(() => ""));
+  const [activeTerminalSegment, setActiveTerminalSegment] = useState(0);
   const taglineLines = profile.tagline.match(/[^.]+\.?/g)?.map((line) => line.trim()) ?? [
     profile.tagline,
   ];
+
+  useEffect(() => {
+    const fullTranscript = terminalSegments.map(({ text }) => text);
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (motionPreference.matches) {
+      setTypedTerminal(fullTranscript);
+      setActiveTerminalSegment(-1);
+      return;
+    }
+
+    let segmentIndex = 0;
+    let characterIndex = 0;
+    let timerId = 0;
+    let cancelled = false;
+
+    let typeNextCharacter = () => {};
+    const erasePreviousCharacter = () => {
+      if (cancelled) return;
+
+      const segment = terminalSegments[segmentIndex];
+      if (characterIndex > 0) {
+        characterIndex -= 1;
+        const currentSegmentIndex = segmentIndex;
+        const visibleText = segment.text.slice(0, characterIndex);
+        setTypedTerminal((current) => {
+          const next = [...current];
+          next[currentSegmentIndex] = visibleText;
+          return next;
+        });
+        timerId = window.setTimeout(erasePreviousCharacter, 18);
+        return;
+      }
+
+      segmentIndex -= 1;
+      if (segmentIndex < 0) {
+        segmentIndex = 0;
+        characterIndex = 0;
+        setActiveTerminalSegment(0);
+        timerId = window.setTimeout(typeNextCharacter, 700);
+        return;
+      }
+
+      characterIndex = terminalSegments[segmentIndex].text.length;
+      setActiveTerminalSegment(segmentIndex);
+      timerId = window.setTimeout(erasePreviousCharacter, 60);
+    };
+
+    typeNextCharacter = () => {
+      if (cancelled) return;
+
+      if (segmentIndex >= terminalSegments.length) {
+        const lastSegmentIndex = terminalSegments.length - 1;
+        setActiveTerminalSegment(-1);
+        segmentIndex = lastSegmentIndex;
+        characterIndex = terminalSegments[lastSegmentIndex].text.length;
+        timerId = window.setTimeout(() => {
+          if (cancelled) return;
+          setActiveTerminalSegment(lastSegmentIndex);
+          erasePreviousCharacter();
+        }, 1800);
+        return;
+      }
+
+      const segment = terminalSegments[segmentIndex];
+      if (characterIndex < segment.text.length) {
+        characterIndex += 1;
+        const currentSegmentIndex = segmentIndex;
+        const visibleText = segment.text.slice(0, characterIndex);
+        setTypedTerminal((current) => {
+          const next = [...current];
+          next[currentSegmentIndex] = visibleText;
+          return next;
+        });
+        timerId = window.setTimeout(typeNextCharacter, 34);
+        return;
+      }
+
+      segmentIndex += 1;
+      characterIndex = 0;
+      if (segmentIndex < terminalSegments.length) {
+        setActiveTerminalSegment(segmentIndex);
+      }
+      const pause = terminalSegments[segmentIndex - 1].kind === "command" ? 280 : 120;
+      timerId = window.setTimeout(typeNextCharacter, pause);
+    };
+
+    const finishImmediately = (event: MediaQueryListEvent) => {
+      if (!event.matches) return;
+      cancelled = true;
+      window.clearTimeout(timerId);
+      setTypedTerminal(fullTranscript);
+      setActiveTerminalSegment(-1);
+    };
+
+    motionPreference.addEventListener("change", finishImmediately);
+    timerId = window.setTimeout(typeNextCharacter, 1600);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+      motionPreference.removeEventListener("change", finishImmediately);
+    };
+  }, []);
 
   const copyDiscord = async () => {
     if (!navigator.clipboard?.writeText) {
@@ -131,7 +258,7 @@ export default function Hero() {
           </div>
 
           <aside className="hero-side" aria-label="Profile and social links">
-            <div className="hero-terminal">
+            <div className="hero-terminal" role="group" aria-label="Profile terminal">
               <div className="hero-terminal-bar">
                 <div className="hero-terminal-lights" aria-hidden="true">
                   <span />
@@ -145,31 +272,78 @@ export default function Hero() {
                 </span>
               </div>
 
-              <div className="hero-terminal-body">
+              <div className="hero-terminal-body" aria-hidden="true">
                 <p className="hero-terminal-command">
-                  <span aria-hidden="true">$</span> whoami
+                  <span>$</span>{" "}
+                  <span className={activeTerminalSegment === 0 ? "hero-terminal-cursor" : ""}>
+                    {typedTerminal[0]}
+                  </span>
                 </p>
-                <p className="hero-terminal-name">{profile.name}</p>
+                {typedTerminal[1] || activeTerminalSegment === 1 ? (
+                  <p className="hero-terminal-name">
+                    <span className={activeTerminalSegment === 1 ? "hero-terminal-cursor" : ""}>
+                      {typedTerminal[1]}
+                    </span>
+                  </p>
+                ) : null}
 
-                <p className="hero-terminal-command">
-                  <span aria-hidden="true">$</span>{" "}
-                  <span className="hero-terminal-typing">cat profile.txt</span>
-                </p>
-                <dl className="hero-terminal-data">
-                  <div>
-                    <dt>focus</dt>
-                    <dd>{profile.positioning[0]}</dd>
-                  </div>
-                  <div>
-                    <dt>study</dt>
-                    <dd>{profile.positioning[1]}</dd>
-                  </div>
-                  <div>
-                    <dt>location</dt>
-                    <dd>{profile.location}</dd>
-                  </div>
-                </dl>
+                {typedTerminal[2] || activeTerminalSegment === 2 ? (
+                  <p className="hero-terminal-command">
+                    <span>$</span>{" "}
+                    <span className={activeTerminalSegment === 2 ? "hero-terminal-cursor" : ""}>
+                      {typedTerminal[2]}
+                    </span>
+                  </p>
+                ) : null}
+
+                {terminalFields.some((_, index) => {
+                  const labelIndex = 3 + index * 2;
+                  return (
+                    typedTerminal[labelIndex] ||
+                    typedTerminal[labelIndex + 1] ||
+                    activeTerminalSegment >= labelIndex
+                  );
+                }) ? (
+                  <dl className="hero-terminal-data">
+                    {terminalFields.map(({ label }, index) => {
+                      const labelIndex = 3 + index * 2;
+                      const valueIndex = labelIndex + 1;
+                      if (!typedTerminal[labelIndex] && activeTerminalSegment < labelIndex) {
+                        return null;
+                      }
+
+                      return (
+                        <div key={label}>
+                          <dt>
+                            <span
+                              className={
+                                activeTerminalSegment === labelIndex ? "hero-terminal-cursor" : ""
+                              }
+                            >
+                              {typedTerminal[labelIndex]}
+                            </span>
+                          </dt>
+                          <dd>
+                            <span
+                              className={
+                                activeTerminalSegment === valueIndex
+                                  ? "hero-terminal-cursor"
+                                  : ""
+                              }
+                            >
+                              {typedTerminal[valueIndex]}
+                            </span>
+                          </dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
+                ) : null}
               </div>
+              <p className="visually-hidden">
+                Terminal profile: {profile.name}. Focus: {profile.positioning[0]}. Study:{" "}
+                {profile.positioning[1]}. Location: {profile.location}.
+              </p>
             </div>
 
             <nav className="hero-socials" aria-label="Social profiles">

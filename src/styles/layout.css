@@ -461,14 +461,14 @@ main {
 .hero-title {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   margin: 0;
   font-family: var(--f-display);
   font-weight: 700;
   font-size: clamp(2.15rem, 3.8vw, 3.3rem);
   line-height: 1.03;
   letter-spacing: -0.055em;
-  text-align: center;
+  text-align: left;
 }
 
 .hero-copy {
@@ -577,6 +577,8 @@ main {
 }
 
 .hero-terminal-body {
+  height: 240px;
+  overflow: hidden;
   padding: 18px clamp(15px, 2vw, 22px) 20px;
 }
 
@@ -600,16 +602,7 @@ main {
   letter-spacing: -0.02em;
 }
 
-.hero-terminal-typing {
-  display: inline-block;
-  max-width: 100%;
-  overflow: hidden;
-  vertical-align: bottom;
-  white-space: nowrap;
-  animation: hero-terminal-type 1.05s steps(15, end) 1.55s both;
-}
-
-.hero-terminal-typing::after {
+.hero-terminal-cursor::after {
   content: "";
   display: inline-block;
   width: 0.5em;
@@ -618,15 +611,6 @@ main {
   background: var(--cyan);
   vertical-align: -0.12em;
   animation: hero-terminal-caret 0.85s step-end infinite;
-}
-
-@keyframes hero-terminal-type {
-  from {
-    width: 0;
-  }
-  to {
-    width: 15ch;
-  }
 }
 
 @keyframes hero-terminal-caret {
@@ -787,8 +771,8 @@ main {
   }
 
   .hero-title {
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
   }
 
   .hero-greeting {
@@ -819,12 +803,7 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-terminal-typing {
-    width: auto;
-    animation: none;
-  }
-
-  .hero-terminal-typing::after {
+  .hero-terminal-cursor::after {
     animation: none;
   }
 }
