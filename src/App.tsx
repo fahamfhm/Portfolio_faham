@@ -6,6 +6,7 @@ import Contact from "@/components/Contact";
 import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import LoadingScreen from "@/components/LoadingScreen";
 import MobileMenu from "@/components/MobileMenu";
 import ProjectDetail from "@/components/ProjectDetail";
 import Projects from "@/components/Projects";
@@ -25,9 +26,11 @@ export default function App() {
   const { active, stuck, showTop } = useScrollState(ids);
   useReveal();
 
+  const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [detailId, setDetailId] = useState<string | null>(null);
   const pushed = useRef(false);
+  const finishLoading = useCallback(() => setLoading(false), []);
 
   useEffect(() => {
     const sync = () => {
@@ -89,6 +92,8 @@ export default function App() {
 
   return (
     <>
+      {loading ? <LoadingScreen onComplete={finishLoading} /> : null}
+
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
