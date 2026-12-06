@@ -330,18 +330,6 @@
 
 /* ---------------- 02 Skills ---------------- */
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.skill-group {
-  grid-column: span 12;
-  display: flex;
-  flex-direction: column;
-}
-
 .sg-head {
   display: flex;
   align-items: center;
@@ -384,27 +372,63 @@
   gap: 8px;
 }
 
-@media (min-width: 760px) {
-  .sg-half {
-    grid-column: span 6;
-  }
-  .sg-third {
-    grid-column: span 4;
-  }
-  .sg-wide {
-    grid-column: span 7;
-  }
-  .sg-narrow {
-    grid-column: span 5;
-  }
+.skills-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
-@media (min-width: 760px) and (max-width: 980px) {
-  .sg-wide,
-  .sg-narrow,
-  .sg-half {
-    grid-column: span 12;
-  }
+.skill-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.62);
+  color: var(--cyan);
+  cursor: help;
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease),
+    background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.skill-icon:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  background: var(--panel-2);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.skill-tooltip {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  padding: 6px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.16s var(--ease), transform 0.16s var(--ease);
+}
+
+.skill-icon:hover .skill-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 /* ---------------- 03 Projects ---------------- */

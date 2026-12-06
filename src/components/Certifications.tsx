@@ -18,7 +18,7 @@ export default function Certifications() {
     <section id="learning" className="section" aria-labelledby="learning-title">
       <div className="wrap">
         <SectionHead
-          index="05"
+          index="04"
           titleId="learning-title"
           kicker="Certifications & professional development"
           title="Examinations passed, learning in progress"

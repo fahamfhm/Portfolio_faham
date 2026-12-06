@@ -27,7 +27,7 @@ export default function Projects({ onOpen }: ProjectsProps) {
     <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="wrap">
         <SectionHead
-          index="03"
+          index="02"
           titleId="projects-title"
           kicker={`Projects — ${String(projects.length).padStart(2, "0")} entries`}
           title="Work that shows how I think"

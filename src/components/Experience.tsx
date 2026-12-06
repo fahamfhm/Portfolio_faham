@@ -6,7 +6,7 @@ export default function Experience() {
     <section id="experience" className="section" aria-labelledby="experience-title">
       <div className="wrap">
         <SectionHead
-          index="04"
+          index="03"
           titleId="experience-title"
           kicker="Experience — internship, study, ventures"
           title="One internship, one degree in progress, two things I am building"

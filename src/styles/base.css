@@ -167,7 +167,7 @@ ol {
   line-height: 1.55;
   color: var(--ink-2);
   max-width: 54ch;
-  margin: 16px 0 0 auto;
+  margin: 16px 0 0;
   padding-right: 16px;
   border-right: 1px solid var(--line-strong);
 }
@@ -203,16 +203,31 @@ ol {
 
 .section-head {
   display: grid;
+  grid-template-areas:
+    "stamp"
+    "content";
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   margin-bottom: clamp(34px, 5vw, 60px);
 }
 
+.section-head--unindexed {
+  grid-template-areas: "content";
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .sec-stamp {
+  grid-area: stamp;
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
   gap: 14px;
   min-width: 0;
+}
+
+.sec-content {
+  grid-area: content;
+  text-align: left;
 }
 
 .sec-no {
@@ -232,9 +247,9 @@ ol {
 .sec-rule {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, var(--cyan), var(--line-strong) 52%, transparent);
+  background: linear-gradient(270deg, var(--cyan), var(--line-strong) 52%, transparent);
   transform: scaleX(0);
-  transform-origin: left center;
+  transform-origin: right center;
   transition: transform 0.9s 0.15s var(--ease);
 }
 
@@ -252,10 +267,6 @@ ol {
   font-variant-numeric: tabular-nums;
 }
 
-.sec-content {
-  text-align: right;
-}
-
 .sec-kicker::before {
   content: "";
   display: inline-block;
@@ -270,7 +281,7 @@ ol {
   font-size: clamp(2rem, 4.4vw, 3.35rem);
   width: min(100%, 22ch);
   max-width: 22ch;
-  margin-left: auto;
+  margin-left: 0;
   line-height: 1.04;
   letter-spacing: -0.055em;
   text-wrap: balance;
@@ -278,13 +289,19 @@ ol {
 
 @media (min-width: 900px) {
   .section-head {
-    grid-template-columns: 170px minmax(0, 1fr);
+    grid-template-areas: "content stamp";
+    grid-template-columns: minmax(0, 1fr) 170px;
     gap: 44px;
     align-items: start;
   }
+  .section-head--unindexed {
+    grid-template-areas: "content";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
   .sec-stamp {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: flex-end;
     gap: 12px;
     padding-top: 8px;
   }
