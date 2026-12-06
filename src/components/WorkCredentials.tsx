@@ -9,49 +9,65 @@ function ExperienceTimelineColumn({
   id,
   title,
   entries,
+  revealSummaryOnHover = false,
 }: {
   id: string;
   title: string;
   entries: ExperienceTimelineEntry[];
+  revealSummaryOnHover?: boolean;
 }) {
   return (
-    <section className="experience-highlight-column" aria-labelledby={id}>
+    <section
+      className={`experience-highlight-column${revealSummaryOnHover ? " experience-highlight-column--volunteer" : ""}`}
+      aria-labelledby={id}
+    >
       <header className="experience-highlight-head">
         <h3 id={id}>{title}</h3>
         <span>{entries.length.toString().padStart(2, "0")} ENTRIES</span>
       </header>
 
       <ol className="experience-timeline-list">
-        {entries.map((entry) => (
-          <li
-            className={`experience-timeline-entry${entry.logo ? " experience-timeline-entry--with-logo" : ""}`}
-            key={`${entry.period}-${entry.role}`}
-          >
-            {entry.logo ? (
-              <span className="timeline-logo timeline-logo--dark">
-                <img src={entry.logo} alt="" />
-              </span>
-            ) : null}
-            <div className="experience-timeline-content">
-              {entry.logo ? (
-                <div className="experience-timeline-heading">
-                  <h4>{entry.role}</h4>
-                  <span className="experience-timeline-period">{entry.period}</span>
-                </div>
-              ) : (
-                <>
-                  <span className="experience-timeline-period">{entry.period}</span>
-                  <h4>{entry.role}</h4>
-                </>
-              )}
-              <p className="experience-timeline-organization">{entry.organization}</p>
-              {entry.arrangement ? (
-                <span className="experience-timeline-arrangement">{entry.arrangement}</span>
+        {entries.map((entry) => {
+          const hasLogo = Boolean(entry.logo || entry.logoLabel);
+
+          return (
+            <li
+              className={`experience-timeline-entry${hasLogo ? " experience-timeline-entry--with-logo" : ""}`}
+              key={`${entry.period}-${entry.role}`}
+              tabIndex={revealSummaryOnHover ? 0 : undefined}
+            >
+              {hasLogo ? (
+                <span
+                  className={`timeline-logo timeline-logo--dark${entry.logoLabel ? " timeline-logo--initials" : ""}`}
+                >
+                  {entry.logo ? (
+                    <img src={entry.logo} alt="" />
+                  ) : (
+                    <span aria-hidden="true">{entry.logoLabel}</span>
+                  )}
+                </span>
               ) : null}
-              <p className="experience-timeline-summary">{entry.summary}</p>
-            </div>
-          </li>
-        ))}
+              <div className="experience-timeline-content">
+                {hasLogo ? (
+                  <div className="experience-timeline-heading">
+                    <h4>{entry.role}</h4>
+                    <span className="experience-timeline-period">{entry.period}</span>
+                  </div>
+                ) : (
+                  <>
+                    <span className="experience-timeline-period">{entry.period}</span>
+                    <h4>{entry.role}</h4>
+                  </>
+                )}
+                <p className="experience-timeline-organization">{entry.organization}</p>
+                {entry.arrangement ? (
+                  <span className="experience-timeline-arrangement">{entry.arrangement}</span>
+                ) : null}
+                <p className="experience-timeline-summary">{entry.summary}</p>
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </section>
   );
@@ -82,6 +98,7 @@ export default function WorkCredentials() {
             id="volunteer-work-title"
             title="Volunteer Experience"
             entries={volunteerExperience}
+            revealSummaryOnHover
           />
         </div>
 

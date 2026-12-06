@@ -3,8 +3,14 @@ import alBadriyaLogo from "@/assets/images/institutions/al-badriya-mv-kahatowita
 import universityOfPeopleLogo from "@/assets/images/institutions/university-of-the-people.jpg";
 import universityOfSriJayewardenepuraLogo from "@/assets/images/institutions/university-of-sri-jayewardenepura.png";
 import britishWayLogo from "@/assets/images/organizations/british-way-english-academy.png";
+import disruptAsiaLogo from "@/assets/images/organizations/disrupt-asia.png";
 import gamageRecruitersLogo from "@/assets/images/organizations/gamage-recruiters.png";
+import ictsUsjLogo from "@/assets/images/organizations/icts-usj.jpg";
+import ieeeComputerSocietyUsjLogo from "@/assets/images/organizations/ieee-cs-usj.jpg";
+import ieeeEmbsUsjLogo from "@/assets/images/organizations/ieee-embs-usj.jpg";
 import itStarterLogo from "@/assets/images/organizations/it-starter.png";
+import muslimMajlisUsjLogo from "@/assets/images/organizations/muslim-majlis-usj.jpg";
+import sedoKahatowitaLogo from "@/assets/images/organizations/sedo-kahatowita.png";
 import universityOfMoratuwaLogo from "@/assets/images/organizations/university-of-moratuwa.jpg";
 
 export interface NavItem {
@@ -106,6 +112,7 @@ export interface ExperienceTimelineEntry {
   organization: string;
   arrangement?: string;
   logo?: string;
+  logoLabel?: string;
   summary: string;
 }
 
@@ -135,7 +142,7 @@ export const volunteerExperience: ExperienceTimelineEntry[] = [
     period: "May 2025 — Present",
     role: "EXCO Member",
     organization: "Undergraduates Association — Kahatowita",
-    arrangement: "Ongoing volunteer role",
+    logoLabel: "UA",
     summary:
       "I volunteer as an EXCO Member with the Undergraduates Association in Kahatowita, contributing to its student community.",
   },
@@ -143,7 +150,7 @@ export const volunteerExperience: ExperienceTimelineEntry[] = [
     period: "Jan 2025 — Present",
     role: "Media and Marketing Crew",
     organization: "Muslim Majlis — University of Sri Jayewardenepura",
-    arrangement: "Ongoing volunteer role",
+    logo: muslimMajlisUsjLogo,
     summary:
       "I contribute to the Muslim Majlis at the University of Sri Jayewardenepura as part of its Media and Marketing Crew.",
   },
@@ -151,7 +158,7 @@ export const volunteerExperience: ExperienceTimelineEntry[] = [
     period: "Jan 2021 — Present",
     role: "Technical Lead",
     organization: "SEDO_Kahatowita",
-    arrangement: "Ongoing volunteer role",
+    logo: sedoKahatowitaLogo,
     summary:
       "I serve as Technical Lead at SEDO_Kahatowita, providing technical leadership in a volunteer capacity.",
   },
@@ -159,14 +166,14 @@ export const volunteerExperience: ExperienceTimelineEntry[] = [
     period: "Dec 2025 — Apr 2026",
     role: "Finance Crew Member — CryptX 2.0",
     organization: "ICTS — Information and Communication Technology Society",
-    arrangement: "Volunteer",
+    logo: ictsUsjLogo,
     summary: "I served on the finance crew for CryptX 2.0, organized by ICTS.",
   },
   {
     period: "Sep 2025",
     role: "Volunteer OC",
     organization: "Disrupt Asia",
-    arrangement: "Volunteer",
+    logo: disruptAsiaLogo,
     summary:
       "I supported Disrupt Asia Innovation Festival 2025, an event for startups, technology enthusiasts and innovators.",
   },
@@ -174,7 +181,7 @@ export const volunteerExperience: ExperienceTimelineEntry[] = [
     period: "Jan 2025 — Dec 2025",
     role: "Media Crew Member",
     organization: "IEEE EMBS Student Branch Chapter — University of Sri Jayewardenepura",
-    arrangement: "Volunteer",
+    logo: ieeeEmbsUsjLogo,
     summary:
       "I was part of the Media Crew for the IEEE EMBS Student Branch Chapter at the University of Sri Jayewardenepura.",
   },
@@ -182,7 +189,7 @@ export const volunteerExperience: ExperienceTimelineEntry[] = [
     period: "Dates not specified",
     role: "Media and Marketing Team Member — Jpura Xtreme 2.0",
     organization: "IEEE CS Student Branch Chapter — University of Sri Jayewardenepura",
-    arrangement: "Volunteer",
+    logo: ieeeComputerSocietyUsjLogo,
     summary:
       "I served on the Media and Marketing Team for Jpura Xtreme 2.0 through the IEEE CS Student Branch Chapter.",
   },
@@ -190,7 +197,7 @@ export const volunteerExperience: ExperienceTimelineEntry[] = [
     period: "Oct 2023 — Jun 2024",
     role: "Volunteer Teacher",
     organization: "WP/GM Al-Badriya MV — Kahatowita",
-    arrangement: "Full-time · On-site",
+    logo: alBadriyaLogo,
     summary:
       "I taught ICT to A/L students at WP/GM Al-Badriya MV in Kahatowita, connecting theory with practical learning and guiding them through advanced concepts and programming.",
   },
