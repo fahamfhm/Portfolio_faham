@@ -16,7 +16,6 @@ export default function TopBar({ active, stuck, menuOpen, onOpenMenu }: TopBarPr
       <div className="topbar-inner">
         <a className="topbar-id" href="#home">
           Faham Fahim
-          <em>Cybersecurity · Software Engineering</em>
         </a>
 
         <nav className="topbar-links" aria-label="Primary">

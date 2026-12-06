@@ -496,12 +496,6 @@
   animation: detail-in 0.34s var(--ease);
 }
 
-@media (min-width: 1080px) {
-  .detail {
-    left: var(--rail);
-  }
-}
-
 @keyframes detail-in {
   from {
     opacity: 0;

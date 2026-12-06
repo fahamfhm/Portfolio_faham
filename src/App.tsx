@@ -22,7 +22,7 @@ const HASH_RE = /^#\/project\/(.+)$/;
 
 export default function App() {
   const ids = nav.map((n) => n.id);
-  const { active, stuck, progress, showTop } = useScrollState(ids);
+  const { active, stuck, showTop } = useScrollState(ids);
   useReveal();
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -95,7 +95,7 @@ export default function App() {
 
       <div className="veil" aria-hidden="true" />
 
-      <Rail items={nav} active={active} progress={progress} />
+      <Rail items={nav} active={active} />
       <TopBar
         active={active}
         stuck={stuck}

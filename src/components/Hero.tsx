@@ -13,15 +13,6 @@ export default function Hero() {
       </div>
 
       <div className="wrap hero-inner">
-        <p className="hero-meta">
-          <span className="dot" aria-hidden="true" />
-          Portfolio / 2026
-          <span aria-hidden="true">·</span>
-          Sri Lanka
-          <span aria-hidden="true">·</span>
-          § 00 — Index
-        </p>
-
         <div className="hero-lower">
           <div className="hero-copy">
             <h1 className="hero-title" id="hero-title">
