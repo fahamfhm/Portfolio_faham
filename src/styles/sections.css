@@ -475,6 +475,11 @@
   flex-direction: column;
   justify-content: center;
   padding-top: 14px;
+  overflow: clip;
+}
+
+.professional-skills .skills-panel-details {
+  overflow-x: hidden;
   overflow-y: auto;
 }
 
@@ -594,13 +599,13 @@
   padding: 0;
   margin: 0;
   list-style: none;
-  animation: skill-orbit-spin 42s linear infinite;
+  animation: skill-orbit-spin 32s linear infinite;
   animation-play-state: paused;
   transform-origin: center;
 }
 
 .skill-orbit--stack .orbit-items {
-  animation-duration: 54s;
+  animation-duration: 40s;
   animation-direction: reverse;
 }
 
@@ -612,12 +617,12 @@
 .orbit-item-content {
   position: relative;
   display: block;
-  animation: skill-orbit-spin 42s linear infinite reverse;
+  animation: skill-orbit-spin 32s linear infinite reverse;
   animation-play-state: paused;
 }
 
 .skill-orbit--stack .orbit-item-content {
-  animation-duration: 54s;
+  animation-duration: 40s;
   animation-direction: normal;
 }
 
