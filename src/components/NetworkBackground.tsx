@@ -73,7 +73,7 @@ export default function NetworkBackground() {
           y: Math.random() * height,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          radius: 1 + Math.random() * 1.5,
+          radius: 1.5 + Math.random() * 1.5,
         };
       });
     };

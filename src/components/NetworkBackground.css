@@ -6,18 +6,6 @@
   pointer-events: none;
 }
 
-.network-background::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(ellipse 120% 90% at 50% 40%, #000 8%, transparent 82%);
-  mask-image: radial-gradient(ellipse 120% 90% at 50% 40%, #000 8%, transparent 82%);
-}
-
 .network-background canvas {
   position: absolute;
   inset: 0;
