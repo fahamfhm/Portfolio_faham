@@ -114,11 +114,11 @@ const conceptIcons: Record<string, LucideIcon> = {
 function renderSkillIcon(label: string) {
   const BrandIcon = brandIcons[label];
   if (BrandIcon) {
-    return <BrandIcon size={20} color={brandColors[label]} aria-hidden="true" />;
+    return <BrandIcon size={24} color={brandColors[label]} aria-hidden="true" />;
   }
 
   const Icon = conceptIcons[label] ?? Code2;
-  return <Icon size={18} aria-hidden="true" />;
+  return <Icon size={24} aria-hidden="true" />;
 }
 
 function SkillOrbit({
@@ -178,37 +178,64 @@ export default function Skills() {
         />
 
         <div className="skills-overview">
-          <article className="card skills-panel" aria-label="Tools ecosystem">
-            <SkillOrbit items={tools} title="TOOLS" subtitle="ECOSYSTEM" tone="tools" />
+          <article
+            className="card skills-panel skills-reveal"
+            aria-label="Tools ecosystem"
+            data-reveal="exclusive"
+            tabIndex={0}
+          >
+            <header className="skills-panel-head">
+              <h3>WHAT I WORK WITH</h3>
+            </header>
+            <div className="skills-panel-details">
+              <SkillOrbit items={tools} title="TOOLS" subtitle="ECOSYSTEM" tone="tools" />
+            </div>
           </article>
 
-          <article className="card skills-panel" aria-label="Technology stack">
-            <SkillOrbit items={technologyStack} title="STACK" subtitle="TECHNOLOGY" tone="stack" />
+          <article
+            className="card skills-panel skills-reveal"
+            aria-label="Technology stack"
+            data-reveal="exclusive"
+            tabIndex={0}
+          >
+            <header className="skills-panel-head">
+              <h3>WHAT I BUILD WITH</h3>
+            </header>
+            <div className="skills-panel-details">
+              <SkillOrbit items={technologyStack} title="STACK" subtitle="TECHNOLOGY" tone="stack" />
+            </div>
+          </article>
+
+          <article
+            className="card professional-skills skills-reveal"
+            aria-label="Professional skills"
+            data-reveal="exclusive"
+            tabIndex={0}
+          >
+            <header className="skills-panel-head">
+              <h3>WHAT I CAN DO</h3>
+            </header>
+            <div className="skills-panel-details">
+              <div className="professional-skill-groups">
+                {professionalSkillGroups.map((group) => (
+                  <section className="professional-skill-group" key={group.label}>
+                    <h4>{group.label}</h4>
+                    <p className="skill-hashtags">
+                      {group.items.map((skill) => (
+                        <span className="skill-hashtag" key={skill}>
+                          <span className="skill-hashtag-box">
+                            <span className="skill-hash">#</span>
+                            {skill}
+                          </span>
+                        </span>
+                      ))}
+                    </p>
+                  </section>
+                ))}
+              </div>
+            </div>
           </article>
         </div>
-
-        <article className="card professional-skills">
-          <header className="skills-panel-head">
-            <h3>Professional Skills</h3>
-          </header>
-          <div className="professional-skill-groups">
-            {professionalSkillGroups.map((group) => (
-              <section className="professional-skill-group" key={group.label}>
-                <h4>{group.label}</h4>
-                <p className="skill-hashtags">
-                  {group.items.map((skill) => (
-                    <span className="skill-hashtag" key={skill}>
-                      <span className="skill-hashtag-box">
-                        <span className="skill-hash">#</span>
-                        {skill}
-                      </span>
-                    </span>
-                  ))}
-                </p>
-              </section>
-            ))}
-          </div>
-        </article>
       </div>
     </section>
   );

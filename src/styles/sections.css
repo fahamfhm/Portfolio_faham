@@ -374,23 +374,91 @@
 
 .skills-overview {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 
 .skills-panel,
 .professional-skills {
   min-width: 0;
+  padding: clamp(16px, 2.5vw, 28px);
+  border-radius: 14px;
 }
 
-.skills-panel {
-  padding: clamp(12px, 2vw, 22px);
-  border-radius: 14px;
+.skills-reveal[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.skills-panel-head {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.skills-panel-head h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: clamp(0.76rem, 1.5vw, 0.94rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.skills-reveal.card {
+  background: transparent;
+}
+
+.skills-panel-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding-top: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    grid-template-rows 0.6s var(--ease),
+    padding-top 0.6s var(--ease),
+    opacity 0.4s var(--ease),
+    transform 0.6s var(--ease),
+    visibility 0s linear 0.6s;
+}
+
+.skills-panel-details > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.skills-reveal.is-visible .skills-panel-details,
+.skills-reveal:hover .skills-panel-details,
+.skills-reveal:focus-within .skills-panel-details {
+  grid-template-rows: 1fr;
+  padding-top: 14px;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.skills-overview:has(.skills-reveal:hover, .skills-reveal:focus-within)
+  .skills-reveal.is-visible:not(:hover):not(:focus-within)
+  .skills-panel-details {
+  grid-template-rows: 0fr;
+  padding-top: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+}
+
+.skills-reveal:focus-visible {
+  outline: 1px solid var(--cyan);
+  outline-offset: 3px;
 }
 
 .skill-orbit {
   position: relative;
-  width: min(100%, 410px);
+  width: min(100%, 500px);
   aspect-ratio: 1;
   margin: 0 auto;
 }
@@ -423,7 +491,7 @@
   top: 50%;
   left: 50%;
   display: flex;
-  width: clamp(94px, 35%, 140px);
+  width: clamp(110px, 32%, 160px);
   aspect-ratio: 1;
   flex-direction: column;
   align-items: center;
@@ -492,8 +560,8 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: clamp(30px, 3.2vw, 42px);
-  height: clamp(30px, 3.2vw, 42px);
+  width: clamp(34px, 4.2vw, 52px);
+  height: clamp(34px, 4.2vw, 52px);
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 50%;
@@ -538,7 +606,7 @@
 }
 
 .professional-skills {
-  margin-top: 14px;
+  margin-top: 0;
 }
 
 .professional-skill-groups {
@@ -592,12 +660,6 @@
   font-family: var(--f-mono);
   font-weight: 600;
   margin-right: 1px;
-}
-
-@media (max-width: 760px) {
-  .skills-overview {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* ---------------- 03 Projects ---------------- */
