@@ -393,14 +393,6 @@
   list-style: none;
 }
 
-.about-qualification-entry {
-  border-bottom: 1px solid var(--line);
-}
-
-.about-qualification-entry:last-child {
-  border-bottom: 0;
-}
-
 .figure {
   margin: 0;
 }
@@ -548,14 +540,12 @@
   align-items: start;
   gap: 11px;
   padding: 0 0 16px;
-  border-bottom: 1px solid var(--line);
   border-radius: 4px;
   transition: background-color 200ms ease;
 }
 
 .experience-timeline-entry:last-child {
   padding-bottom: 10px;
-  border-bottom: 0;
 }
 
 .experience-timeline-entry--with-logo {
