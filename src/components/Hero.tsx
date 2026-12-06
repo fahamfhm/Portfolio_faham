@@ -1,10 +1,34 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, FileText, Mail, X } from "lucide-react";
 import heroPanel from "@/assets/images/hero-panel.jpg";
 import { profile, statusStrip } from "@/data/site";
 
 export default function Hero() {
   const [cvNote, setCvNote] = useState(false);
+  const terminalOutput = [
+    `Name: ${profile.name}`,
+    `Profile: ${profile.positioning[0]}`,
+    `Study: ${profile.positioning[1]}`,
+    `Role: ${profile.positioning[2]}`,
+    `Location: ${profile.location}`,
+  ].join("\n");
+  const [typedOutput, setTypedOutput] = useState("");
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTypedOutput(terminalOutput);
+      return;
+    }
+
+    let position = 0;
+    const timer = window.setInterval(() => {
+      position += 1;
+      setTypedOutput(terminalOutput.slice(0, position));
+      if (position >= terminalOutput.length) window.clearInterval(timer);
+    }, 22);
+
+    return () => window.clearInterval(timer);
+  }, [terminalOutput]);
 
   return (
     <section id="home" className="hero" aria-labelledby="hero-title">
@@ -36,10 +60,7 @@ export default function Hero() {
                 Explore my work
                 <ArrowRight size={15} aria-hidden="true" />
               </a>
-              <a className="btn" href="#contact">
-                <Mail size={15} aria-hidden="true" />
-                Contact me
-              </a>
+
               <button
                 type="button"
                 className="btn btn-quiet"
@@ -70,20 +91,27 @@ export default function Hero() {
           </div>
 
           <div className="hero-side">
-            <div
-              className="plate"
-              role="img"
-              aria-label="Placeholder for a professional portrait photograph of Faham Fahim"
-            >
-              <span className="plate-corner tl" aria-hidden="true" />
-              <span className="plate-corner br" aria-hidden="true" />
-              <span className="plate-mark" aria-hidden="true">
-                FF
-              </span>
-              <span className="plate-label">
-                <span>Portrait — photograph to be supplied</span>
-                <span>Plate 01</span>
-              </span>
+            <div className="terminal" role="group" aria-label="Profile terminal">
+              <div className="terminal-bar" aria-hidden="true">
+                <span className="terminal-lights">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span>faham@portfolio: ~</span>
+                <span className="terminal-tag">PROFILE</span>
+              </div>
+
+              <div className="terminal-body">
+                <p className="terminal-command">
+                  <span>faham@portfolio:~$</span> whoami --details
+                </p>
+                <pre className="terminal-output" aria-hidden="true">
+                  {typedOutput}
+                  <i className="terminal-cursor" />
+                </pre>
+                <pre className="visually-hidden">{terminalOutput}</pre>
+              </div>
             </div>
 
             <div className="status-strip" aria-label="Current status">
