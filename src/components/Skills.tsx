@@ -217,48 +217,45 @@ export default function Skills() {
         <div className="skills-story">
           <div className="skills-story-stage">
             <article
-              className={`skills-story-panel ${panelState(0)}`}
-              aria-labelledby="skills-tools-title"
+              className={`skills-story-panel skills-story-panel--ecosystem ${panelState(0)}`}
+              aria-label="Tools and technology stack"
             >
-              <div className="card skills-panel skills-story-card">
-                <header className="skills-panel-head">
-                  <h3 id="skills-tools-title">WHAT I WORK WITH</h3>
-                  <span>01 / 03</span>
-                </header>
-                <div className="skills-panel-details">
-                  <SkillOrbit items={tools} title="TOOLS" subtitle="ECOSYSTEM" tone="tools" />
+              <div className="skills-story-row">
+                <div className="card skills-panel skills-story-card">
+                  <header className="skills-panel-head">
+                    <h3 id="skills-tools-title">WHAT I WORK WITH</h3>
+                    <span>01 / 02</span>
+                  </header>
+                  <div className="skills-panel-details">
+                    <SkillOrbit items={tools} title="TOOLS" subtitle="ECOSYSTEM" tone="tools" />
+                  </div>
+                </div>
+
+                <div className="card skills-panel skills-story-card">
+                  <header className="skills-panel-head">
+                    <h3 id="skills-stack-title">WHAT I BUILD WITH</h3>
+                    <span>01 / 02</span>
+                  </header>
+                  <div className="skills-panel-details">
+                    <SkillOrbit
+                      items={technologyStack}
+                      title="STACK"
+                      subtitle="TECHNOLOGY"
+                      tone="stack"
+                    />
+                  </div>
                 </div>
               </div>
             </article>
 
             <article
-              className={`skills-story-panel ${panelState(1)}`}
-              aria-labelledby="skills-stack-title"
-            >
-              <div className="card skills-panel skills-story-card">
-                <header className="skills-panel-head">
-                  <h3 id="skills-stack-title">WHAT I BUILD WITH</h3>
-                  <span>02 / 03</span>
-                </header>
-                <div className="skills-panel-details">
-                  <SkillOrbit
-                    items={technologyStack}
-                    title="STACK"
-                    subtitle="TECHNOLOGY"
-                    tone="stack"
-                  />
-                </div>
-              </div>
-            </article>
-
-            <article
-              className={`skills-story-panel ${panelState(2)}`}
+              className={`skills-story-panel skills-story-panel--professional ${panelState(1)}`}
               aria-labelledby="skills-professional-title"
             >
               <div className="card skills-panel skills-story-card professional-skills">
                 <header className="skills-panel-head">
                   <h3 id="skills-professional-title">WHAT I CAN DO</h3>
-                  <span>03 / 03</span>
+                  <span>02 / 02</span>
                 </header>
                 <div className="skills-panel-details">
                   <div className="professional-skill-groups">
@@ -284,7 +281,7 @@ export default function Skills() {
           </div>
 
           <div className="skills-story-steps" aria-hidden="true">
-            {[0, 1, 2].map((step) => (
+            {[0, 1].map((step) => (
               <div
                 className="skills-story-step"
                 key={step}
@@ -293,7 +290,7 @@ export default function Skills() {
                 }}
               />
             ))}
-              <div className="skills-story-tail" />
+            <div className="skills-story-tail" />
           </div>
         </div>
       </div>

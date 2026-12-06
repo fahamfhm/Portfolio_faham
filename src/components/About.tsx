@@ -1,18 +1,5 @@
 import SectionHead from "@/components/SectionHead";
-import rackDetail from "@/assets/images/rack-detail.jpg";
-import { profile } from "@/data/site";
-
-const sheet: { k: string; v: string }[] = [
-  { k: "Degree", v: "BSc (Hons) Information and Communication Technology" },
-  { k: "Specialisation", v: "Network Technology" },
-  { k: "Faculty", v: "Faculty of Technology" },
-  { k: "University", v: "University of Sri Jayewardenepura" },
-  { k: "Period", v: "2024 — Present" },
-  { k: "Primary direction", v: "Cybersecurity · Red team · SOC" },
-  { k: "Experience", v: "Software Engineering Intern — IT Starter (Pvt) Ltd" },
-  { k: "Ventures", v: "FlowSuite (Founder) · DCreate (Co-Founder)" },
-  { k: "Location", v: "Sri Lanka" },
-];
+import { educationHistory, professionalQualifications, profile } from "@/data/site";
 
 export default function About() {
   return (
@@ -145,32 +132,38 @@ export default function About() {
           </div>
 
           <aside className="about-aside" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-            <div className="datasheet">
+            <div className="datasheet education-timeline" aria-label="Educational timeline">
               <div className="datasheet-head">
-                <span className="mono">Profile data sheet</span>
-                <span className="mono-sm">Ref · FF-01</span>
+                <span className="mono">Education timeline</span>
+                <span className="mono-sm">Academic history</span>
               </div>
-              {sheet.map((row) => (
-                <div className="ds-row" key={row.k}>
-                  <span className="k">{row.k}</span>
-                  <span className="v">{row.v}</span>
-                </div>
-              ))}
+              <ol className="education-timeline-list">
+                {educationHistory.map((entry, index) => (
+                  <li className="education-timeline-entry" key={entry.period}>
+                    <span className="education-timeline-period">{entry.period}</span>
+                    <span className="education-timeline-index">0{index + 1}</span>
+                    <h3>{entry.qualification}</h3>
+                    <p>{entry.institution}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
 
-            <figure className="figure">
-              <div className="figure-frame">
-                <img
-                  src={rackDetail}
-                  alt="Close-up of network switch ports with small status indicators glowing cyan in low light"
-                  loading="lazy"
-                />
+            <section className="datasheet about-professional-qualifications">
+              <div className="datasheet-head">
+                <span className="mono">Professional qualifications</span>
+                <span className="mono-sm">Training record</span>
               </div>
-              <figcaption className="fig-cap">
-                <span>Plate 02 · network infrastructure detail</span>
-                <span>Illustrative — not my lab</span>
-              </figcaption>
-            </figure>
+              <ul className="about-qualification-list">
+                {professionalQualifications.map((qualification) => (
+                  <li className="about-qualification-entry" key={qualification.title}>
+                    <span className="about-qualification-period">{qualification.year}</span>
+                    <h3>{qualification.title}</h3>
+                    <p>{qualification.issuer}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </aside>
         </div>
       </div>

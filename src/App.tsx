@@ -14,6 +14,7 @@ import Rail from "@/components/Rail";
 import Skills from "@/components/Skills";
 import TopBar from "@/components/TopBar";
 import Ventures from "@/components/Ventures";
+import WorkCredentials from "@/components/WorkCredentials";
 import { projects } from "@/data/projects";
 import { nav } from "@/data/site";
 import { useReveal } from "@/hooks/useReveal";
@@ -111,6 +112,7 @@ export default function App() {
       <main id="main-content">
         <Hero />
         <About />
+        <WorkCredentials />
         <Skills />
         <Projects onOpen={open} />
         <Experience />
