@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import { Code2, Database, KeyRound, Monitor, MonitorActivity, Radar, ShieldCheck, Terminal } from "lucide-react";
 import type { IconType } from "react-icons";
@@ -154,9 +155,11 @@ function SkillOrbit({
               aria-label={item}
               style={{ left: `${left}%`, top: `${top}%` }}
             >
-              <span className="skill-icon">{renderSkillIcon(item)}</span>
-              <span className="skill-tooltip" aria-hidden="true">
-                {item}
+              <span className="orbit-item-content">
+                <span className="skill-icon">{renderSkillIcon(item)}</span>
+                <span className="skill-tooltip" aria-hidden="true">
+                  {item}
+                </span>
               </span>
             </li>
           );
@@ -167,6 +170,40 @@ function SkillOrbit({
 }
 
 export default function Skills() {
+  const [activePanel, setActivePanel] = useState(0);
+  const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
+
+  useEffect(() => {
+    const steps = stepRefs.current.filter((step): step is HTMLDivElement => step !== null);
+    const updateFromScrollPosition = () => {
+      const focusLine = window.innerHeight * 0.5;
+      const activeIndex = steps.findIndex((step) => {
+        const bounds = step.getBoundingClientRect();
+        return bounds.top <= focusLine && bounds.bottom >= focusLine;
+      });
+
+      if (activeIndex >= 0) {
+        setActivePanel(activeIndex);
+      } else if (steps.length > 0) {
+        const firstStep = steps[0].getBoundingClientRect();
+        const lastStep = steps[steps.length - 1].getBoundingClientRect();
+        if (focusLine < firstStep.top) setActivePanel(0);
+        else if (focusLine > lastStep.bottom) setActivePanel(steps.length - 1);
+      }
+    };
+
+    updateFromScrollPosition();
+    window.addEventListener("scroll", updateFromScrollPosition, { passive: true });
+    window.addEventListener("resize", updateFromScrollPosition);
+    return () => {
+      window.removeEventListener("scroll", updateFromScrollPosition);
+      window.removeEventListener("resize", updateFromScrollPosition);
+    };
+  }, []);
+
+  const panelState = (index: number) =>
+    activePanel === index ? "is-active" : activePanel > index ? "is-exited" : "is-upcoming";
+
   return (
     <section id="skills" className="section" aria-labelledby="skills-title">
       <div className="wrap">
@@ -177,64 +214,87 @@ export default function Skills() {
           epigraph="From network analysis and security monitoring to software engineering and database design, this is the toolkit I’m building."
         />
 
-        <div className="skills-overview">
-          <article
-            className="card skills-panel skills-reveal"
-            aria-label="Tools ecosystem"
-            data-reveal="exclusive"
-            tabIndex={0}
-          >
-            <header className="skills-panel-head">
-              <h3>WHAT I WORK WITH</h3>
-            </header>
-            <div className="skills-panel-details">
-              <SkillOrbit items={tools} title="TOOLS" subtitle="ECOSYSTEM" tone="tools" />
-            </div>
-          </article>
-
-          <article
-            className="card skills-panel skills-reveal"
-            aria-label="Technology stack"
-            data-reveal="exclusive"
-            tabIndex={0}
-          >
-            <header className="skills-panel-head">
-              <h3>WHAT I BUILD WITH</h3>
-            </header>
-            <div className="skills-panel-details">
-              <SkillOrbit items={technologyStack} title="STACK" subtitle="TECHNOLOGY" tone="stack" />
-            </div>
-          </article>
-
-          <article
-            className="card professional-skills skills-reveal"
-            aria-label="Professional skills"
-            data-reveal="exclusive"
-            tabIndex={0}
-          >
-            <header className="skills-panel-head">
-              <h3>WHAT I CAN DO</h3>
-            </header>
-            <div className="skills-panel-details">
-              <div className="professional-skill-groups">
-                {professionalSkillGroups.map((group) => (
-                  <section className="professional-skill-group" key={group.label}>
-                    <h4>{group.label}</h4>
-                    <p className="skill-hashtags">
-                      {group.items.map((skill) => (
-                        <span className="skill-hashtag" key={skill}>
-                          <span className="skill-hashtag-box">
-                            <span className="skill-hash">#</span>
-                            {skill}
-                          </span>
-                        </span>
-                      ))}
-                    </p>
-                  </section>
-                ))}
+        <div className="skills-story">
+          <div className="skills-story-stage">
+            <article
+              className={`skills-story-panel ${panelState(0)}`}
+              aria-labelledby="skills-tools-title"
+            >
+              <div className="card skills-panel skills-story-card">
+                <header className="skills-panel-head">
+                  <h3 id="skills-tools-title">WHAT I WORK WITH</h3>
+                  <span>01 / 03</span>
+                </header>
+                <div className="skills-panel-details">
+                  <SkillOrbit items={tools} title="TOOLS" subtitle="ECOSYSTEM" tone="tools" />
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+
+            <article
+              className={`skills-story-panel ${panelState(1)}`}
+              aria-labelledby="skills-stack-title"
+            >
+              <div className="card skills-panel skills-story-card">
+                <header className="skills-panel-head">
+                  <h3 id="skills-stack-title">WHAT I BUILD WITH</h3>
+                  <span>02 / 03</span>
+                </header>
+                <div className="skills-panel-details">
+                  <SkillOrbit
+                    items={technologyStack}
+                    title="STACK"
+                    subtitle="TECHNOLOGY"
+                    tone="stack"
+                  />
+                </div>
+              </div>
+            </article>
+
+            <article
+              className={`skills-story-panel ${panelState(2)}`}
+              aria-labelledby="skills-professional-title"
+            >
+              <div className="card skills-panel skills-story-card professional-skills">
+                <header className="skills-panel-head">
+                  <h3 id="skills-professional-title">WHAT I CAN DO</h3>
+                  <span>03 / 03</span>
+                </header>
+                <div className="skills-panel-details">
+                  <div className="professional-skill-groups">
+                    {professionalSkillGroups.map((group) => (
+                      <section className="professional-skill-group" key={group.label}>
+                        <h4>{group.label}</h4>
+                        <p className="skill-hashtags">
+                          {group.items.map((skill) => (
+                            <span className="skill-hashtag" key={skill}>
+                              <span className="skill-hashtag-box">
+                                <span className="skill-hash">#</span>
+                                {skill}
+                              </span>
+                            </span>
+                          ))}
+                        </p>
+                      </section>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div className="skills-story-steps" aria-hidden="true">
+            {[0, 1, 2].map((step) => (
+              <div
+                className="skills-story-step"
+                key={step}
+                ref={(element) => {
+                  stepRefs.current[step] = element;
+                }}
+              />
+            ))}
+              <div className="skills-story-tail" />
+          </div>
         </div>
       </div>
     </section>
