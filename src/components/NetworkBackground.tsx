@@ -106,7 +106,7 @@ export default function NetworkBackground() {
           const distance = Math.hypot(first.x - second.x, first.y - second.y);
           if (distance >= LINK_DISTANCE) continue;
 
-          context.globalAlpha = 0.4 * (1 - distance / LINK_DISTANCE);
+          context.globalAlpha = 0.55 * (1 - distance / LINK_DISTANCE);
           context.strokeStyle = colors.muted;
           context.beginPath();
           context.moveTo(first.x, first.y);
@@ -122,7 +122,7 @@ export default function NetworkBackground() {
         const inRadar = distance < RADAR_RADIUS;
 
         if (inRadar) {
-          context.globalAlpha = 0.4 * (1 - distance / RADAR_RADIUS);
+          context.globalAlpha = 0.6 * (1 - distance / RADAR_RADIUS);
           context.strokeStyle = colors.accent;
           context.beginPath();
           context.moveTo(node.x, node.y);
@@ -130,16 +130,16 @@ export default function NetworkBackground() {
           context.stroke();
         }
 
-        context.globalAlpha = inRadar ? 1 : 0.72;
+        context.globalAlpha = inRadar ? 1 : 0.9;
         context.fillStyle = inRadar ? colors.accent : colors.muted;
         context.beginPath();
         context.arc(node.x, node.y, node.radius + (inRadar ? 0.8 : 0), 0, Math.PI * 2);
         context.fill();
 
         if ((index + 1) % 7 === 0 && inRadar) {
-          context.globalAlpha = Math.max(0.25, 1 - distance / RADAR_RADIUS);
+          context.globalAlpha = Math.max(0.4, 1 - distance / RADAR_RADIUS);
           context.strokeStyle = colors.alert;
-          context.lineWidth = 1;
+          context.lineWidth = 1;https://www.instagram.com/faham_fhm/
           context.beginPath();
           context.arc(node.x, node.y, 8, 0, Math.PI * 2);
           context.stroke();
@@ -147,7 +147,7 @@ export default function NetworkBackground() {
       });
 
       if (pointer.active) {
-        context.globalAlpha = 0.24;
+        context.globalAlpha = 0.38;
         context.strokeStyle = colors.accent;
         context.lineWidth = 1;
         context.setLineDash([4, 7]);

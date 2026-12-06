@@ -7,44 +7,157 @@
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(30px, 4vw, 58px);
+  gap: clamp(34px, 5vw, 68px);
+  align-items: start;
 }
 
 @media (min-width: 960px) {
   .about-grid {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    align-items: start;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
   }
 }
 
-.prose h3 {
-  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
-  margin: 34px 0 12px;
+.about-story {
+  min-width: 0;
 }
 
-.prose h3:first-child {
-  margin-top: 0;
+.about-overview {
+  margin-bottom: clamp(26px, 4vw, 42px);
+  padding: clamp(18px, 2.5vw, 26px);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--cyan);
+  border-radius: 4px;
+  background: linear-gradient(110deg, rgba(6, 182, 212, 0.07), rgba(15, 23, 42, 0.4) 60%);
+}
+
+.about-overview-label,
+.about-focus-label {
+  display: block;
+  margin: 0 0 10px;
+  color: var(--cyan);
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.about-overview .lead {
+  max-width: none;
+  margin: 0;
 }
 
 .prose p {
   max-width: 64ch;
 }
 
-.focus-list {
+.about-timeline {
+  position: relative;
+}
+
+.about-timeline::before {
+  position: absolute;
+  top: 18px;
+  bottom: 36px;
+  left: 17px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(6, 182, 212, 0.62), var(--line) 75%, transparent);
+  content: "";
+}
+
+.about-entry {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 16px;
+  padding: 15px 0;
+}
+
+.about-entry-index {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--cyan);
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+.about-entry-copy {
+  min-width: 0;
+  padding: 2px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-entry:last-child .about-entry-copy {
+  border-bottom: 0;
+}
+
+.about-entry-title {
   display: flex;
-  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 9px;
+}
+
+.about-entry-title h3 {
+  margin: 0;
+  font-size: clamp(1.08rem, 1.6vw, 1.3rem);
+}
+
+.about-entry-title > span {
+  flex: none;
+  color: var(--dim);
+  font-family: var(--f-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-align: right;
+}
+
+.about-entry-copy p {
+  max-width: 66ch;
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.78;
+}
+
+.about-focus {
+  margin-top: 18px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.about-focus-label {
+  color: var(--muted);
+}
+
+.focus-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
   gap: 10px;
-  margin-top: 22px;
 }
 
 .focus-pill {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 3px;
-  padding: 12px 16px;
+  min-height: 72px;
+  padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 3px;
-  background: rgba(15, 23, 42, 0.6);
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.72), rgba(11, 18, 32, 0.5));
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.focus-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(6, 182, 212, 0.35);
 }
 
 .focus-pill b {
@@ -59,6 +172,20 @@
 .focus-pill span {
   font-size: 0.9rem;
   color: var(--ink-2);
+}
+
+.about-aside {
+  display: grid;
+  min-width: 0;
+  gap: 18px;
+  align-content: start;
+}
+
+@media (min-width: 1080px) {
+  .about-aside {
+    position: sticky;
+    top: calc(var(--topbar) + 24px);
+  }
 }
 
 .datasheet {
@@ -80,9 +207,9 @@
 
 .ds-row {
   display: grid;
-  grid-template-columns: 116px minmax(0, 1fr);
-  gap: 14px;
-  padding: 13px 18px;
+  grid-template-columns: minmax(92px, 0.42fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--line);
   font-family: var(--f-mono);
   font-size: 0.68rem;
@@ -106,7 +233,7 @@
 }
 
 .figure {
-  margin-top: 22px;
+  margin: 0;
 }
 
 .figure-frame {
@@ -135,6 +262,8 @@
 
 .fig-cap {
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   gap: 10px;
   justify-content: space-between;
   padding-top: 10px;
