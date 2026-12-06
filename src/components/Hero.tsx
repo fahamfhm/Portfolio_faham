@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, FileText, Mail, X } from "lucide-react";
+import { ArrowRight, FileText, X } from "lucide-react";
 import heroPanel from "@/assets/images/hero-panel.jpg";
+import NetworkBackground from "@/components/NetworkBackground";
 import { profile, statusStrip } from "@/data/site";
 
 export default function Hero() {
@@ -35,6 +36,8 @@ export default function Hero() {
       <div className="hero-bg" aria-hidden="true">
         <img src={heroPanel} alt="" />
       </div>
+
+      <NetworkBackground />
 
       <div className="wrap hero-inner">
         <div className="hero-lower">

@@ -23,6 +23,8 @@
   --amber: #f59e0b;
 
   --accent: var(--indigo);
+  --alert: #ff6a4d;
+  --grid: rgba(120, 160, 220, 0.08);
 
   --rail: 84px;
   --topbar: 66px;
