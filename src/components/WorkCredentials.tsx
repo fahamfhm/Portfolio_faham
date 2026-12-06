@@ -10,11 +10,13 @@ function ExperienceTimelineColumn({
   title,
   entries,
   revealSummaryOnHover = false,
+  organizationFirst = false,
 }: {
   id: string;
   title: string;
   entries: ExperienceTimelineEntry[];
   revealSummaryOnHover?: boolean;
+  organizationFirst?: boolean;
 }) {
   return (
     <section
@@ -38,7 +40,7 @@ function ExperienceTimelineColumn({
             >
               {hasLogo ? (
                 <span
-                  className={`timeline-logo timeline-logo--dark${entry.logoLabel ? " timeline-logo--initials" : ""}`}
+                  className={`timeline-logo${entry.logoLabel ? " timeline-logo--initials" : ""}`}
                 >
                   {entry.logo ? (
                     <img src={entry.logo} alt="" />
@@ -50,16 +52,18 @@ function ExperienceTimelineColumn({
               <div className="experience-timeline-content">
                 {hasLogo ? (
                   <div className="experience-timeline-heading">
-                    <h4>{entry.role}</h4>
+                    <h4>{organizationFirst ? entry.organization : entry.role}</h4>
                     <span className="experience-timeline-period">{entry.period}</span>
                   </div>
                 ) : (
                   <>
                     <span className="experience-timeline-period">{entry.period}</span>
-                    <h4>{entry.role}</h4>
+                    <h4>{organizationFirst ? entry.organization : entry.role}</h4>
                   </>
                 )}
-                <p className="experience-timeline-organization">{entry.organization}</p>
+                <p className="experience-timeline-organization">
+                  {organizationFirst ? entry.role : entry.organization}
+                </p>
                 {entry.arrangement ? (
                   <span className="experience-timeline-arrangement">{entry.arrangement}</span>
                 ) : null}
@@ -93,12 +97,14 @@ export default function WorkCredentials() {
             id="professional-work-title"
             title="Professional Work Experience"
             entries={professionalWorkExperience}
+            organizationFirst
           />
           <ExperienceTimelineColumn
             id="volunteer-work-title"
             title="Volunteer Experience"
             entries={volunteerExperience}
             revealSummaryOnHover
+            organizationFirst
           />
         </div>
 

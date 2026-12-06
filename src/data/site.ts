@@ -60,26 +60,26 @@ export interface EducationEntry {
 export const educationHistory: EducationEntry[] = [
   {
     period: "2026 — Present",
-    qualification: "BBA",
+    qualification: "Bachelor of Bussiness Administration (BBA)",
     institution: "University of the People",
     logo: universityOfPeopleLogo,
   },
   {
     period: "2024 — Present",
-    qualification: "BICT (Hons) — Network Technology",
+    qualification: "Bachelor of ICT (Honours) — Network Technology",
     institution: "University of Sri Jayewardenepura",
     logo: universityOfSriJayewardenepuraLogo,
   },
   {
     period: "2021 — 2023",
     qualification: "GCE A/L (E Tech)",
-    institution: "KG/MW Al Azhar NS — Hemmathagama",
+    institution: "KG/MW Al Azhar NS ",
     logo: alAzharLogo,
   },
   {
     period: "2009 — 2019",
     qualification: "GCE O/L",
-    institution: "WP/GM Al Badriya MV — Kahatowita",
+    institution: "WP/GM Al Badriya MV ",
     logo: alBadriyaLogo,
   },
 ];
@@ -101,7 +101,7 @@ export const professionalQualifications: ProfessionalQualification[] = [
   {
     title: "Diploma in English",
     year: "2020",
-    issuer: "British Way English Academy (BWEA)",
+    issuer: "British Way English Academy",
     logo: britishWayLogo,
   },
 ];

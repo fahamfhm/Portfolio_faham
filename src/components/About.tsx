@@ -134,8 +134,8 @@ export default function About() {
           <aside className="about-aside" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
             <div className="datasheet education-timeline" aria-label="Educational timeline">
               <div className="datasheet-head">
-                <span className="mono">Education timeline</span>
-                <span className="mono-sm">Academic history</span>
+                <span className="mono">Academic Qualification</span>
+                
               </div>
               <ol className="education-timeline-list">
                 {educationHistory.map((entry) => (
@@ -145,10 +145,10 @@ export default function About() {
                     </span>
                     <div className="education-timeline-content">
                       <div className="education-timeline-heading">
-                        <h3>{entry.qualification}</h3>
+                        <h3>{entry.institution}</h3>
                         <span className="education-timeline-period">{entry.period}</span>
                       </div>
-                      <p>{entry.institution}</p>
+                      <p>{entry.qualification}</p>
                     </div>
                   </li>
                 ))}
@@ -158,7 +158,7 @@ export default function About() {
             <section className="datasheet about-professional-qualifications">
               <div className="datasheet-head">
                 <span className="mono">Professional qualifications</span>
-                <span className="mono-sm">Training record</span>
+                
               </div>
               <ul className="education-timeline-list about-qualification-list">
                 {professionalQualifications.map((qualification) => (
@@ -171,10 +171,10 @@ export default function About() {
                     </span>
                     <div className="education-timeline-content">
                       <div className="education-timeline-heading">
-                        <h3>{qualification.title}</h3>
+                        <h3>{qualification.issuer}</h3>
                         <span className="education-timeline-period">{qualification.year}</span>
                       </div>
-                      <p>{qualification.issuer}</p>
+                      <p>{qualification.title}</p>
                     </div>
                   </li>
                 ))}
