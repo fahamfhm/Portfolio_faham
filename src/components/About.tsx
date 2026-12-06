@@ -21,9 +21,9 @@ export default function About() {
         <SectionHead
           index="01"
           titleId="about-title"
-          kicker="About — profile & direction"
-          title="An aspiring cybersecurity professional with an engineer's grounding"
-          epigraph="I want to understand how systems fail before I am asked to keep them upright."
+          kicker="About — networks to security"
+          title="Networks are my foundation. Security is my direction."
+          epigraph="I bring an engineer’s curiosity to the systems I’m learning to protect."
         />
 
         <div className="about-grid">

@@ -13,7 +13,7 @@ export default function SectionHead({ index, kicker, title, epigraph, titleId }:
         <span className="sec-no">§ {index}</span>
         <span className="sec-rule" aria-hidden="true" />
       </div>
-      <div>
+      <div className="sec-content">
         <p className="sec-kicker">{kicker}</p>
         <h2 className="sec-title" id={titleId}>
           {title}

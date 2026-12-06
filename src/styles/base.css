@@ -167,7 +167,9 @@ ol {
   line-height: 1.55;
   color: var(--ink-2);
   max-width: 54ch;
-  margin: 16px 0 0;
+  margin: 16px 0 0 auto;
+  padding-right: 16px;
+  border-right: 1px solid var(--line-strong);
 }
 
 .lead {
@@ -214,18 +216,23 @@ ol {
 }
 
 .sec-no {
-  font-family: var(--f-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
+  font-family: var(--f-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--ink);
   white-space: nowrap;
+}
+
+.sec-no::first-letter {
+  color: var(--cyan);
 }
 
 .sec-rule {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, var(--line-strong), transparent);
+  background: linear-gradient(90deg, var(--cyan), var(--line-strong) 52%, transparent);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.9s 0.15s var(--ease);
@@ -245,9 +252,28 @@ ol {
   font-variant-numeric: tabular-nums;
 }
 
+.sec-content {
+  text-align: right;
+}
+
+.sec-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  margin-right: 12px;
+  vertical-align: middle;
+  background: var(--cyan);
+}
+
 .sec-title {
   font-size: clamp(2rem, 4.4vw, 3.35rem);
+  width: min(100%, 22ch);
   max-width: 22ch;
+  margin-left: auto;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
 }
 
 @media (min-width: 900px) {
@@ -262,10 +288,14 @@ ol {
     gap: 12px;
     padding-top: 8px;
   }
+  .sec-no {
+    font-size: clamp(2.2rem, 3.2vw, 2.8rem);
+    line-height: 0.9;
+  }
   .sec-rule {
     width: 100%;
     flex: none;
-    height: 1px;
+    height: 2px;
   }
 }
 

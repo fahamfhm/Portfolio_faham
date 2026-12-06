@@ -31,8 +31,8 @@ export default function Skills() {
           index="02"
           titleId="skills-title"
           kicker="Technical skills — 08 categories"
-          title="The toolkit, grouped the way I actually use it"
-          epigraph="No proficiency bars or invented percentages — only the technologies I work with and the contexts I work in."
+          title="From packets to platforms."
+          epigraph="From network analysis and security monitoring to software engineering and database design, this is the toolkit I’m building."
         />
 
         <div className="skills-grid">
