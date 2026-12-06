@@ -1,0 +1,126 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import About from "@/components/About";
+import BackToTop from "@/components/BackToTop";
+import Certifications from "@/components/Certifications";
+import Contact from "@/components/Contact";
+import Experience from "@/components/Experience";
+import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import MobileMenu from "@/components/MobileMenu";
+import ProjectDetail from "@/components/ProjectDetail";
+import Projects from "@/components/Projects";
+import Rail from "@/components/Rail";
+import Skills from "@/components/Skills";
+import TopBar from "@/components/TopBar";
+import Ventures from "@/components/Ventures";
+import { projects } from "@/data/projects";
+import { nav } from "@/data/site";
+import { useReveal } from "@/hooks/useReveal";
+import { useScrollState } from "@/hooks/useScrollState";
+
+const HASH_RE = /^#\/project\/(.+)$/;
+
+export default function App() {
+  const ids = nav.map((n) => n.id);
+  const { active, stuck, progress, showTop } = useScrollState(ids);
+  useReveal();
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [detailId, setDetailId] = useState<string | null>(null);
+  const pushed = useRef(false);
+
+  useEffect(() => {
+    const sync = () => {
+      const match = HASH_RE.exec(window.location.hash);
+      setDetailId(match ? match[1] : null);
+      if (!match) pushed.current = false;
+    };
+    sync();
+    window.addEventListener("popstate", sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("hashchange", sync);
+    };
+  }, []);
+
+  // Deep links such as #projects should land on their section after first paint.
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash || HASH_RE.test(hash)) return;
+    const id = hash.slice(1);
+    if (!id) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const open = useCallback((id: string) => {
+    if (!projects.some((p) => p.id === id)) return;
+    window.history.pushState({ project: id }, "", `#/project/${id}`);
+    pushed.current = true;
+    setDetailId(id);
+    setMenuOpen(false);
+  }, []);
+
+  const close = useCallback(() => {
+    const state = window.history.state as { project?: string } | null;
+    if (pushed.current && state?.project) {
+      window.history.back();
+    } else {
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${window.location.search}#projects`
+      );
+      setDetailId(null);
+      pushed.current = false;
+    }
+  }, []);
+
+  const activeProject = detailId ? (projects.find((p) => p.id === detailId) ?? null) : null;
+  const dialogOpen = menuOpen || Boolean(activeProject);
+
+  useEffect(() => {
+    document.body.classList.toggle("is-locked", dialogOpen);
+    return () => document.body.classList.remove("is-locked");
+  }, [dialogOpen]);
+
+  return (
+    <>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+
+      <div className="veil" aria-hidden="true" />
+
+      <Rail items={nav} active={active} progress={progress} />
+      <TopBar
+        active={active}
+        stuck={stuck}
+        menuOpen={menuOpen}
+        onOpenMenu={() => setMenuOpen(true)}
+      />
+
+      <main id="main-content">
+        <Hero />
+        <About />
+        <Skills />
+        <Projects onOpen={open} />
+        <Experience />
+        <Certifications />
+        <Ventures />
+        <Contact />
+      </main>
+
+      <Footer />
+
+      <BackToTop visible={showTop} />
+
+      {menuOpen ? <MobileMenu active={active} onClose={() => setMenuOpen(false)} /> : null}
+
+      {activeProject ? <ProjectDetail project={activeProject} onClose={close} /> : null}
+    </>
+  );
+}

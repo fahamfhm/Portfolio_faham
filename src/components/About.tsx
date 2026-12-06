@@ -1,0 +1,120 @@
+import SectionHead from "@/components/SectionHead";
+import rackDetail from "@/assets/images/rack-detail.jpg";
+import { profile } from "@/data/site";
+
+const sheet: { k: string; v: string }[] = [
+  { k: "Degree", v: "BSc (Hons) Information and Communication Technology" },
+  { k: "Specialisation", v: "Network Technology" },
+  { k: "Faculty", v: "Faculty of Technology" },
+  { k: "University", v: "University of Sri Jayewardenepura" },
+  { k: "Period", v: "2024 — Present" },
+  { k: "Primary direction", v: "Cybersecurity · Red team · SOC" },
+  { k: "Experience", v: "Software Engineering Intern — IT Starter (Pvt) Ltd" },
+  { k: "Ventures", v: "FlowSuite (Founder) · DCreate (Co-Founder)" },
+  { k: "Location", v: "Sri Lanka" },
+];
+
+export default function About() {
+  return (
+    <section id="about" className="section" aria-labelledby="about-title">
+      <div className="wrap">
+        <SectionHead
+          index="01"
+          titleId="about-title"
+          kicker="About — profile & direction"
+          title="An aspiring cybersecurity professional with an engineer's grounding"
+          epigraph="I want to understand how systems fail before I am asked to keep them upright."
+        />
+
+        <div className="about-grid">
+          <div className="prose" data-reveal>
+            <p className="lead">{profile.intro}</p>
+
+            <h3>Academic background</h3>
+            <p>
+              I am an undergraduate reading for a Bachelor of Information and Communication
+              Technology (Honours) — Network Technology at the Faculty of Technology, University of
+              Sri Jayewardenepura, Sri Lanka, from 2024 to the present. My studies cover computer
+              networks, network administration, information security, cybersecurity, software
+              engineering, operating systems, database systems and network infrastructure.
+            </p>
+
+            <h3>Technology journey</h3>
+            <p>
+              I came to security through engineering. Building software as an intern at IT Starter
+              (Pvt) Ltd — frontend work, REST API integration, database-driven applications,
+              debugging and testing — taught me how systems are supposed to behave. Studying
+              networks taught me how they actually behave. Cybersecurity is where those two
+              threads meet: understanding a system deeply enough to spot when something is wrong
+              with it.
+            </p>
+
+            <h3>Interest in cybersecurity</h3>
+            <p>
+              My practical work so far centres on a virtualised mini SOC lab built with Wazuh,
+              Sysmon and Windows event collection on VMware, network analysis with Nmap and
+              Wireshark, and a red-team lab that is still being developed. I am careful about
+              labelling: these are learning environments and active practical projects, not
+              professional SOC or penetration testing employment.
+            </p>
+
+            <h3>Building &amp; entrepreneurship</h3>
+            <p>
+              Alongside study and security work I found FlowSuite, where I build products such as
+              Flow POS and EdeXa, and I co-found DCreate, a digital and creative technology
+              initiative. Building my own products keeps my engineering honest — architecture,
+              data modelling and access control all have consequences when real users depend on
+              them.
+            </p>
+
+            <h3>Career aspirations</h3>
+            <p>
+              I am working toward roles in red team operations, penetration testing, security
+              operations (SOC), network security, vulnerability assessment and infrastructure
+              security — supported by a software engineering foundation and an entrepreneurial
+              habit of shipping things.
+            </p>
+
+            <div className="focus-list">
+              {profile.focus.map((f) => (
+                <div className="focus-pill" key={f.label}>
+                  <b>{f.label}</b>
+                  <span>{f.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+            <div className="datasheet">
+              <div className="datasheet-head">
+                <span className="mono">Profile data sheet</span>
+                <span className="mono-sm">Ref · FF-01</span>
+              </div>
+              {sheet.map((row) => (
+                <div className="ds-row" key={row.k}>
+                  <span className="k">{row.k}</span>
+                  <span className="v">{row.v}</span>
+                </div>
+              ))}
+            </div>
+
+            <figure className="figure">
+              <div className="figure-frame">
+                <img
+                  src={rackDetail}
+                  alt="Close-up of network switch ports with small status indicators glowing cyan in low light"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="fig-cap">
+                <span>Plate 02 · network infrastructure detail</span>
+                <span>Illustrative — not my lab</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
