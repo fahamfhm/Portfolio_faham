@@ -1,21 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import {
-  Activity,
-  Boxes,
-  Code2,
-  Database,
-  FileText,
-  FingerprintPattern,
-  Globe,
-  LockKeyhole,
-  Monitor,
-  MonitorActivity,
-  Network,
-  ScanSearch,
-  ShieldCheck,
-  Terminal,
-  Workflow,
-} from "lucide-react";
+import { Code2, Database, KeyRound, Monitor, MonitorActivity, Radar, ShieldCheck, Terminal } from "lucide-react";
 import type { IconType } from "react-icons";
 import {
   SiCss,
@@ -33,6 +17,7 @@ import {
   SiNodedotjs,
   SiOpenjdk,
   SiPhp,
+  SiPydantic,
   SiPostgresql,
   SiPostman,
   SiPython,
@@ -43,72 +28,87 @@ import {
   SiUbuntu,
   SiVmware,
   SiWireshark,
-  SiPydantic,
 } from "react-icons/si";
+import { FaWindows } from "react-icons/fa6";
 import { VscVscode } from "react-icons/vsc";
 import SectionHead from "@/components/SectionHead";
-import { skills } from "@/data/site";
+import { professionalSkillGroups, technologyStack, tools } from "@/data/site";
 
 const brandIcons: Record<string, IconType> = {
-  "Wireshark": SiWireshark,
+  Wireshark: SiWireshark,
   "Kali Linux": SiKalilinux,
   "Ubuntu Linux": SiUbuntu,
+  "Ubuntu Server": SiUbuntu,
+  "Windows 11": FaWindows,
   "VMware Workstation": SiVmware,
+  "Visual Studio Code": VscVscode,
+  Git: SiGit,
+  GitHub: SiGithub,
+  Postman: SiPostman,
   Python: SiPython,
   FastAPI: SiFastapi,
   JavaScript: SiJavascript,
   TypeScript: SiTypescript,
   Java: SiOpenjdk,
   PHP: SiPhp,
-  React: SiReact,
+  "React.js": SiReact,
   "Node.js": SiNodedotjs,
   "Express.js": SiExpress,
   Laravel: SiLaravel,
   Electron: SiElectron,
-  "HTML5": SiHtml5,
-  "CSS3": SiCss,
-  "React.js": SiReact,
-  SQLAlchemy: SiSqlalchemy,
-  Pydantic: SiPydantic,
+  HTML5: SiHtml5,
+  CSS3: SiCss,
   PostgreSQL: SiPostgresql,
   MySQL: SiMysql,
   MongoDB: SiMongodb,
   SQLite: SiSqlite,
-  Git: SiGit,
-  GitHub: SiGithub,
-  "Visual Studio Code": VscVscode,
-  Postman: SiPostman,
+  SQLAlchemy: SiSqlalchemy,
+  Pydantic: SiPydantic,
 };
 
 const brandColors: Record<string, string> = {
   Wireshark: "#1679a7",
   "Kali Linux": "#557c94",
   "Ubuntu Linux": "#e95420",
+  "Ubuntu Server": "#e95420",
+  "Windows 11": "#0078d4",
   "VMware Workstation": "#607078",
+  "Visual Studio Code": "#007acc",
+  Git: "#f05032",
+  GitHub: "#f0f6fc",
+  Postman: "#ff6c37",
   Python: "#3776ab",
   FastAPI: "#009688",
   JavaScript: "#f7df1e",
   TypeScript: "#3178c6",
   Java: "#ed8b00",
   PHP: "#777bb4",
-  React: "#61dafb",
   "Node.js": "#5fa04e",
   "Express.js": "#f0f0f0",
   Laravel: "#ff2d20",
   Electron: "#9feaf9",
-  "HTML5": "#e34f26",
-  "CSS3": "#663399",
+  HTML5: "#e34f26",
+  CSS3: "#663399",
   "React.js": "#61dafb",
-  SQLAlchemy: "#d71f00",
-  Pydantic: "#e92063",
   PostgreSQL: "#4169e1",
   MySQL: "#4479a1",
   MongoDB: "#47a248",
   SQLite: "#003b57",
-  Git: "#f05032",
-  GitHub: "#f0f6fc",
-  "Visual Studio Code": "#007acc",
-  Postman: "#ff6c37",
+  SQLAlchemy: "#d71f00",
+  Pydantic: "#e92063",
+};
+
+const conceptIcons: Record<string, LucideIcon> = {
+  Wazuh: ShieldCheck,
+  Sysmon: MonitorActivity,
+  Nmap: Radar,
+  "Windows Event Viewer": Monitor,
+  "Windows Defender Firewall": ShieldCheck,
+  PowerShell: Terminal,
+  "Linux Terminal": Terminal,
+  SSH: KeyRound,
+  SQL: Database,
+  Alembic: Database,
 };
 
 function renderSkillIcon(label: string) {
@@ -117,61 +117,53 @@ function renderSkillIcon(label: string) {
     return <BrandIcon size={20} color={brandColors[label]} aria-hidden="true" />;
   }
 
-  const Icon = getConceptIcon(label);
+  const Icon = conceptIcons[label] ?? Code2;
   return <Icon size={18} aria-hidden="true" />;
 }
 
-function getConceptIcon(label: string): LucideIcon {
-  if (/identity|permission|authentication/i.test(label)) {
-    return FingerprintPattern;
-  }
-  if (/zero trust/i.test(label)) {
-    return LockKeyhole;
-  }
-  if (
-    /log|event|alert|incident|monitor|detection|failed login|brute-force|file integrity|response|correlation/i.test(
-      label,
-    )
-  ) {
-    return Activity;
-  }
-  if (/security|siem|soc|firewall|vulnerability|access|zero trust/i.test(label)) {
-    return ShieldCheck;
-  }
-  if (/nmap|reconnaissance|scan|assessment/i.test(label)) {
-    return ScanSearch;
-  }
-  if (/network|tcp\/ip|ip address|subnet|dns|dhcp|nat|port|service/i.test(label)) {
-    return Network;
-  }
-  if (/windows/i.test(label)) {
-    return Monitor;
-  }
-  if (/linux|ubuntu|powershell|ssh|command line/i.test(label)) {
-    return Terminal;
-  }
-  if (/virtual|vmware/i.test(label)) {
-    return Boxes;
-  }
-  if (/database|sql|data|foreign key/i.test(label)) {
-    return Database;
-  }
-  if (/api|backend|server|integration/i.test(label)) {
-    return Workflow;
-  }
-  if (/frontend|web|user interface|html|css|react/i.test(label)) {
-    return Globe;
-  }
-  if (/git|debug|testing|postman|documentation|architecture/i.test(label)) {
-    return FileText;
-  }
-  if (/sysmon|endpoint/i.test(label)) {
-    return MonitorActivity;
-  }
-  if (/wazuh/i.test(label)) {
-    return ShieldCheck;
-  }
-  return Code2;
+function SkillOrbit({
+  items,
+  title,
+  subtitle,
+  tone,
+}: {
+  items: string[];
+  title: string;
+  subtitle: string;
+  tone: "tools" | "stack";
+}) {
+  return (
+    <div className={`skill-orbit skill-orbit--${tone}`}>
+      <svg className="skill-orbit-track" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="156" />
+      </svg>
+      <div className="orbit-center">
+        <h3>{title}</h3>
+        <span>{subtitle}</span>
+      </div>
+      <ul className="orbit-items" aria-label={`${title} ${subtitle}`}>
+        {items.map((item, index) => {
+          const angle = -Math.PI / 2 + (index * 2 * Math.PI) / items.length;
+          const left = 50 + Math.cos(angle) * 39;
+          const top = 50 + Math.sin(angle) * 39;
+
+          return (
+            <li
+              className="orbit-item"
+              key={item}
+              aria-label={item}
+              style={{ left: `${left}%`, top: `${top}%` }}
+            >
+              <span className="skill-icon">{renderSkillIcon(item)}</span>
+              <span className="skill-tooltip" aria-hidden="true">
+                {item}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
 }
 
 export default function Skills() {
@@ -185,17 +177,38 @@ export default function Skills() {
           epigraph="From network analysis and security monitoring to software engineering and database design, this is the toolkit I’m building."
         />
 
-        <ul className="skills-icons">
-          {skills.map((item) => (
-            <li className="skill-icon" key={item}>
-              <span className="visually-hidden">{item}</span>
-              {renderSkillIcon(item)}
-              <span className="skill-tooltip" aria-hidden="true">
-                {item}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <div className="skills-overview">
+          <article className="card skills-panel" aria-label="Tools ecosystem">
+            <SkillOrbit items={tools} title="TOOLS" subtitle="ECOSYSTEM" tone="tools" />
+          </article>
+
+          <article className="card skills-panel" aria-label="Technology stack">
+            <SkillOrbit items={technologyStack} title="STACK" subtitle="TECHNOLOGY" tone="stack" />
+          </article>
+        </div>
+
+        <article className="card professional-skills">
+          <header className="skills-panel-head">
+            <h3>Professional Skills</h3>
+          </header>
+          <div className="professional-skill-groups">
+            {professionalSkillGroups.map((group) => (
+              <section className="professional-skill-group" key={group.label}>
+                <h4>{group.label}</h4>
+                <p className="skill-hashtags">
+                  {group.items.map((skill) => (
+                    <span className="skill-hashtag" key={skill}>
+                      <span className="skill-hashtag-box">
+                        <span className="skill-hash">#</span>
+                        {skill}
+                      </span>
+                    </span>
+                  ))}
+                </p>
+              </section>
+            ))}
+          </div>
+        </article>
       </div>
     </section>
   );
