@@ -38,17 +38,19 @@ export default function About() {
                 <span className="about-entry-index">01</span>
                 <div className="about-entry-copy">
                   <div className="about-entry-title">
-                    <h3>Academic background</h3>
+                    <h3 tabIndex={0}>Academic background</h3>
                     <span>2024 — PRESENT</span>
                   </div>
-                  <p>
-                    I am an undergraduate reading for a Bachelor of Information and Communication
-                    Technology (Honours) — Network Technology at the Faculty of Technology,
-                    University of Sri Jayewardenepura, Sri Lanka, from 2024 to the present. My
-                    studies cover computer networks, network administration, information security,
-                    cybersecurity, software engineering, operating systems, database systems and
-                    network infrastructure.
-                  </p>
+                  <div className="about-entry-reveal" data-reveal="exclusive">
+                    <p>
+                      I am an undergraduate reading for a Bachelor of Information and Communication
+                      Technology (Honours) — Network Technology at the Faculty of Technology,
+                      University of Sri Jayewardenepura, Sri Lanka, from 2024 to the present. My
+                      studies cover computer networks, network administration, information security,
+                      cybersecurity, software engineering, operating systems, database systems and
+                      network infrastructure.
+                    </p>
+                  </div>
                 </div>
               </article>
 
@@ -56,17 +58,19 @@ export default function About() {
                 <span className="about-entry-index">02</span>
                 <div className="about-entry-copy">
                   <div className="about-entry-title">
-                    <h3>Technology journey</h3>
+                    <h3 tabIndex={0}>Technology journey</h3>
                     <span>ENGINEERING → SECURITY</span>
                   </div>
-                  <p>
-                    I came to security through engineering. Building software as an intern at IT
-                    Starter (Pvt) Ltd — frontend work, REST API integration, database-driven
-                    applications, debugging and testing — taught me how systems are supposed to
-                    behave. Studying networks taught me how they actually behave. Cybersecurity is
-                    where those two threads meet: understanding a system deeply enough to spot when
-                    something is wrong with it.
-                  </p>
+                  <div className="about-entry-reveal" data-reveal="exclusive">
+                    <p>
+                      I came to security through engineering. Building software as an intern at IT
+                      Starter (Pvt) Ltd — frontend work, REST API integration, database-driven
+                      applications, debugging and testing — taught me how systems are supposed to
+                      behave. Studying networks taught me how they actually behave. Cybersecurity is
+                      where those two threads meet: understanding a system deeply enough to spot when
+                      something is wrong with it.
+                    </p>
+                  </div>
                 </div>
               </article>
 
@@ -74,16 +78,18 @@ export default function About() {
                 <span className="about-entry-index">03</span>
                 <div className="about-entry-copy">
                   <div className="about-entry-title">
-                    <h3>Security practice</h3>
+                    <h3 tabIndex={0}>Security practice</h3>
                     <span>LABS / LEARNING</span>
                   </div>
-                  <p>
-                    My practical work so far centres on a virtualised mini SOC lab built with
-                    Wazuh, Sysmon and Windows event collection on VMware, network analysis with
-                    Nmap and Wireshark, and a red-team lab that is still being developed. I am
-                    careful about labelling: these are learning environments and active practical
-                    projects, not professional SOC or penetration testing employment.
-                  </p>
+                  <div className="about-entry-reveal" data-reveal="exclusive">
+                    <p>
+                      My practical work so far centres on a virtualised mini SOC lab built with
+                      Wazuh, Sysmon and Windows event collection on VMware, network analysis with
+                      Nmap and Wireshark, and a red-team lab that is still being developed. I am
+                      careful about labelling: these are learning environments and active practical
+                      projects, not professional SOC or penetration testing employment.
+                    </p>
+                  </div>
                 </div>
               </article>
 
@@ -91,16 +97,18 @@ export default function About() {
                 <span className="about-entry-index">04</span>
                 <div className="about-entry-copy">
                   <div className="about-entry-title">
-                    <h3>Building &amp; entrepreneurship</h3>
+                    <h3 tabIndex={0}>Building &amp; entrepreneurship</h3>
                     <span>PRODUCTS / VENTURES</span>
                   </div>
-                  <p>
-                    Alongside study and security work I found FlowSuite, where I build products
-                    such as Flow POS and EdeXa, and I co-found DCreate, a digital and creative
-                    technology initiative. Building my own products keeps my engineering honest —
-                    architecture, data modelling and access control all have consequences when
-                    real users depend on them.
-                  </p>
+                  <div className="about-entry-reveal" data-reveal="exclusive">
+                    <p>
+                      Alongside study and security work I found FlowSuite, where I build products
+                      such as Flow POS and EdeXa, and I co-found DCreate, a digital and creative
+                      technology initiative. Building my own products keeps my engineering honest —
+                      architecture, data modelling and access control all have consequences when
+                      real users depend on them.
+                    </p>
+                  </div>
                 </div>
               </article>
 
@@ -108,15 +116,17 @@ export default function About() {
                 <span className="about-entry-index">05</span>
                 <div className="about-entry-copy">
                   <div className="about-entry-title">
-                    <h3>Career aspirations</h3>
+                    <h3 tabIndex={0}>Career aspirations</h3>
                     <span>WHERE I’M HEADING</span>
                   </div>
-                  <p>
-                    I am working toward roles in red team operations, penetration testing, security
-                    operations (SOC), network security, vulnerability assessment and infrastructure
-                    security — supported by a software engineering foundation and an entrepreneurial
-                    habit of shipping things.
-                  </p>
+                  <div className="about-entry-reveal" data-reveal="exclusive">
+                    <p>
+                      I am working toward roles in red team operations, penetration testing,
+                      security operations (SOC), network security, vulnerability assessment and
+                      infrastructure security — supported by a software engineering foundation and
+                      an entrepreneurial habit of shipping things.
+                    </p>
+                  </div>
                 </div>
               </article>
             </div>
