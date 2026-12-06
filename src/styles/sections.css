@@ -2245,174 +2245,112 @@
   background: var(--line-strong);
 }
 
-/* ---------------- 05 Learning & certifications ---------------- */
+/* ---------------- 04 Credentials ---------------- */
 
-.cert-hero {
+.credential-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(24px, 3.5vw, 44px);
-  align-items: stretch;
-}
-
-@media (min-width: 900px) {
-  .cert-hero {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  }
-}
-
-.score-panel {
-  position: relative;
-  border: 1px solid rgba(6, 182, 212, 0.35);
-  border-radius: 4px;
-  background: linear-gradient(160deg, rgba(6, 182, 212, 0.1), rgba(15, 23, 42, 0.9) 55%),
-    var(--panel);
-  padding: clamp(24px, 3.5vw, 40px);
-  overflow: hidden;
-}
-
-.score-panel::after {
-  content: "";
-  position: absolute;
-  right: -60px;
-  top: -60px;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.28), transparent 70%);
-  pointer-events: none;
-}
-
-.score {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  font-family: var(--f-display);
-  font-weight: 700;
-  font-size: clamp(3.6rem, 10vw, 6.4rem);
-  letter-spacing: -0.05em;
-  line-height: 1;
-  color: #a5f3fc;
-  font-variant-numeric: tabular-nums;
-  margin: 16px 0 6px;
-}
-
-.score span {
-  font-family: var(--f-mono);
-  font-size: clamp(0.9rem, 1.6vw, 1.1rem);
-  letter-spacing: 0.1em;
-  color: var(--muted);
-}
-
-.score-label {
-  font-family: var(--f-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
-
-.cert-grid {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 16px;
   margin-top: clamp(28px, 4vw, 44px);
 }
 
-.cert-card {
+.credential-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 290px;
+  overflow: hidden;
+  padding: clamp(20px, 2.6vw, 28px);
   border: 1px solid var(--line);
-  border-top: 2px solid var(--line-strong);
   border-radius: 4px;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.9), rgba(11, 18, 32, 0.9));
-  padding: 22px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(6, 182, 212, 0.1), transparent 42%),
+    linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(11, 18, 32, 0.92));
   transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
-.cert-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(99, 102, 241, 0.4);
+.credential-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(6, 182, 212, 0.48);
 }
 
-.cert-card.state-passed {
-  border-top-color: var(--cyan);
-}
-.cert-card.state-planned {
-  border-top-color: var(--indigo);
-}
-.cert-card.state-placeholder {
-  border-style: dashed;
-  border-top-style: solid;
-}
-
-.cert-card h3 {
-  font-size: 1.15rem;
-  margin: 14px 0 8px;
-}
-
-.cert-issuer {
-  font-family: var(--f-mono);
-  font-size: 0.63rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.cert-meta {
-  font-family: var(--f-mono);
-  font-size: 0.86rem;
-  letter-spacing: 0.06em;
-  color: var(--ink);
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-  font-variant-numeric: tabular-nums;
-}
-
-.cert-note {
-  margin-top: 12px;
-  font-size: 0.88rem;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.learn-panel {
-  margin-top: clamp(28px, 4vw, 44px);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: rgba(11, 18, 32, 0.7);
-  padding: clamp(20px, 3vw, 32px);
-}
-
-.learn-list {
-  display: grid;
-  gap: 10px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
-  margin-top: 18px;
-}
-
-.learn-item {
+.credential-card-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  justify-content: space-between;
   gap: 12px;
-  padding: 13px 15px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: rgba(15, 23, 42, 0.6);
-  font-size: 0.92rem;
-  color: var(--ink-2);
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
-.learn-item:hover {
-  border-color: rgba(99, 102, 241, 0.45);
-  color: #fff;
+.credential-kind,
+.credential-meta {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
-.learn-item svg {
-  color: #818cf8;
+.credential-kind {
+  color: var(--cyan);
+}
+
+.credential-meta {
+  color: var(--muted);
+  text-align: right;
+}
+
+.credential-mark {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
   flex: none;
+  margin: 26px 0 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: rgba(7, 11, 20, 0.72);
+  color: var(--muted);
+  transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
 }
 
-/* ---------------- 06 Ventures ---------------- */
+.credential-mark img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: grayscale(1);
+  transition: filter 0.25s var(--ease);
+}
+
+.credential-card:hover .credential-mark {
+  border-color: rgba(6, 182, 212, 0.55);
+  color: var(--cyan);
+}
+
+.credential-card:hover .credential-mark img {
+  filter: grayscale(0);
+}
+
+.credential-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.12rem;
+}
+
+.credential-issuer {
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.credential-note {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+/* ---------------- 05 Ventures ---------------- */
 
 .venture-band {
   position: relative;

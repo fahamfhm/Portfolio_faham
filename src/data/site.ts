@@ -24,7 +24,7 @@ export const nav: NavItem[] = [
   { id: "about", label: "About", index: "01" },
   { id: "projects", label: "Projects", index: "02" },
   { id: "experience", label: "Experience", index: "03" },
-  { id: "learning", label: "Learning", index: "04" },
+  { id: "credentials", label: "Credentials", index: "04" },
   { id: "ventures", label: "Ventures", index: "05" },
   { id: "contact", label: "Contact", index: "06" },
 ];
@@ -186,7 +186,7 @@ export const volunteerExperience: ExperienceTimelineEntry[] = [
       "I was part of the Media Crew for the IEEE EMBS Student Branch Chapter at the University of Sri Jayewardenepura.",
   },
   {
-    period: "Dates not specified",
+    period: "Jan 2024 — Dec 2024",
     role: "Media and Marketing Team Member — Jpura Xtreme 2.0",
     organization: "IEEE CS Student Branch Chapter — University of Sri Jayewardenepura",
     logo: ieeeComputerSocietyUsjLogo,
