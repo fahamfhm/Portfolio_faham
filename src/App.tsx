@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import About from "@/components/About";
 import BackToTop from "@/components/BackToTop";
 import Certifications from "@/components/Certifications";
@@ -12,6 +12,7 @@ import Projects from "@/components/Projects";
 import Rail from "@/components/Rail";
 import Skills from "@/components/Skills";
 import TopBar from "@/components/TopBar";
+import ThemeToggle, { type Theme } from "@/components/ThemeToggle";
 import WorkCredentials from "@/components/WorkCredentials";
 import { projects } from "@/data/projects";
 import { nav } from "@/data/site";
@@ -19,17 +20,26 @@ import { useReveal } from "@/hooks/useReveal";
 import { useScrollState } from "@/hooks/useScrollState";
 
 const HASH_RE = /^#\/project\/(.+)$/;
+const THEME_STORAGE_KEY = "portfolio-theme";
 
 export default function App() {
   const ids = nav.map((n) => n.id);
   const { active, stuck, showTop } = useScrollState(ids);
   useReveal();
 
+  const [theme, setTheme] = useState<Theme>(() =>
+    window.localStorage.getItem(THEME_STORAGE_KEY) === "light" ? "light" : "dark"
+  );
   const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [detailId, setDetailId] = useState<string | null>(null);
   const pushed = useRef(false);
   const finishLoading = useCallback(() => setLoading(false), []);
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme]);
 
   useEffect(() => {
     const sync = () => {
@@ -114,11 +124,15 @@ export default function App() {
         <Skills />
         <Projects onOpen={open} />
         <Certifications />
-        <Contact />
+        <Contact theme={theme} />
       </main>
 
       <Footer />
 
+      <ThemeToggle
+        theme={theme}
+        onToggle={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
+      />
       <BackToTop visible={showTop} />
 
       {menuOpen ? <MobileMenu active={active} onClose={() => setMenuOpen(false)} /> : null}

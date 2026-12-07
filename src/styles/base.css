@@ -4,10 +4,13 @@
    ============================================================ */
 
 :root {
+  color-scheme: dark;
   --bg: #070b14;
   --panel: #0f172a;
   --panel-2: #0b1220;
   --panel-3: #131c31;
+  --surface-card: linear-gradient(180deg, rgba(15, 23, 42, 0.9), rgba(11, 18, 32, 0.9));
+  --surface-panel: linear-gradient(180deg, rgba(15, 23, 42, 0.85), rgba(11, 18, 32, 0.85));
 
   --line: rgba(148, 163, 184, 0.14);
   --line-strong: rgba(148, 163, 184, 0.3);
@@ -35,6 +38,32 @@
   --f-serif: "Newsreader", Georgia, serif;
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --panel-2: #f1f5f9;
+  --panel-3: #e2e8f0;
+  --surface-card: linear-gradient(180deg, #ffffff, #f1f5f9);
+  --surface-panel: linear-gradient(180deg, #ffffff, #f1f5f9);
+
+  --line: rgba(15, 23, 42, 0.1);
+  --line-strong: rgba(15, 23, 42, 0.24);
+
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #475569;
+  --dim: #64748b;
+
+  --indigo: #4f46e5;
+  --cyan: #0e7490;
+  --violet: #7c3aed;
+  --amber: #b45309;
+
+  --accent: var(--indigo);
+  --alert: #b91c1c;
 }
 
 *,
@@ -131,12 +160,12 @@ ol {
   background: var(--panel-2);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: var(--panel-3);
   border: 2px solid var(--panel-2);
   border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--line-strong);
 }
 
 /* ---------- typography utilities ---------- */
@@ -392,7 +421,7 @@ ol {
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--ink-2);
-  background: rgba(15, 23, 42, 0.75);
+  background: var(--panel-2);
   border: 1px solid var(--line);
   border-radius: 2px;
   transition: border-color 0.2s var(--ease), color 0.2s var(--ease),
@@ -473,7 +502,7 @@ ol {
 
 .card {
   position: relative;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.9), rgba(11, 18, 32, 0.9));
+  background: var(--surface-card);
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: clamp(20px, 2.4vw, 30px);
@@ -501,7 +530,7 @@ ol {
 }
 
 .panel {
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.85), rgba(11, 18, 32, 0.85));
+  background: var(--surface-panel);
   border: 1px solid var(--line);
   border-radius: 4px;
 }

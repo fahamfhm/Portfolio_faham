@@ -3,6 +3,7 @@ import Cal, { getCalApi } from "@calcom/embed-react";
 import type { LucideIcon } from "lucide-react";
 import { GitBranch, Link2, Mail, MapPin } from "lucide-react";
 import SectionHead from "@/components/SectionHead";
+import type { Theme } from "@/components/ThemeToggle";
 import { contact } from "@/data/site";
 
 const icons: Record<string, LucideIcon> = {
@@ -12,21 +13,25 @@ const icons: Record<string, LucideIcon> = {
   location: MapPin,
 };
 
-export default function Contact() {
+interface ContactProps {
+  theme: Theme;
+}
+
+export default function Contact({ theme }: ContactProps) {
   useEffect(() => {
     void (async () => {
       const cal = await getCalApi({ namespace: "portfolio" });
       cal("ui", {
         hideEventTypeDetails: false,
-        theme: "dark",
+        theme,
         layout: "month_view",
         cssVarsPerTheme: {
           dark: { "cal-bg": "#070b14", "cal-bg-muted": "#070b14" },
-          light: { "cal-bg": "#070b14", "cal-bg-muted": "#070b14" },
+          light: { "cal-bg": "#f8fafc", "cal-bg-muted": "#f8fafc" },
         },
       });
     })();
-  }, []);
+  }, [theme]);
 
   return (
     <section id="contact" className="section" aria-labelledby="contact-title">
@@ -74,6 +79,7 @@ export default function Contact() {
 
           <div className="booking-panel" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
             <Cal
+              key={theme}
               namespace="portfolio"
               calLink="faham-fahim-bttsnu/portfolio"
               style={{
@@ -84,7 +90,7 @@ export default function Contact() {
               }}
               config={{
                 layout: "month_view",
-                theme: "dark",
+                theme,
                 useSlotsViewOnSmallScreen: "true",
               }}
             />
