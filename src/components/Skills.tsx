@@ -131,6 +131,22 @@ function renderSkillIcon(label: string) {
 }
 
 const technologyItems = [...tools, ...technologyStack];
+const iconCycleStepSeconds = 0.4;
+const iconCycleDuration = `${technologyItems.length * iconCycleStepSeconds}s`;
+const iconAnimationDelays = (() => {
+  const order = Array.from({ length: technologyItems.length }, (_, index) => index);
+
+  for (let index = order.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [order[index], order[swapIndex]] = [order[swapIndex], order[index]];
+  }
+
+  const delays = new Array<number>(technologyItems.length);
+  order.forEach((iconIndex, sequenceIndex) => {
+    delays[iconIndex] = sequenceIndex * iconCycleStepSeconds;
+  });
+  return delays;
+})();
 export default function Skills() {
   return (
     <section id="skills" className="section" aria-labelledby="skills-title">
@@ -143,7 +159,7 @@ export default function Skills() {
         />
 
         <ul className="skills-icon-list" aria-label="Tools and technologies">
-          {technologyItems.map((item) => (
+          {technologyItems.map((item, index) => (
             <li key={item}>
               <span
                 className="skills-tech-icon"
@@ -151,6 +167,10 @@ export default function Skills() {
                 aria-label={item}
                 title={item}
                 tabIndex={0}
+                style={{
+                  animationDelay: `${iconAnimationDelays[index]}s`,
+                  animationDuration: iconCycleDuration,
+                }}
               >
                 <span className="skills-tech-icon-glyph" aria-hidden="true">
                   {renderSkillIcon(item)}
