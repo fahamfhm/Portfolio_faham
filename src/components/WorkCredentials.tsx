@@ -31,37 +31,17 @@ function ExperienceTimelineColumn({
 
       <ol className="experience-timeline-list">
         {entries.map((entry) => {
-          const hasLogo = Boolean(entry.logo || entry.logoLabel);
-
           return (
             <li
-              className={`experience-timeline-entry${hasLogo ? " experience-timeline-entry--with-logo" : ""}`}
+              className="experience-timeline-entry"
               key={`${entry.period}-${entry.role}`}
               tabIndex={revealSummaryOnHover ? 0 : undefined}
             >
-              {hasLogo ? (
-                <span
-                  className={`timeline-logo${entry.logoLabel ? " timeline-logo--initials" : ""}`}
-                >
-                  {entry.logo ? (
-                    <img src={entry.logo} alt="" />
-                  ) : (
-                    <span aria-hidden="true">{entry.logoLabel}</span>
-                  )}
-                </span>
-              ) : null}
               <div className="experience-timeline-content">
-                {hasLogo ? (
-                  <div className="experience-timeline-heading">
-                    <h4>{organizationFirst ? entry.organization : entry.role}</h4>
-                    <span className="experience-timeline-period">{entry.period}</span>
-                  </div>
-                ) : (
-                  <>
-                    <span className="experience-timeline-period">{entry.period}</span>
-                    <h4>{organizationFirst ? entry.organization : entry.role}</h4>
-                  </>
-                )}
+                <div className="experience-timeline-heading">
+                  <h4>{organizationFirst ? entry.organization : entry.role}</h4>
+                  <span className="experience-timeline-period">{entry.period}</span>
+                </div>
                 <p className="experience-timeline-organization">
                   {organizationFirst ? entry.role : entry.organization}
                 </p>
