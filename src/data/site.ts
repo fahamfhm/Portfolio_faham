@@ -580,13 +580,13 @@ export const contact = {
     {
       id: "linkedin",
       label: "LinkedIn",
-      value: "linkedin.com/in/fahamfahim",
+      value: "fahamfahim",
       href: "https://www.linkedin.com/in/fahamfahim",
     },
     {
       id: "github",
       label: "GitHub",
-      value: "github.com/fahamfhm",
+      value: "fahamfhm",
       href: "https://github.com/fahamfhm",
     },
     { id: "location", label: "Location", value: "Sri Lanka", href: null },

@@ -1,4 +1,4 @@
-import { nav } from "@/data/site";
+import { contact, nav } from "@/data/site";
 
 export default function Footer() {
   return (
@@ -21,7 +21,7 @@ export default function Footer() {
             <nav aria-label="Footer sections">
               {nav.slice(1).map((item) => (
                 <a className="footer-link" href={`#${item.id}`} key={item.id}>
-                  {item.index} — {item.label}
+                  {item.label}
                 </a>
               ))}
             </nav>
@@ -29,15 +29,19 @@ export default function Footer() {
 
           <div>
             <h4>Presence</h4>
-            <span className="footer-link" style={{ cursor: "default" }}>
-              Email — to be provided
-            </span>
-            <span className="footer-link" style={{ cursor: "default" }}>
-              LinkedIn — to be provided
-            </span>
-            <span className="footer-link" style={{ cursor: "default" }}>
-              GitHub — to be provided
-            </span>
+            {contact.channels
+              .filter((channel) => channel.id !== "location")
+              .map((channel) => (
+                <a
+                  className="footer-link"
+                  href={channel.href ?? undefined}
+                  key={channel.id}
+                  target={channel.id === "email" ? undefined : "_blank"}
+                  rel={channel.id === "email" ? undefined : "noreferrer noopener"}
+                >
+                  {channel.label} — {channel.value}
+                </a>
+              ))}
             <a
               className="footer-link"
               href="https://flowsuite.cc"
