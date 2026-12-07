@@ -889,8 +889,8 @@ main {
   width: 44px;
   height: 44px;
   padding: 0;
-  background: var(--panel);
-  border: 1px solid var(--line-strong);
+  background: transparent;
+  border: 0;
   border-radius: 3px;
   color: var(--ink);
   font-family: var(--f-mono);
@@ -898,9 +898,8 @@ main {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
-  backdrop-filter: blur(6px);
+  backdrop-filter: none;
   transition: bottom 0.3s var(--ease), color 0.2s var(--ease),
-    border-color 0.2s var(--ease),
     background 0.2s var(--ease);
 }
 
@@ -919,8 +918,8 @@ main {
   width: 44px;
   height: 44px;
   padding: 0;
-  background: var(--panel);
-  border: 1px solid var(--line-strong);
+  background: transparent;
+  border: 0;
   border-radius: 3px;
   color: var(--ink);
   font-family: var(--f-mono);
@@ -928,12 +927,12 @@ main {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
-  backdrop-filter: blur(6px);
+  backdrop-filter: none;
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
   transition: opacity 0.3s var(--ease), transform 0.3s var(--ease),
-    border-color 0.2s var(--ease);
+    color 0.2s var(--ease);
 }
 
 .to-top.is-on {
@@ -944,7 +943,6 @@ main {
 
 .theme-toggle:hover,
 .to-top:hover {
-  border-color: var(--cyan);
   color: var(--cyan);
 }
 
