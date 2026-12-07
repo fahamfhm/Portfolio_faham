@@ -1,6 +1,14 @@
-import { useEffect, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
-import { Code2, Database, KeyRound, Monitor, MonitorActivity, Radar, ShieldCheck, Terminal } from "lucide-react";
+import {
+  Code2,
+  Database,
+  KeyRound,
+  Monitor,
+  MonitorActivity,
+  Radar,
+  ShieldCheck,
+  Terminal,
+} from "lucide-react";
 import type { IconType } from "react-icons";
 import {
   SiCss,
@@ -115,95 +123,54 @@ const conceptIcons: Record<string, LucideIcon> = {
 function renderSkillIcon(label: string) {
   const BrandIcon = brandIcons[label];
   if (BrandIcon) {
-    return <BrandIcon size={24} color={brandColors[label]} aria-hidden="true" />;
+    return <BrandIcon size={18} color={brandColors[label]} aria-hidden="true" />;
   }
 
   const Icon = conceptIcons[label] ?? Code2;
-  return <Icon size={24} aria-hidden="true" />;
+  return <Icon size={18} aria-hidden="true" />;
 }
 
-function SkillOrbit({
-  items,
+function SkillCollection({
   title,
-  subtitle,
+  label,
+  description,
+  items,
   tone,
 }: {
-  items: string[];
   title: string;
-  subtitle: string;
+  label: string;
+  description: string;
+  items: string[];
   tone: "tools" | "stack";
 }) {
   return (
-    <div className={`skill-orbit skill-orbit--${tone}`}>
-      <svg className="skill-orbit-track" viewBox="0 0 400 400" aria-hidden="true">
-        <circle cx="200" cy="200" r="156" />
-      </svg>
-      <div className="orbit-center">
-        <h3>{title}</h3>
-        <span>{subtitle}</span>
-      </div>
-      <ul className="orbit-items" aria-label={`${title} ${subtitle}`}>
-        {items.map((item, index) => {
-          const angle = -Math.PI / 2 + (index * 2 * Math.PI) / items.length;
-          const left = 50 + Math.cos(angle) * 39;
-          const top = 50 + Math.sin(angle) * 39;
-
-          return (
-            <li
-              className="orbit-item"
-              key={item}
-              aria-label={item}
-              style={{ left: `${left}%`, top: `${top}%` }}
-            >
-              <span className="orbit-item-content">
-                <span className="skill-icon">{renderSkillIcon(item)}</span>
-                <span className="skill-tooltip" aria-hidden="true">
-                  {item}
-                </span>
-              </span>
-            </li>
-          );
-        })}
+    <article className={`card skills-collection-card skills-collection-card--${tone}`} data-reveal>
+      <header className="skills-collection-head">
+        <div>
+          <p className="skills-card-label">{label}</p>
+          <h3>{title}</h3>
+        </div>
+        <span className="skills-item-count">{String(items.length).padStart(2, "0")}</span>
+      </header>
+      <p className="skills-collection-description">{description}</p>
+      <ul className="skills-token-list" aria-label={title}>
+        {items.map((item) => (
+          <li className="skills-token" key={item}>
+            <span className="skills-token-icon">{renderSkillIcon(item)}</span>
+            <span>{item}</span>
+          </li>
+        ))}
       </ul>
-    </div>
+    </article>
   );
 }
 
+const professionalSkillCount = professionalSkillGroups.reduce(
+  (count, group) => count + group.items.length,
+  0
+);
+
 export default function Skills() {
-  const [activePanel, setActivePanel] = useState(0);
-  const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
-
-  useEffect(() => {
-    const steps = stepRefs.current.filter((step): step is HTMLDivElement => step !== null);
-    const updateFromScrollPosition = () => {
-      const focusLine = window.innerHeight * 0.5;
-      const activeIndex = steps.findIndex((step) => {
-        const bounds = step.getBoundingClientRect();
-        return bounds.top <= focusLine && bounds.bottom >= focusLine;
-      });
-
-      if (activeIndex >= 0) {
-        setActivePanel(activeIndex);
-      } else if (steps.length > 0) {
-        const firstStep = steps[0].getBoundingClientRect();
-        const lastStep = steps[steps.length - 1].getBoundingClientRect();
-        if (focusLine < firstStep.top) setActivePanel(0);
-        else if (focusLine > lastStep.bottom) setActivePanel(steps.length - 1);
-      }
-    };
-
-    updateFromScrollPosition();
-    window.addEventListener("scroll", updateFromScrollPosition, { passive: true });
-    window.addEventListener("resize", updateFromScrollPosition);
-    return () => {
-      window.removeEventListener("scroll", updateFromScrollPosition);
-      window.removeEventListener("resize", updateFromScrollPosition);
-    };
-  }, []);
-
-  const panelState = (index: number) =>
-    activePanel === index ? "is-active" : activePanel > index ? "is-exited" : "is-upcoming";
-
   return (
     <section id="skills" className="section" aria-labelledby="skills-title">
       <div className="wrap">
@@ -214,85 +181,49 @@ export default function Skills() {
           epigraph="From network analysis and security monitoring to software engineering and database design, this is the toolkit I’m building."
         />
 
-        <div className="skills-story">
-          <div className="skills-story-stage">
-            <article
-              className={`skills-story-panel skills-story-panel--ecosystem ${panelState(0)}`}
-              aria-label="Tools and technology stack"
-            >
-              <div className="skills-story-row">
-                <div className="card skills-panel skills-story-card">
-                  <header className="skills-panel-head">
-                    <h3 id="skills-tools-title">WHAT I WORK WITH</h3>
-                    <span>01 / 02</span>
-                  </header>
-                  <div className="skills-panel-details">
-                    <SkillOrbit items={tools} title="TOOLS" subtitle="ECOSYSTEM" tone="tools" />
-                  </div>
-                </div>
-
-                <div className="card skills-panel skills-story-card">
-                  <header className="skills-panel-head">
-                    <h3 id="skills-stack-title">WHAT I BUILD WITH</h3>
-                    <span>01 / 02</span>
-                  </header>
-                  <div className="skills-panel-details">
-                    <SkillOrbit
-                      items={technologyStack}
-                      title="STACK"
-                      subtitle="TECHNOLOGY"
-                      tone="stack"
-                    />
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article
-              className={`skills-story-panel skills-story-panel--professional ${panelState(1)}`}
-              aria-labelledby="skills-professional-title"
-            >
-              <div className="card skills-panel skills-story-card professional-skills">
-                <header className="skills-panel-head">
-                  <h3 id="skills-professional-title">WHAT I CAN DO</h3>
-                  <span>02 / 02</span>
-                </header>
-                <div className="skills-panel-details">
-                  <div className="professional-skill-groups">
-                    {professionalSkillGroups.map((group) => (
-                      <section className="professional-skill-group" key={group.label}>
-                        <h4>{group.label}</h4>
-                        <p className="skill-hashtags">
-                          {group.items.map((skill) => (
-                            <span className="skill-hashtag" key={skill}>
-                              <span className="skill-hashtag-box">
-                                <span className="skill-hash">#</span>
-                                {skill}
-                              </span>
-                            </span>
-                          ))}
-                        </p>
-                      </section>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div className="skills-story-steps" aria-hidden="true">
-            {[0, 1].map((step) => (
-              <div
-                className="skills-story-step"
-                key={step}
-                ref={(element) => {
-                  stepRefs.current[step] = element;
-                }}
-              />
-            ))}
-            <div className="skills-story-tail" />
-          </div>
+        <div className="skills-collection-grid">
+          <SkillCollection
+            title="Tools & environments"
+            label="01 / DAILY TOOLKIT"
+            description="Security, operating-system, and development tools."
+            items={tools}
+            tone="tools"
+          />
+          <SkillCollection
+            title="Technology stack"
+            label="02 / LANGUAGES & FRAMEWORKS"
+            description="Languages, frameworks, and data technologies."
+            items={technologyStack}
+            tone="stack"
+          />
         </div>
+
+        <section className="skills-capabilities" aria-labelledby="skills-capabilities-title">
+          <header className="skills-capabilities-head">
+            <div>
+              <p className="skills-card-label">03 / AREAS OF PRACTICE</p>
+              <h3 id="skills-capabilities-title">Skills in practice</h3>
+            </div>
+            <span>{String(professionalSkillCount).padStart(2, "0")} AREAS</span>
+          </header>
+
+          <div className="skills-category-grid">
+            {professionalSkillGroups.map((group, index) => (
+              <article className="card skills-category-card" data-reveal key={group.label}>
+                <header className="skills-category-head">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <h4>{group.label}</h4>
+                  <span>{String(group.items.length).padStart(2, "0")}</span>
+                </header>
+                <ul className="skills-capability-list" aria-label={group.label}>
+                  {group.items.map((skill) => (
+                    <li key={skill}>{skill}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
       </div>
     </section>
   );
