@@ -130,6 +130,22 @@ export default function Certifications() {
                   }
                 }}
               >
+                {selectedBadge ? (
+                  <aside
+                    className="badge-wallet-detail"
+                    key={selectedBadge.id}
+                    aria-label="Selected badge details"
+                    aria-live="polite"
+                  >
+                    <img className="badge-wallet-detail-image" src={selectedBadge.image} alt="" />
+                    <div>
+                      <h3>{selectedBadge.title}</h3>
+                      <p>{selectedBadge.issuer}</p>
+                      <span>{selectedBadge.dateLabel}</span>
+                    </div>
+                  </aside>
+                ) : null}
+
                 <div className="badge-wallet-grid" role="group" aria-label="Choose a badge">
                   {digitalBadges.map((badge, index) => (
                     <button
@@ -157,22 +173,6 @@ export default function Certifications() {
                     </button>
                   ))}
                 </div>
-
-                {selectedBadge ? (
-                  <aside
-                    className="badge-wallet-detail"
-                    key={selectedBadge.id}
-                    aria-label="Selected badge details"
-                    aria-live="polite"
-                  >
-                    <img className="badge-wallet-detail-image" src={selectedBadge.image} alt="" />
-                    <div>
-                      <h3>{selectedBadge.title}</h3>
-                      <p>{selectedBadge.issuer}</p>
-                      <span>{selectedBadge.dateLabel}</span>
-                    </div>
-                  </aside>
-                ) : null}
               </div>
             </div>
           </div>

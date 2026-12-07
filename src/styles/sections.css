@@ -2400,14 +2400,14 @@
 }
 
 .badge-wallet-layout--selected {
-  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .badge-wallet-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(76px, 96px));
   align-items: center;
-  justify-content: start;
+  justify-content: center;
   gap: clamp(16px, 2.4vw, 28px);
 }
 
@@ -2448,9 +2448,11 @@
 
 .badge-wallet-detail {
   display: grid;
-  grid-template-columns: minmax(88px, 136px) minmax(0, 1fr);
+  grid-template-columns: minmax(112px, 160px) minmax(0, 1fr);
   align-items: center;
   gap: clamp(16px, 2.4vw, 28px);
+  justify-self: center;
+  width: min(100%, 560px);
   animation: badge-detail-in 300ms var(--ease) both;
 }
 
@@ -2597,19 +2599,16 @@
 }
 
 @media (max-width: 900px) {
-  .badge-wallet-layout--selected {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .badge-wallet-detail {
     grid-template-columns: 100px minmax(0, 1fr);
-    max-width: 560px;
   }
 }
 
 @media (max-width: 540px) {
   .badge-wallet-grid {
-    grid-template-columns: repeat(auto-fill, minmax(68px, 80px));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
     gap: 18px;
   }
@@ -2619,8 +2618,8 @@
   }
 
   .badge-wallet-detail {
-    grid-template-columns: 84px minmax(0, 1fr);
-    gap: 16px;
+    grid-template-columns: clamp(72px, 22vw, 84px) minmax(0, 1fr);
+    gap: clamp(12px, 4vw, 16px);
   }
 }
 
@@ -2822,7 +2821,7 @@
 
 @media (min-width: 960px) {
   .contact-grid {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.8fr);
     align-items: start;
   }
 }
@@ -2881,14 +2880,14 @@
   color: var(--muted);
 }
 
-.form-panel {
+.booking-panel {
   border: 1px solid var(--line);
   border-radius: 4px;
   background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(11, 18, 32, 0.92));
   padding: clamp(22px, 3vw, 34px);
 }
 
-.form-head {
+.booking-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2898,109 +2897,25 @@
   border-bottom: 1px solid var(--line);
 }
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin-bottom: 16px;
-}
-
-.field label {
-  font-family: var(--f-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.field input,
-.field textarea {
+.calendar-booking-frame {
+  display: block;
   width: 100%;
-  padding: 13px 14px;
-  background: rgba(7, 11, 20, 0.75);
-  border: 1px solid var(--line);
+  height: clamp(760px, 82vh, 900px);
+  border: 0;
   border-radius: 3px;
-  color: var(--ink);
-  font-size: 0.95rem;
-  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
-.field input::placeholder,
-.field textarea::placeholder {
-  color: #475569;
-}
-
-.field input:focus,
-.field textarea:focus {
-  outline: none;
-  border-color: rgba(6, 182, 212, 0.65);
-  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.14);
-}
-
-.field input.is-error,
-.field textarea.is-error {
-  border-color: #f87171;
-}
-
-.field textarea {
-  min-height: 150px;
-  resize: vertical;
-}
-
-.field-err {
-  font-family: var(--f-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #f87171;
-}
-
-.form-note {
-  display: flex;
-  gap: 12px;
-  padding: 14px 16px;
-  border-left: 2px solid var(--amber);
-  background: rgba(245, 158, 11, 0.07);
-  font-size: 0.88rem;
-  color: var(--ink-2);
-  margin-bottom: 20px;
-  border-radius: 0 3px 3px 0;
-}
-
-.form-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-}
-
-.form-done {
-  border: 1px solid rgba(6, 182, 212, 0.4);
-  border-radius: 4px;
-  background: rgba(6, 182, 212, 0.07);
-  padding: clamp(20px, 3vw, 30px);
-  animation: card-in 0.4s var(--ease) backwards;
-}
-
-.form-done h3 {
-  font-size: 1.3rem;
-  margin-bottom: 10px;
-}
-
-.form-done pre {
-  margin: 16px 0;
-  padding: 16px;
-  background: rgba(7, 11, 20, 0.8);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  white-space: pre-wrap;
-  word-break: break-word;
-  font-family: var(--f-mono);
-  font-size: 0.76rem;
+.booking-fallback {
+  margin: 14px 0 0;
+  color: var(--muted);
   line-height: 1.7;
-  color: var(--ink-2);
-  max-height: 260px;
-  overflow: auto;
+}
+
+.booking-fallback a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--cyan);
 }
 
 /* ------------------------------------------------------------
