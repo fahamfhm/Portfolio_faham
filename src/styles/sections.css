@@ -294,7 +294,7 @@
 
 .education-timeline-entry {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 11px;
   padding: 0 0 16px;
@@ -651,23 +651,23 @@
   border-radius: 3px;
 }
 
-.experience-logo-gallery {
+.logo-marquee-gallery {
   margin-top: clamp(24px, 3vw, 36px);
   overflow: hidden;
 }
 
-.experience-logo-marquee {
+.logo-marquee {
   overflow: hidden;
   padding: 8px 0;
 }
 
-.experience-logo-track {
+.logo-marquee-track {
   display: flex;
   width: max-content;
-  animation: experience-logo-scroll 36s linear infinite;
+  animation: logo-marquee-scroll 26s linear infinite;
 }
 
-.experience-logo-list {
+.logo-marquee-list {
   display: flex;
   align-items: center;
   flex: none;
@@ -677,13 +677,13 @@
   list-style: none;
 }
 
-.experience-logo-item {
+.logo-marquee-item {
   display: grid;
   flex: none;
   place-items: center;
 }
 
-.experience-logo-mark {
+.logo-marquee-mark {
   display: grid;
   width: 52px;
   height: 52px;
@@ -694,7 +694,7 @@
     transform 220ms ease;
 }
 
-.experience-logo-mark img {
+.logo-marquee-mark img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -702,7 +702,7 @@
   transition: filter 220ms ease;
 }
 
-.experience-logo-mark--initials {
+.logo-marquee-mark--initials {
   color: #475569;
   font-family: var(--f-mono);
   font-size: 0.58rem;
@@ -710,26 +710,21 @@
   letter-spacing: 0.01em;
 }
 
-.experience-logo-item:hover .experience-logo-mark {
+.logo-marquee-item:hover .logo-marquee-mark {
   transform: translateY(-2px);
 }
 
-.experience-logo-item:hover .experience-logo-mark img {
+.logo-marquee-item:hover .logo-marquee-mark img {
   filter: grayscale(0);
 }
 
-.experience-logo-item:hover .experience-logo-mark--initials {
+.logo-marquee-item:hover .logo-marquee-mark--initials {
   color: var(--cyan);
 }
 
-.experience-logo-marquee:hover .experience-logo-track,
-.experience-logo-marquee:focus-within .experience-logo-track {
-  animation-play-state: paused;
-}
-
-@keyframes experience-logo-scroll {
+@keyframes logo-marquee-scroll {
   to {
-    transform: translateX(-50%);
+    transform: translateX(-25%);
   }
 }
 
@@ -748,25 +743,25 @@
   .experience-highlight-column .experience-timeline-entry,
   .experience-highlight-column .timeline-logo img,
   .experience-highlight-column .timeline-logo--initials,
-  .experience-logo-track,
-  .experience-logo-mark,
-  .experience-logo-mark img {
+  .logo-marquee-track,
+  .logo-marquee-mark,
+  .logo-marquee-mark img {
     transition: none;
   }
 
-  .experience-logo-marquee {
+  .logo-marquee {
     overflow-x: auto;
   }
 
-  .experience-logo-track {
+  .logo-marquee-track {
     animation: none;
   }
 
-  .experience-logo-list--duplicate {
+  .logo-marquee-list--duplicate {
     display: none;
   }
 
-  .experience-logo-item:hover .experience-logo-mark {
+  .logo-marquee-item:hover .logo-marquee-mark {
     transform: none;
   }
 }

@@ -1,4 +1,5 @@
 import SectionHead from "@/components/SectionHead";
+import LogoMarquee from "@/components/LogoMarquee";
 import { educationHistory, professionalQualifications, profile } from "@/data/site";
 
 export default function About() {
@@ -135,14 +136,10 @@ export default function About() {
             <div className="datasheet education-timeline" aria-label="Educational timeline">
               <div className="datasheet-head">
                 <span className="mono">Academic Qualification</span>
-                
               </div>
               <ol className="education-timeline-list">
                 {educationHistory.map((entry) => (
                   <li className="education-timeline-entry" key={entry.period}>
-                    <span className="timeline-logo">
-                      <img src={entry.logo} alt="" />
-                    </span>
                     <div className="education-timeline-content">
                       <div className="education-timeline-heading">
                         <h3>{entry.institution}</h3>
@@ -158,7 +155,6 @@ export default function About() {
             <section className="datasheet about-professional-qualifications">
               <div className="datasheet-head">
                 <span className="mono">Professional qualifications</span>
-                
               </div>
               <ul className="education-timeline-list about-qualification-list">
                 {professionalQualifications.map((qualification) => (
@@ -166,9 +162,6 @@ export default function About() {
                     className="education-timeline-entry about-qualification-entry"
                     key={qualification.title}
                   >
-                    <span className="timeline-logo">
-                      <img src={qualification.logo} alt="" />
-                    </span>
                     <div className="education-timeline-content">
                       <div className="education-timeline-heading">
                         <h3>{qualification.issuer}</h3>
@@ -182,6 +175,20 @@ export default function About() {
             </section>
           </aside>
         </div>
+
+        <LogoMarquee
+          label="Academic and professional qualification logos"
+          logos={[
+            ...educationHistory.map((entry) => ({
+              name: entry.institution,
+              logo: entry.logo,
+            })),
+            ...professionalQualifications.map((qualification) => ({
+              name: qualification.issuer,
+              logo: qualification.logo,
+            })),
+          ]}
+        />
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import SectionHead from "@/components/SectionHead";
-import ExperienceLogoMarquee from "@/components/ExperienceLogoMarquee";
+import LogoMarquee from "@/components/LogoMarquee";
 import {
   professionalWorkExperience,
   volunteerExperience,
@@ -109,7 +109,14 @@ export default function WorkCredentials() {
           />
         </div>
 
-        <ExperienceLogoMarquee />
+        <LogoMarquee
+          label="Experience organization logos"
+          logos={[...professionalWorkExperience, ...volunteerExperience].map((entry) => ({
+            name: entry.organization,
+            logo: entry.logo,
+            initials: entry.logoLabel,
+          }))}
+        />
       </div>
     </section>
   );
