@@ -64,10 +64,12 @@ export default function Contact() {
               style={{
                 width: "100%",
                 height: "100%",
-                overflow: "scroll",
+                overflow: "hidden",
+                overscrollBehavior: "contain",
               }}
               config={{
                 layout: "month_view",
+                theme: "dark",
                 useSlotsViewOnSmallScreen: "true",
               }}
             />
