@@ -2357,12 +2357,24 @@
 
 /* ---------------- 04 Credentials ---------------- */
 
+#credentials {
+  padding-top: 0;
+}
+
 .credential-collection {
   margin-top: clamp(28px, 4vw, 44px);
 }
 
 .credential-collection--additional {
   margin-top: clamp(36px, 5vw, 56px);
+}
+
+#credentials .badge-wallet-collection {
+  margin-top: 0;
+}
+
+.badge-wallet-stage-content {
+  width: 100%;
 }
 
 .credential-collection-head {
@@ -2618,8 +2630,10 @@
   }
 
   .badge-wallet-detail {
-    grid-template-columns: clamp(72px, 22vw, 84px) minmax(0, 1fr);
+    grid-template-columns: clamp(72px, 22vw, 84px) minmax(0, auto);
     gap: clamp(12px, 4vw, 16px);
+    width: fit-content;
+    max-width: 100%;
   }
 }
 
