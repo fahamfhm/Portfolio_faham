@@ -123,47 +123,14 @@ const conceptIcons: Record<string, LucideIcon> = {
 function renderSkillIcon(label: string) {
   const BrandIcon = brandIcons[label];
   if (BrandIcon) {
-    return <BrandIcon size={18} color={brandColors[label]} aria-hidden="true" />;
+    return <BrandIcon size={26} color={brandColors[label]} aria-hidden="true" />;
   }
 
   const Icon = conceptIcons[label] ?? Code2;
-  return <Icon size={18} aria-hidden="true" />;
+  return <Icon size={26} aria-hidden="true" />;
 }
 
-function SkillCollection({
-  title,
-  label,
-  description,
-  items,
-  tone,
-}: {
-  title: string;
-  label: string;
-  description: string;
-  items: string[];
-  tone: "tools" | "stack";
-}) {
-  return (
-    <article className={`card skills-collection-card skills-collection-card--${tone}`} data-reveal>
-      <header className="skills-collection-head">
-        <div>
-          <p className="skills-card-label">{label}</p>
-          <h3>{title}</h3>
-        </div>
-        <span className="skills-item-count">{String(items.length).padStart(2, "0")}</span>
-      </header>
-      <p className="skills-collection-description">{description}</p>
-      <ul className="skills-token-list" aria-label={title}>
-        {items.map((item) => (
-          <li className="skills-token" key={item}>
-            <span className="skills-token-icon">{renderSkillIcon(item)}</span>
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    </article>
-  );
-}
+const technologyItems = [...tools, ...technologyStack];
 
 const professionalSkillCount = professionalSkillGroups.reduce(
   (count, group) => count + group.items.length,
@@ -181,30 +148,31 @@ export default function Skills() {
           epigraph="From network analysis and security monitoring to software engineering and database design, this is the toolkit I’m building."
         />
 
-        <div className="skills-collection-grid">
-          <SkillCollection
-            title="Tools & environments"
-            label="01 / DAILY TOOLKIT"
-            description="Security, operating-system, and development tools."
-            items={tools}
-            tone="tools"
-          />
-          <SkillCollection
-            title="Technology stack"
-            label="02 / LANGUAGES & FRAMEWORKS"
-            description="Languages, frameworks, and data technologies."
-            items={technologyStack}
-            tone="stack"
-          />
-        </div>
+        <ul className="skills-icon-list" aria-label="Tools and technologies">
+          {technologyItems.map((item) => (
+            <li key={item}>
+              <span
+                className="skills-tech-icon"
+                role="img"
+                aria-label={item}
+                title={item}
+                tabIndex={0}
+              >
+                <span className="skills-tech-icon-glyph" aria-hidden="true">
+                  {renderSkillIcon(item)}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
 
         <section className="skills-capabilities" aria-labelledby="skills-capabilities-title">
           <header className="skills-capabilities-head">
             <div>
-              <p className="skills-card-label">03 / AREAS OF PRACTICE</p>
+              <p className="skills-card-label">02 / ALL SKILLS</p>
               <h3 id="skills-capabilities-title">Skills in practice</h3>
             </div>
-            <span>{String(professionalSkillCount).padStart(2, "0")} AREAS</span>
+            <span>{String(professionalSkillCount).padStart(2, "0")} SKILLS</span>
           </header>
 
           <div className="skills-category-grid">
