@@ -131,11 +131,7 @@ function renderSkillIcon(label: string) {
 }
 
 const technologyItems = [...tools, ...technologyStack];
-
-const professionalSkillCount = professionalSkillGroups.reduce(
-  (count, group) => count + group.items.length,
-  0
-);
+const professionalSkills = professionalSkillGroups.flatMap((group) => group.items);
 
 export default function Skills() {
   return (
@@ -166,32 +162,11 @@ export default function Skills() {
           ))}
         </ul>
 
-        <section className="skills-capabilities" aria-labelledby="skills-capabilities-title">
-          <header className="skills-capabilities-head">
-            <div>
-              <p className="skills-card-label">02 / ALL SKILLS</p>
-              <h3 id="skills-capabilities-title">Skills in practice</h3>
-            </div>
-            <span>{String(professionalSkillCount).padStart(2, "0")} SKILLS</span>
-          </header>
-
-          <div className="skills-category-grid">
-            {professionalSkillGroups.map((group, index) => (
-              <article className="card skills-category-card" data-reveal key={group.label}>
-                <header className="skills-category-head">
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <h4>{group.label}</h4>
-                  <span>{String(group.items.length).padStart(2, "0")}</span>
-                </header>
-                <ul className="skills-capability-list" aria-label={group.label}>
-                  {group.items.map((skill) => (
-                    <li key={skill}>{skill}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
+        <ul className="skills-plain-list" aria-label="All skills">
+          {professionalSkills.map((skill) => (
+            <li key={skill}>{skill}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );
