@@ -131,8 +131,6 @@ function renderSkillIcon(label: string) {
 }
 
 const technologyItems = [...tools, ...technologyStack];
-const professionalSkills = professionalSkillGroups.flatMap((group) => group.items);
-
 export default function Skills() {
   return (
     <section id="skills" className="section" aria-labelledby="skills-title">
@@ -162,11 +160,32 @@ export default function Skills() {
           ))}
         </ul>
 
-        <ul className="skills-plain-list" aria-label="All skills">
-          {professionalSkills.map((skill) => (
-            <li key={skill}>{skill}</li>
-          ))}
-        </ul>
+        <div className="skills-hexagon-grid">
+          {professionalSkillGroups.map((group, index) => {
+            const splitAt = Math.ceil(group.items.length / 2);
+            const titleId = `skills-category-${index}`;
+
+            return (
+              <article className="skills-hexagon" key={group.label}>
+                <div className="skills-hexagon-content">
+                  <ul aria-labelledby={titleId}>
+                    {group.items.slice(0, splitAt).map((skill) => (
+                      <li key={skill}>{skill}</li>
+                    ))}
+                  </ul>
+                  <h3 className="skills-hexagon-title" id={titleId}>
+                    {group.label}
+                  </h3>
+                  <ul aria-labelledby={titleId}>
+                    {group.items.slice(splitAt).map((skill) => (
+                      <li key={skill}>{skill}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
