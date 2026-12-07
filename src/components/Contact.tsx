@@ -16,7 +16,15 @@ export default function Contact() {
   useEffect(() => {
     void (async () => {
       const cal = await getCalApi({ namespace: "portfolio" });
-      cal("ui", { hideEventTypeDetails: false, layout: "month_view" });
+      cal("ui", {
+        hideEventTypeDetails: false,
+        theme: "dark",
+        layout: "month_view",
+        cssVarsPerTheme: {
+          dark: { "cal-bg": "#070b14", "cal-bg-muted": "#070b14" },
+          light: { "cal-bg": "#070b14", "cal-bg-muted": "#070b14" },
+        },
+      });
     })();
   }, []);
 
@@ -36,6 +44,8 @@ export default function Contact() {
             <div>
               {contact.channels.map((channel) => {
                 const Icon = icons[channel.id] ?? Mail;
+                const isExternal =
+                  channel.href !== null && !channel.href.startsWith("mailto:");
                 return (
                   <div className="channel" key={channel.id}>
                     <span className="channel-ico" aria-hidden="true">
@@ -43,18 +53,23 @@ export default function Contact() {
                     </span>
                     <div className="channel-txt">
                       <b>{channel.label}</b>
-                      <span className={channel.pending ? "pending" : undefined}>
-                        {channel.value}
-                      </span>
+                      {channel.href ? (
+                        <a
+                          href={channel.href}
+                          target={isExternal ? "_blank" : undefined}
+                          rel={isExternal ? "noreferrer" : undefined}
+                        >
+                          {channel.value}
+                        </a>
+                      ) : (
+                        <span>{channel.value}</span>
+                      )}
                     </div>
                   </div>
                 );
               })}
             </div>
 
-            <p className="contact-aside">
-              Email, LinkedIn and GitHub contact details will be added once available.
-            </p>
           </div>
 
           <div className="booking-panel" data-reveal style={{ "--i": 1 } as React.CSSProperties}>

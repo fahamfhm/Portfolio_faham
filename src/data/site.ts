@@ -566,14 +566,29 @@ export const ventures: Venture[] = [
 ];
 
 export const contact = {
-  email: null as string | null,
-  linkedin: null as string | null,
-  github: null as string | null,
+  email: "fahamfahim2003@gmail.com",
+  linkedin: "https://www.linkedin.com/in/fahamfahim",
+  github: "https://github.com/fahamfhm",
   location: "Sri Lanka",
   channels: [
-    { id: "email", label: "Email", value: "Address to be provided", pending: true },
-    { id: "linkedin", label: "LinkedIn", value: "Profile URL to be provided", pending: true },
-    { id: "github", label: "GitHub", value: "Profile URL to be provided", pending: true },
-    { id: "location", label: "Location", value: "Sri Lanka", pending: false },
+    {
+      id: "email",
+      label: "Email",
+      value: "fahamfahim2003@gmail.com",
+      href: "mailto:fahamfahim2003@gmail.com",
+    },
+    {
+      id: "linkedin",
+      label: "LinkedIn",
+      value: "linkedin.com/in/fahamfahim",
+      href: "https://www.linkedin.com/in/fahamfahim",
+    },
+    {
+      id: "github",
+      label: "GitHub",
+      value: "github.com/fahamfhm",
+      href: "https://github.com/fahamfhm",
+    },
+    { id: "location", label: "Location", value: "Sri Lanka", href: null },
   ],
 };

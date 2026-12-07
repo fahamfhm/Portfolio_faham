@@ -2618,28 +2618,19 @@
   color: var(--dim);
 }
 
+.channel-txt a,
 .channel-txt span {
   font-size: 0.96rem;
   color: var(--ink-2);
 }
 
-.channel-txt span.pending {
-  color: var(--muted);
-  font-style: italic;
-  font-family: var(--f-serif);
+.channel-txt a {
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
 }
 
-.contact-aside {
-  margin-top: 24px;
-  padding: 16px 18px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 3px;
-  background: rgba(15, 23, 42, 0.5);
-  font-family: var(--f-mono);
-  font-size: 0.65rem;
-  line-height: 1.8;
-  letter-spacing: 0.06em;
-  color: var(--muted);
+.channel-txt a:hover {
+  color: var(--ink);
 }
 
 .booking-panel {
