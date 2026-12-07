@@ -881,12 +881,14 @@ main {
 .theme-toggle {
   position: fixed;
   right: 20px;
-  bottom: 76px;
+  bottom: 20px;
   z-index: 45;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 12px 15px;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   background: var(--panel);
   border: 1px solid var(--line-strong);
   border-radius: 3px;
@@ -897,8 +899,13 @@ main {
   text-transform: uppercase;
   cursor: pointer;
   backdrop-filter: blur(6px);
-  transition: color 0.2s var(--ease), border-color 0.2s var(--ease),
+  transition: bottom 0.3s var(--ease), color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
     background 0.2s var(--ease);
+}
+
+.theme-toggle.is-above-top {
+  bottom: 76px;
 }
 
 .to-top {
@@ -908,8 +915,10 @@ main {
   z-index: 45;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 12px 15px;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   background: var(--panel);
   border: 1px solid var(--line-strong);
   border-radius: 3px;
@@ -937,6 +946,36 @@ main {
 .to-top:hover {
   border-color: var(--cyan);
   color: var(--cyan);
+}
+
+.theme-toggle::after,
+.to-top::after {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  padding: 7px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--ink);
+  content: attr(data-tooltip);
+  font-family: var(--f-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(4px, -50%);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.theme-toggle:hover::after,
+.theme-toggle:focus-visible::after,
+.to-top:hover::after,
+.to-top:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%);
 }
 
 @media (min-width: 1080px) {

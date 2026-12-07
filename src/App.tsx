@@ -132,6 +132,7 @@ export default function App() {
       <ThemeToggle
         theme={theme}
         onToggle={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
+        backToTopVisible={showTop}
       />
       <BackToTop visible={showTop} />
 
