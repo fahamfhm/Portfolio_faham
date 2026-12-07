@@ -2577,14 +2577,14 @@
 
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(30px, 4vw, 56px);
+  grid-template-columns: minmax(220px, 0.65fr) minmax(0, 2.8fr);
+  align-items: start;
+  gap: clamp(24px, 3vw, 40px);
 }
 
-@media (min-width: 960px) {
+@media (max-width: 1099px) {
   .contact-grid {
-    grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.8fr);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2643,41 +2643,19 @@
 }
 
 .booking-panel {
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(11, 18, 32, 0.92));
-  padding: clamp(22px, 3vw, 34px);
+  min-width: 0;
+  width: min(100%, 850px);
+  /* Cal.com renders its branding footer just below the booking panel. */
+  height: 448px;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: 14px;
 }
 
-.booking-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding-bottom: 18px;
-  margin-bottom: 22px;
-  border-bottom: 1px solid var(--line);
-}
-
-.calendar-booking-frame {
-  display: block;
-  width: 100%;
-  height: clamp(760px, 82vh, 900px);
-  border: 0;
-  border-radius: 3px;
-}
-
-.booking-fallback {
-  margin: 14px 0 0;
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-.booking-fallback a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--cyan);
+@media (max-width: 959px) {
+  .booking-panel {
+    height: clamp(600px, 80vh, 760px);
+  }
 }
 
 /* ------------------------------------------------------------

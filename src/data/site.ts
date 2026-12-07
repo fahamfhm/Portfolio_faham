@@ -570,7 +570,6 @@ export const contact = {
   linkedin: null as string | null,
   github: null as string | null,
   location: "Sri Lanka",
-  meetingUrl: "https://calendar.app.google/oGJBqqKwAt3AAGNeA",
   channels: [
     { id: "email", label: "Email", value: "Address to be provided", pending: true },
     { id: "linkedin", label: "LinkedIn", value: "Profile URL to be provided", pending: true },

@@ -1,5 +1,7 @@
+import { useEffect } from "react";
+import Cal, { getCalApi } from "@calcom/embed-react";
 import type { LucideIcon } from "lucide-react";
-import { ArrowUpRight, GitBranch, Link2, Mail, MapPin } from "lucide-react";
+import { GitBranch, Link2, Mail, MapPin } from "lucide-react";
 import SectionHead from "@/components/SectionHead";
 import { contact } from "@/data/site";
 
@@ -11,6 +13,13 @@ const icons: Record<string, LucideIcon> = {
 };
 
 export default function Contact() {
+  useEffect(() => {
+    void (async () => {
+      const cal = await getCalApi({ namespace: "portfolio" });
+      cal("ui", { hideEventTypeDetails: false, layout: "month_view" });
+    })();
+  }, []);
+
   return (
     <section id="contact" className="section" aria-labelledby="contact-title">
       <div className="wrap">
@@ -44,30 +53,24 @@ export default function Contact() {
             </div>
 
             <p className="contact-aside">
-              Select an available date and time in the calendar to book a meeting. Email, LinkedIn
-              and GitHub details are not published yet.
+              Email, LinkedIn and GitHub contact details will be added once available.
             </p>
           </div>
 
           <div className="booking-panel" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-            <div className="booking-head">
-              <span className="mono">Choose a date and time</span>
-              <span className="mono-sm">GOOGLE CALENDAR</span>
-            </div>
-
-            <iframe
-              className="calendar-booking-frame"
-              src={contact.meetingUrl}
-              title="Choose an available date and time for a Google Calendar meeting"
-              loading="lazy"
+            <Cal
+              namespace="portfolio"
+              calLink="faham-fahim-bttsnu/portfolio"
+              style={{
+                width: "100%",
+                height: "100%",
+                overflow: "scroll",
+              }}
+              config={{
+                layout: "month_view",
+                useSlotsViewOnSmallScreen: "true",
+              }}
             />
-            <p className="booking-fallback mono-sm">
-              Calendar not loading?{" "}
-              <a href={contact.meetingUrl} target="_blank" rel="noopener noreferrer">
-                Open the booking page
-                <ArrowUpRight size={13} aria-hidden="true" />
-              </a>
-            </p>
           </div>
         </div>
       </div>
