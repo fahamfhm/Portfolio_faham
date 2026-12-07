@@ -31,9 +31,8 @@ export const nav: NavItem[] = [
   { id: "home", label: "Home", index: "00" },
   { id: "about", label: "About", index: "01" },
   { id: "projects", label: "Projects", index: "02" },
-  { id: "credentials", label: "Credentials", index: "03" },
-  { id: "ventures", label: "Ventures", index: "04" },
-  { id: "contact", label: "Contact", index: "05" },
+  { id: "ventures", label: "Ventures", index: "03" },
+  { id: "contact", label: "Contact", index: "04" },
 ];
 
 export const profile = {

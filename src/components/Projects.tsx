@@ -1,86 +1,24 @@
-import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import SectionHead from "@/components/SectionHead";
 import { categoryLabels, projects } from "@/data/projects";
+import useScrollProgressIndex from "@/hooks/useScrollProgressIndex";
 
 interface ProjectsProps {
   onOpen: (id: string) => void;
 }
 
 export default function Projects({ onOpen }: ProjectsProps) {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const stickyRef = useRef<HTMLDivElement>(null);
-  const selectedIndexRef = useRef(-1);
-  const [selectedId, setSelectedId] = useState(
-    projects.find((project) => project.featured)?.id ?? projects[0]?.id ?? ""
-  );
-
-  const selectedProject = projects.find((project) => project.id === selectedId) ?? projects[0];
-  const selectedIndex = selectedProject
-    ? projects.findIndex((project) => project.id === selectedProject.id)
-    : -1;
-  selectedIndexRef.current = selectedIndex;
-
-  useEffect(() => {
-    let frame = 0;
-
-    const updateSelectedProject = () => {
-      if (frame) window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        const stage = stageRef.current;
-        const sticky = stickyRef.current;
-        if (!stage || !sticky || projects.length < 2) return;
-
-        const stageTop = stage.getBoundingClientRect().top + window.scrollY;
-        const scrollDistance = Math.max(1, stage.offsetHeight - sticky.offsetHeight);
-        const progress = Math.min(
-          1,
-          Math.max(0, (window.scrollY - stageTop) / scrollDistance)
-        );
-        const nextIndex = Math.round(progress * (projects.length - 1));
-
-        if (nextIndex !== selectedIndexRef.current) {
-          selectedIndexRef.current = nextIndex;
-          setSelectedId(projects[nextIndex].id);
-        }
-      });
-    };
-
-    window.addEventListener("scroll", updateSelectedProject, { passive: true });
-    window.addEventListener("resize", updateSelectedProject);
-    updateSelectedProject();
-
-    return () => {
-      window.removeEventListener("scroll", updateSelectedProject);
-      window.removeEventListener("resize", updateSelectedProject);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  const navigateToProject = (index: number) => {
-    const stage = stageRef.current;
-    const sticky = stickyRef.current;
-    if (!stage || !sticky) {
-      setSelectedId(projects[index].id);
-      return;
-    }
-
-    const stageTop = stage.getBoundingClientRect().top + window.scrollY;
-    const scrollDistance = Math.max(0, stage.offsetHeight - sticky.offsetHeight);
-    const progress = projects.length > 1 ? index / (projects.length - 1) : 0;
-    window.scrollTo({
-      top: stageTop + scrollDistance * progress,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-    });
-  };
+  const defaultIndex = projects.findIndex((project) => project.featured);
+  const fallbackIndex = defaultIndex >= 0 ? defaultIndex : 0;
+  const { stageRef, stickyRef, activeIndex, navigateToIndex } =
+    useScrollProgressIndex(projects.length);
+  const selectedIndex = activeIndex ?? fallbackIndex;
+  const selectedProject = projects[selectedIndex] ?? projects[0];
 
   const moveSelection = (step: number) => {
-    if (projects.length < 2 || selectedIndex < 0) return;
+    if (projects.length < 2) return;
     const nextIndex = (selectedIndex + step + projects.length) % projects.length;
-    navigateToProject(nextIndex);
+    navigateToIndex(nextIndex);
   };
 
   return (
@@ -96,11 +34,11 @@ export default function Projects({ onOpen }: ProjectsProps) {
 
         {selectedProject ? (
           <div
-            className="project-scroll-stage"
+            className="scroll-index-stage"
             ref={stageRef}
-            style={{ "--project-count": projects.length } as React.CSSProperties}
+            style={{ "--scroll-item-count": projects.length } as React.CSSProperties}
           >
-            <div className="project-scroll-sticky" ref={stickyRef}>
+            <div className="scroll-index-sticky" ref={stickyRef}>
               <div
                 className="project-showcase"
                 role="region"
@@ -186,7 +124,7 @@ export default function Projects({ onOpen }: ProjectsProps) {
                           className={`project-showcase-page${project.id === selectedProject.id ? " is-active" : ""}`}
                           aria-label={`Show project ${project.index}: ${project.title}`}
                           aria-pressed={project.id === selectedProject.id}
-                          onClick={() => navigateToProject(index)}
+                          onClick={() => navigateToIndex(index)}
                         >
                           {String(index + 1).padStart(2, "0")}
                         </button>

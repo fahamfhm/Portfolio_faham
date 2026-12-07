@@ -1205,13 +1205,13 @@
 
 /* ---------------- 03 Projects ---------------- */
 
-.project-scroll-stage {
+.scroll-index-stage {
   position: relative;
-  height: calc(var(--project-count) * 100vh);
-  height: calc(var(--project-count) * 100svh);
+  height: calc(var(--scroll-item-count) * 100vh);
+  height: calc(var(--scroll-item-count) * 100svh);
 }
 
-.project-scroll-sticky {
+.scroll-index-sticky {
   position: sticky;
   top: 0;
   display: flex;
@@ -2393,6 +2393,7 @@
 
 .badge-wallet-layout {
   display: grid;
+  width: 100%;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: clamp(24px, 4vw, 48px);

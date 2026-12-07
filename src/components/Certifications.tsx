@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BadgeCheck } from "lucide-react";
 import SectionHead from "@/components/SectionHead";
+import useScrollProgressIndex from "@/hooks/useScrollProgressIndex";
 import { certifications, digitalBadges, professionalQualifications } from "@/data/site";
 
 interface CredentialCardData {
@@ -71,8 +72,29 @@ function CredentialCard({
 }
 
 export default function Certifications() {
-  const [selectedBadgeId, setSelectedBadgeId] = useState<string | null>(null);
-  const selectedBadge = digitalBadges.find((badge) => badge.id === selectedBadgeId);
+  const [previewBadgeId, setPreviewBadgeId] = useState<string | null>(null);
+  const [dismissScrollBadge, setDismissScrollBadge] = useState(false);
+  const {
+    stageRef: badgeStageRef,
+    stickyRef: badgeStickyRef,
+    activeIndex: scrollBadgeIndex,
+    navigateToIndex: navigateToBadge,
+  } = useScrollProgressIndex(digitalBadges.length);
+  const scrollBadge =
+    scrollBadgeIndex === null ? undefined : digitalBadges[scrollBadgeIndex];
+  const selectedBadge =
+    digitalBadges.find((badge) => badge.id === previewBadgeId) ??
+    (dismissScrollBadge ? undefined : scrollBadge);
+
+  useEffect(() => {
+    const clearPreview = () => {
+      setPreviewBadgeId(null);
+      setDismissScrollBadge(false);
+    };
+
+    window.addEventListener("scroll", clearPreview, { passive: true });
+    return () => window.removeEventListener("scroll", clearPreview);
+  }, []);
 
   return (
     <section id="credentials" className="section" aria-labelledby="credentials-title">
@@ -87,50 +109,72 @@ export default function Certifications() {
 
         <div className="credential-collection badge-wallet-collection">
           <div
-            className={`badge-wallet-layout${selectedBadge ? " badge-wallet-layout--selected" : ""}`}
-            role="region"
-            aria-label="Digital badge wallet"
-            onMouseLeave={() => setSelectedBadgeId(null)}
-            onBlur={(event) => {
-              const nextTarget = event.relatedTarget;
-              if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
-                setSelectedBadgeId(null);
-              }
-            }}
+            className="scroll-index-stage"
+            ref={badgeStageRef}
+            style={{ "--scroll-item-count": digitalBadges.length } as React.CSSProperties}
           >
-            <div className="badge-wallet-grid" role="group" aria-label="Choose a badge">
-              {digitalBadges.map((badge) => (
-                <button
-                  type="button"
-                  className={`badge-wallet-item${selectedBadgeId === badge.id ? " is-selected" : ""}`}
-                  key={badge.id}
-                  aria-label={`View ${badge.title}`}
-                  aria-pressed={selectedBadgeId === badge.id}
-                  title={badge.title}
-                  onClick={() => setSelectedBadgeId(badge.id)}
-                  onMouseEnter={() => setSelectedBadgeId(badge.id)}
-                  onFocus={() => setSelectedBadgeId(badge.id)}
-                >
-                  <img src={badge.image} alt="" />
-                </button>
-              ))}
-            </div>
-
-            {selectedBadge ? (
-              <aside
-                className="badge-wallet-detail"
-                key={selectedBadge.id}
-                aria-label="Selected badge details"
-                aria-live="polite"
+            <div className="scroll-index-sticky" ref={badgeStickyRef}>
+              <div
+                className={`badge-wallet-layout${selectedBadge ? " badge-wallet-layout--selected" : ""}`}
+                role="region"
+                aria-label="Digital badge wallet"
+                onMouseLeave={() => {
+                  setPreviewBadgeId(null);
+                  setDismissScrollBadge(true);
+                }}
+                onBlur={(event) => {
+                  const nextTarget = event.relatedTarget;
+                  if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
+                    setPreviewBadgeId(null);
+                    setDismissScrollBadge(true);
+                  }
+                }}
               >
-                <img className="badge-wallet-detail-image" src={selectedBadge.image} alt="" />
-                <div>
-                  <h3>{selectedBadge.title}</h3>
-                  <p>{selectedBadge.issuer}</p>
-                  <span>{selectedBadge.dateLabel}</span>
+                <div className="badge-wallet-grid" role="group" aria-label="Choose a badge">
+                  {digitalBadges.map((badge, index) => (
+                    <button
+                      type="button"
+                      className={`badge-wallet-item${selectedBadge?.id === badge.id ? " is-selected" : ""}`}
+                      key={badge.id}
+                      aria-label={`View ${badge.title}`}
+                      aria-pressed={selectedBadge?.id === badge.id}
+                      title={badge.title}
+                      onClick={() => {
+                        setPreviewBadgeId(badge.id);
+                        setDismissScrollBadge(false);
+                        navigateToBadge(index);
+                      }}
+                      onMouseEnter={() => {
+                        setPreviewBadgeId(badge.id);
+                        setDismissScrollBadge(false);
+                      }}
+                      onFocus={() => {
+                        setPreviewBadgeId(badge.id);
+                        setDismissScrollBadge(false);
+                      }}
+                    >
+                      <img src={badge.image} alt="" />
+                    </button>
+                  ))}
                 </div>
-              </aside>
-            ) : null}
+
+                {selectedBadge ? (
+                  <aside
+                    className="badge-wallet-detail"
+                    key={selectedBadge.id}
+                    aria-label="Selected badge details"
+                    aria-live="polite"
+                  >
+                    <img className="badge-wallet-detail-image" src={selectedBadge.image} alt="" />
+                    <div>
+                      <h3>{selectedBadge.title}</h3>
+                      <p>{selectedBadge.issuer}</p>
+                      <span>{selectedBadge.dateLabel}</span>
+                    </div>
+                  </aside>
+                ) : null}
+              </div>
+            </div>
           </div>
         </div>
 
