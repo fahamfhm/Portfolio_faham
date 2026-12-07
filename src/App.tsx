@@ -12,7 +12,6 @@ import Projects from "@/components/Projects";
 import Rail from "@/components/Rail";
 import Skills from "@/components/Skills";
 import TopBar from "@/components/TopBar";
-import Ventures from "@/components/Ventures";
 import WorkCredentials from "@/components/WorkCredentials";
 import { projects } from "@/data/projects";
 import { nav } from "@/data/site";
@@ -115,7 +114,6 @@ export default function App() {
         <Skills />
         <Projects onOpen={open} />
         <Certifications />
-        <Ventures />
         <Contact />
       </main>
 

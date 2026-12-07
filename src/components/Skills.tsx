@@ -152,6 +152,7 @@ export default function Skills() {
     <section id="skills" className="section" aria-labelledby="skills-title">
       <div className="wrap">
         <SectionHead
+          index="03"
           titleId="skills-title"
           kicker="Technical skills — my toolkit"
           title="From packets to platforms."

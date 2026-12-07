@@ -108,7 +108,7 @@ export default function Certifications() {
             <div className="scroll-index-sticky" ref={badgeStickyRef}>
               <div className="badge-wallet-stage-content">
                 <SectionHead
-                  index="03"
+                  index="05"
                   titleId="credentials-title"
                   kicker="Credentials — qualifications & badges"
                   title="A collection of my credentials."

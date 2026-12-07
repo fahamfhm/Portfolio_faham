@@ -67,6 +67,7 @@ export default function WorkCredentials() {
     >
       <div className="wrap">
         <SectionHead
+          index="02"
           kicker="Experience — professional work & volunteering"
           titleId="work-credentials-title"
           title="Professional work. Community impact."
