@@ -1205,12 +1205,29 @@
 
 /* ---------------- 03 Projects ---------------- */
 
+.project-scroll-stage {
+  position: relative;
+  height: calc(var(--project-count) * 100vh);
+  height: calc(var(--project-count) * 100svh);
+}
+
+.project-scroll-sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  height: 100svh;
+  align-items: center;
+  box-sizing: border-box;
+  padding-top: var(--topbar);
+}
+
 .project-showcase {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
   gap: clamp(24px, 4vw, 56px);
   align-items: stretch;
-  margin-bottom: clamp(42px, 7vw, 82px);
+  width: 100%;
 }
 
 .project-showcase-visual {
@@ -1226,6 +1243,18 @@
   border: 1px solid var(--line-strong);
   border-radius: 4px;
   background-color: #0b1220;
+  animation: project-visual-in 0.48s var(--ease) both;
+}
+
+@keyframes project-visual-in {
+  from {
+    opacity: 0.7;
+    transform: translateX(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .project-showcase-visual::before {
@@ -1535,8 +1564,24 @@
 
 @media (max-width: 540px) {
   .project-showcase-visual {
-    min-height: 320px;
-    aspect-ratio: 1 / 1;
+    min-height: min(280px, 40svh);
+    aspect-ratio: 1.5;
+  }
+
+  .project-showcase-info {
+    padding-top: 16px;
+  }
+
+  .project-showcase-meta {
+    margin-bottom: 16px;
+  }
+
+  .project-showcase-stack {
+    margin: 14px 0 16px;
+  }
+
+  .project-showcase-controls {
+    margin-top: 16px;
   }
 
   .project-visual-content {
@@ -2346,6 +2391,107 @@
   letter-spacing: 0.12em;
 }
 
+.badge-wallet-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.badge-wallet-layout--selected {
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+}
+
+.badge-wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 96px));
+  align-items: center;
+  justify-content: start;
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+.badge-wallet-item {
+  display: grid;
+  width: 96px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.badge-wallet-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1);
+  transition:
+    filter 260ms ease,
+    transform 220ms ease;
+}
+
+.badge-wallet-item:hover img {
+  transform: scale(1.05);
+}
+
+.badge-wallet-item.is-selected img {
+  filter: grayscale(0);
+}
+
+.badge-wallet-item:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 5px;
+}
+
+.badge-wallet-detail {
+  display: grid;
+  grid-template-columns: minmax(88px, 136px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 28px);
+  animation: badge-detail-in 300ms var(--ease) both;
+}
+
+.badge-wallet-detail-image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.badge-wallet-detail h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.badge-wallet-detail p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.badge-wallet-detail span {
+  color: var(--dim);
+  font-family: var(--f-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@keyframes badge-detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .credential-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
@@ -2420,19 +2566,6 @@
   transition: filter 0.25s var(--ease);
 }
 
-.credential-mark--badge {
-  width: 92px;
-  height: 92px;
-  margin: 18px 0 16px;
-  border-radius: 12px;
-}
-
-.credential-mark--badge img {
-  width: 100%;
-  height: 100%;
-  filter: none;
-}
-
 .credential-card:hover .credential-mark {
   border-color: rgba(6, 182, 212, 0.55);
   color: var(--cyan);
@@ -2460,6 +2593,42 @@
   color: var(--muted);
   font-size: 0.78rem;
   line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .badge-wallet-layout--selected {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .badge-wallet-detail {
+    grid-template-columns: 100px minmax(0, 1fr);
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 540px) {
+  .badge-wallet-grid {
+    grid-template-columns: repeat(auto-fill, minmax(68px, 80px));
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .badge-wallet-item {
+    width: 80px;
+  }
+
+  .badge-wallet-detail {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-wallet-item img,
+  .badge-wallet-detail {
+    transition: none;
+    animation: none;
+  }
 }
 
 /* ---------------- 05 Ventures ---------------- */

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { BadgeCheck } from "lucide-react";
 import SectionHead from "@/components/SectionHead";
 import { certifications, digitalBadges, professionalQualifications } from "@/data/site";
@@ -9,18 +10,8 @@ interface CredentialCardData {
   issuer: string;
   meta: string;
   logo?: string | null;
-  badgeImage?: string | null;
   note?: string | null;
 }
-
-const walletCredentials: CredentialCardData[] = digitalBadges.map((badge) => ({
-  id: badge.id,
-  kind: "Digital badge",
-  title: badge.title,
-  issuer: badge.issuer,
-  meta: badge.dateLabel,
-  badgeImage: badge.image,
-}));
 
 const additionalCredentials: CredentialCardData[] = [
   ...professionalQualifications.map((qualification) => ({
@@ -55,7 +46,7 @@ function CredentialCard({
 }) {
   return (
     <article
-      className={`credential-card${credential.badgeImage ? " credential-card--badge" : ""}`}
+      className="credential-card"
       data-reveal
       style={{ "--i": index } as React.CSSProperties}
     >
@@ -64,13 +55,8 @@ function CredentialCard({
         <span className="credential-meta">{credential.meta}</span>
       </div>
 
-      <div
-        className={`credential-mark${credential.badgeImage ? " credential-mark--badge" : ""}`}
-        aria-hidden="true"
-      >
-        {credential.badgeImage ? (
-          <img src={credential.badgeImage} alt="" />
-        ) : credential.logo ? (
+      <div className="credential-mark" aria-hidden="true">
+        {credential.logo ? (
           <img src={credential.logo} alt="" />
         ) : (
           <BadgeCheck size={34} strokeWidth={1.5} />
@@ -85,6 +71,9 @@ function CredentialCard({
 }
 
 export default function Certifications() {
+  const [selectedBadgeId, setSelectedBadgeId] = useState<string | null>(null);
+  const selectedBadge = digitalBadges.find((badge) => badge.id === selectedBadgeId);
+
   return (
     <section id="credentials" className="section" aria-labelledby="credentials-title">
       <div className="wrap">
@@ -96,15 +85,52 @@ export default function Certifications() {
           epigraph="Digital badges, professional qualifications, and passed examination results — all in one place."
         />
 
-        <div className="credential-collection">
-          <header className="credential-collection-head">
-            <h3>Badge Wallet</h3>
-            <span>{String(walletCredentials.length).padStart(2, "0")} DIGITAL BADGES</span>
-          </header>
-          <div className="credential-grid credential-grid--badges">
-            {walletCredentials.map((credential, index) => (
-              <CredentialCard credential={credential} index={index} key={credential.id} />
-            ))}
+        <div className="credential-collection badge-wallet-collection">
+          <div
+            className={`badge-wallet-layout${selectedBadge ? " badge-wallet-layout--selected" : ""}`}
+            role="region"
+            aria-label="Digital badge wallet"
+            onMouseLeave={() => setSelectedBadgeId(null)}
+            onBlur={(event) => {
+              const nextTarget = event.relatedTarget;
+              if (!(nextTarget instanceof Node) || !event.currentTarget.contains(nextTarget)) {
+                setSelectedBadgeId(null);
+              }
+            }}
+          >
+            <div className="badge-wallet-grid" role="group" aria-label="Choose a badge">
+              {digitalBadges.map((badge) => (
+                <button
+                  type="button"
+                  className={`badge-wallet-item${selectedBadgeId === badge.id ? " is-selected" : ""}`}
+                  key={badge.id}
+                  aria-label={`View ${badge.title}`}
+                  aria-pressed={selectedBadgeId === badge.id}
+                  title={badge.title}
+                  onClick={() => setSelectedBadgeId(badge.id)}
+                  onMouseEnter={() => setSelectedBadgeId(badge.id)}
+                  onFocus={() => setSelectedBadgeId(badge.id)}
+                >
+                  <img src={badge.image} alt="" />
+                </button>
+              ))}
+            </div>
+
+            {selectedBadge ? (
+              <aside
+                className="badge-wallet-detail"
+                key={selectedBadge.id}
+                aria-label="Selected badge details"
+                aria-live="polite"
+              >
+                <img className="badge-wallet-detail-image" src={selectedBadge.image} alt="" />
+                <div>
+                  <h3>{selectedBadge.title}</h3>
+                  <p>{selectedBadge.issuer}</p>
+                  <span>{selectedBadge.dateLabel}</span>
+                </div>
+              </aside>
+            ) : null}
           </div>
         </div>
 
