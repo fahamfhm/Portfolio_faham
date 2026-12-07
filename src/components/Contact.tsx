@@ -64,7 +64,7 @@ export default function Contact() {
     <section id="contact" className="section" aria-labelledby="contact-title">
       <div className="wrap">
         <SectionHead
-          index="06"
+          index="05"
           titleId="contact-title"
           kicker="Contact — open to cybersecurity opportunities"
           title="Let's talk about security work"

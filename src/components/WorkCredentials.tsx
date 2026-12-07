@@ -1,4 +1,5 @@
 import SectionHead from "@/components/SectionHead";
+import ExperienceLogoMarquee from "@/components/ExperienceLogoMarquee";
 import {
   professionalWorkExperience,
   volunteerExperience,
@@ -108,6 +109,7 @@ export default function WorkCredentials() {
           />
         </div>
 
+        <ExperienceLogoMarquee />
       </div>
     </section>
   );

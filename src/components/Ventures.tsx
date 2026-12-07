@@ -14,7 +14,7 @@ export default function Ventures() {
 
       <div className="wrap">
         <SectionHead
-          index="05"
+          index="04"
           titleId="ventures-title"
           kicker="Entrepreneurship — product building"
           title="Beyond Engineering — Building Technology"

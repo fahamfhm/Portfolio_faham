@@ -3,7 +3,6 @@ import About from "@/components/About";
 import BackToTop from "@/components/BackToTop";
 import Certifications from "@/components/Certifications";
 import Contact from "@/components/Contact";
-import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import LoadingScreen from "@/components/LoadingScreen";
@@ -115,7 +114,6 @@ export default function App() {
         <WorkCredentials />
         <Skills />
         <Projects onOpen={open} />
-        <Experience />
         <Certifications />
         <Ventures />
         <Contact />

@@ -651,6 +651,88 @@
   border-radius: 3px;
 }
 
+.experience-logo-gallery {
+  margin-top: clamp(24px, 3vw, 36px);
+  overflow: hidden;
+}
+
+.experience-logo-marquee {
+  overflow: hidden;
+  padding: 8px 0;
+}
+
+.experience-logo-track {
+  display: flex;
+  width: max-content;
+  animation: experience-logo-scroll 36s linear infinite;
+}
+
+.experience-logo-list {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 32px;
+  padding: 0 32px 0 0;
+  margin: 0;
+  list-style: none;
+}
+
+.experience-logo-item {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+.experience-logo-mark {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  overflow: visible;
+  transition:
+    color 220ms ease,
+    transform 220ms ease;
+}
+
+.experience-logo-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1);
+  transition: filter 220ms ease;
+}
+
+.experience-logo-mark--initials {
+  color: #475569;
+  font-family: var(--f-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.experience-logo-item:hover .experience-logo-mark {
+  transform: translateY(-2px);
+}
+
+.experience-logo-item:hover .experience-logo-mark img {
+  filter: grayscale(0);
+}
+
+.experience-logo-item:hover .experience-logo-mark--initials {
+  color: var(--cyan);
+}
+
+.experience-logo-marquee:hover .experience-logo-track,
+.experience-logo-marquee:focus-within .experience-logo-track {
+  animation-play-state: paused;
+}
+
+@keyframes experience-logo-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (hover: none) {
   .experience-highlight-column--volunteer .experience-timeline-summary {
     max-height: none;
@@ -665,8 +747,27 @@
   .experience-highlight-column--volunteer .experience-timeline-summary,
   .experience-highlight-column .experience-timeline-entry,
   .experience-highlight-column .timeline-logo img,
-  .experience-highlight-column .timeline-logo--initials {
+  .experience-highlight-column .timeline-logo--initials,
+  .experience-logo-track,
+  .experience-logo-mark,
+  .experience-logo-mark img {
     transition: none;
+  }
+
+  .experience-logo-marquee {
+    overflow-x: auto;
+  }
+
+  .experience-logo-track {
+    animation: none;
+  }
+
+  .experience-logo-list--duplicate {
+    display: none;
+  }
+
+  .experience-logo-item:hover .experience-logo-mark {
+    transform: none;
   }
 }
 
@@ -2216,11 +2317,45 @@
 
 /* ---------------- 04 Credentials ---------------- */
 
+.credential-collection {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.credential-collection--additional {
+  margin-top: clamp(36px, 5vw, 56px);
+}
+
+.credential-collection-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.credential-collection-head h3 {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.credential-collection-head span {
+  color: var(--dim);
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+}
+
 .credential-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   gap: 16px;
-  margin-top: clamp(28px, 4vw, 44px);
+  margin-top: 16px;
 }
 
 .credential-card {
@@ -2288,6 +2423,19 @@
   object-fit: contain;
   filter: grayscale(1);
   transition: filter 0.25s var(--ease);
+}
+
+.credential-mark--badge {
+  width: 92px;
+  height: 92px;
+  margin: 18px 0 16px;
+  border-radius: 12px;
+}
+
+.credential-mark--badge img {
+  width: 100%;
+  height: 100%;
+  filter: none;
 }
 
 .credential-card:hover .credential-mark {

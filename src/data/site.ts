@@ -1,8 +1,15 @@
 import alAzharLogo from "@/assets/images/institutions/al-azhar-college-hemmatagama.jpg";
 import alBadriyaLogo from "@/assets/images/institutions/al-badriya-mv-kahatowita.jpg";
+import aiSkillsFest2026Badge from "@/assets/images/credentials/ai-skills-fest-2026.png";
+import awsAcademyCloudFoundationsBadge from "@/assets/images/credentials/aws-academy-cloud-foundations.png";
 import universityOfPeopleLogo from "@/assets/images/institutions/university-of-the-people.jpg";
 import universityOfSriJayewardenepuraLogo from "@/assets/images/institutions/university-of-sri-jayewardenepura.png";
 import britishWayLogo from "@/assets/images/organizations/british-way-english-academy.png";
+import ciscoIntroductionToCybersecurityBadge from "@/assets/images/credentials/cisco-introduction-to-cybersecurity.png";
+import ciscoJavaScriptEssentials1Badge from "@/assets/images/credentials/cisco-javascript-essentials-1.png";
+import ciscoJavaScriptEssentials2Badge from "@/assets/images/credentials/cisco-javascript-essentials-2.png";
+import ciscoNetworkingBasicsBadge from "@/assets/images/credentials/cisco-networking-basics.png";
+import ciscoNetworkingDevicesBadge from "@/assets/images/credentials/cisco-networking-devices-initial-configuration.png";
 import disruptAsiaLogo from "@/assets/images/organizations/disrupt-asia.png";
 import gamageRecruitersLogo from "@/assets/images/organizations/gamage-recruiters.png";
 import ictsUsjLogo from "@/assets/images/organizations/icts-usj.jpg";
@@ -10,6 +17,7 @@ import ieeeComputerSocietyUsjLogo from "@/assets/images/organizations/ieee-cs-us
 import ieeeEmbsUsjLogo from "@/assets/images/organizations/ieee-embs-usj.jpg";
 import itStarterLogo from "@/assets/images/organizations/it-starter.png";
 import muslimMajlisUsjLogo from "@/assets/images/organizations/muslim-majlis-usj.jpg";
+import opswatIcipBadge from "@/assets/images/credentials/opswat-icip.png";
 import sedoKahatowitaLogo from "@/assets/images/organizations/sedo-kahatowita.png";
 import universityOfMoratuwaLogo from "@/assets/images/organizations/university-of-moratuwa.jpg";
 
@@ -23,10 +31,9 @@ export const nav: NavItem[] = [
   { id: "home", label: "Home", index: "00" },
   { id: "about", label: "About", index: "01" },
   { id: "projects", label: "Projects", index: "02" },
-  { id: "experience", label: "Experience", index: "03" },
-  { id: "credentials", label: "Credentials", index: "04" },
-  { id: "ventures", label: "Ventures", index: "05" },
-  { id: "contact", label: "Contact", index: "06" },
+  { id: "credentials", label: "Credentials", index: "03" },
+  { id: "ventures", label: "Ventures", index: "04" },
+  { id: "contact", label: "Contact", index: "05" },
 ];
 
 export const profile = {
@@ -396,6 +403,73 @@ export const timeline: TimelineEntry[] = [
     tone: "violet",
     summary: "A digital and creative technology initiative.",
     points: ["Details and public links to be added."],
+  },
+];
+
+export interface DigitalBadge {
+  id: string;
+  title: string;
+  issuer: string;
+  image: string;
+  dateLabel: string;
+}
+
+export const digitalBadges: DigitalBadge[] = [
+  {
+    id: "aws-cloud-foundations",
+    title: "AWS Academy Graduate - Cloud Foundations - Training Badge",
+    issuer: "Amazon Web Services Training and Certification",
+    image: awsAcademyCloudFoundationsBadge,
+    dateLabel: "Issued Nov 23, 2026",
+  },
+  {
+    id: "ai-skills-fest-2026",
+    title: "AI Skills Fest 2026",
+    issuer: "Microsoft",
+    image: aiSkillsFest2026Badge,
+    dateLabel: "Issued Jun 19, 2026",
+  },
+  {
+    id: "opswat-icip",
+    title: "OPSWAT Introduction to Critical Infrastructure Protection (ICIP)",
+    issuer: "OPSWAT",
+    image: opswatIcipBadge,
+    dateLabel: "Expires Jun 16, 2027",
+  },
+  {
+    id: "cisco-networking-devices",
+    title: "Networking Devices and Initial Configuration",
+    issuer: "Cisco",
+    image: ciscoNetworkingDevicesBadge,
+    dateLabel: "Issued Jun 30, 2025",
+  },
+  {
+    id: "cisco-javascript-essentials-1",
+    title: "JavaScript Essentials 1",
+    issuer: "Cisco",
+    image: ciscoJavaScriptEssentials1Badge,
+    dateLabel: "Issued Feb 25, 2024",
+  },
+  {
+    id: "cisco-javascript-essentials-2",
+    title: "JavaScript Essentials 2",
+    issuer: "Cisco",
+    image: ciscoJavaScriptEssentials2Badge,
+    dateLabel: "Issued Feb 25, 2024",
+  },
+  {
+    id: "cisco-networking-basics",
+    title: "Networking Basics",
+    issuer: "Cisco",
+    image: ciscoNetworkingBasicsBadge,
+    dateLabel: "Issued Jan 10, 2024",
+  },
+  {
+    id: "cisco-introduction-to-cybersecurity",
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco",
+    image: ciscoIntroductionToCybersecurityBadge,
+    dateLabel: "Issued Aug 15, 2023",
   },
 ];
 
