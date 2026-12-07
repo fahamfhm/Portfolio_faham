@@ -30,8 +30,11 @@ export interface NavItem {
 export const nav: NavItem[] = [
   { id: "home", label: "Home", index: "00" },
   { id: "about", label: "About", index: "01" },
-  { id: "projects", label: "Projects", index: "02" },
-  { id: "contact", label: "Contact", index: "03" },
+  { id: "work-credentials", label: "Experience", index: "02" },
+  { id: "skills", label: "Skills", index: "03" },
+  { id: "projects", label: "Projects", index: "04" },
+  { id: "credentials", label: "Credentials", index: "05" },
+  { id: "contact", label: "Contact", index: "06" },
 ];
 
 export const profile = {

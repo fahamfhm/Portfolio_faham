@@ -28,7 +28,9 @@ export default function MobileMenu({ active, onClose }: MobileMenuProps) {
       id="site-menu"
     >
       <div className="menu-top">
-        <span className="mono">Index — 08 sections</span>
+        <span className="mono">
+          Index — {String(nav.length - 1).padStart(2, "0")} sections
+        </span>
         <button type="button" className="detail-close" onClick={onClose} ref={closeRef}>
           Close
           <X size={14} aria-hidden="true" />
