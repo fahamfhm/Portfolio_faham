@@ -173,7 +173,7 @@ export default function Hero() {
                 <circle className="hero-globe-edge" cx="320" cy="252" r="161" />
                 <circle cx="320" cy="252" r="158" fill="url(#globe-surface)" />
 
-                <g clipPath="url(#globe-clip)">
+                <g className="hero-globe-rotation" clipPath="url(#globe-clip)">
                   <ellipse className="hero-globe-grid" cx="320" cy="252" rx="104" ry="158" />
                   <ellipse className="hero-globe-grid" cx="320" cy="252" rx="48" ry="158" />
                   <ellipse className="hero-globe-grid" cx="320" cy="252" rx="158" ry="56" />

@@ -576,6 +576,18 @@ main {
   overflow: visible;
 }
 
+.hero-globe-rotation {
+  transform-box: view-box;
+  transform-origin: 50% 45%;
+  animation: hero-globe-rotate 48s linear infinite;
+}
+
+@keyframes hero-globe-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .hero-globe-orbit {
   stroke: rgba(6, 182, 212, 0.55);
   stroke-width: 1.2;
@@ -1137,6 +1149,51 @@ main {
       var(--bg) 100%
     ),
     radial-gradient(60% 55% at 78% 34%, rgba(99, 102, 241, 0.12), transparent 70%);
+}
+
+:root[data-theme="light"] .hero-globe-svg #globe-surface stop:nth-child(1) {
+  stop-color: #eff6ff;
+}
+
+:root[data-theme="light"] .hero-globe-svg #globe-surface stop:nth-child(2) {
+  stop-color: #bfdbfe;
+}
+
+:root[data-theme="light"] .hero-globe-svg #globe-surface stop:nth-child(3) {
+  stop-color: #dbeafe;
+}
+
+:root[data-theme="light"] .hero-globe-halo {
+  fill: rgba(14, 116, 144, 0.2);
+}
+
+:root[data-theme="light"] .hero-globe-edge {
+  stroke: rgba(14, 116, 144, 0.78);
+  filter: drop-shadow(0 0 7px rgba(14, 116, 144, 0.38));
+}
+
+:root[data-theme="light"] .hero-globe-grid {
+  stroke: rgba(14, 116, 144, 0.38);
+}
+
+:root[data-theme="light"] .hero-globe-continent {
+  fill: rgba(14, 116, 144, 0.1);
+  stroke: rgba(14, 116, 144, 0.45);
+}
+
+:root[data-theme="light"] .hero-globe-network {
+  stroke: rgba(8, 145, 178, 0.72);
+}
+
+:root[data-theme="light"] .hero-globe-nodes circle,
+:root[data-theme="light"] .hero-globe-orbit-point {
+  fill: #0891b2;
+  filter: drop-shadow(0 0 4px rgba(8, 145, 178, 0.42));
+}
+
+:root[data-theme="light"] .hero-globe-orbit-point--violet {
+  fill: #7c3aed;
+  filter: drop-shadow(0 0 4px rgba(124, 58, 237, 0.38));
 }
 
 :root[data-theme="light"] .hero-kicker {
