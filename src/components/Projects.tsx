@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import SectionHead from "@/components/SectionHead";
 import { categoryLabels, projects } from "@/data/projects";
 import useScrollProgressIndex from "@/hooks/useScrollProgressIndex";
@@ -142,15 +142,15 @@ export default function Projects({ onOpen, onViewAll }: ProjectsProps) {
                       <ArrowRight size={17} aria-hidden="true" />
                     </button>
                   </div>
-                  <button
-                    type="button"
-                    className="project-showcase-view-all"
-                    onClick={onViewAll}
-                  >
-                    View all projects
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </button>
                 </div>
+                <button
+                  type="button"
+                  className="project-showcase-view-all"
+                  onClick={onViewAll}
+                >
+                  View all projects
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </button>
               </div>
             </div>
           </div>
