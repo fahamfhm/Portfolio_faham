@@ -19,7 +19,6 @@ import {
   FaGithub,
   FaInstagram,
   FaLinkedinIn,
-  FaWhatsapp,
 } from "react-icons/fa6";
 import type { IconType } from "react-icons";
 import heroPanel from "@/assets/images/hero-panel.jpg";
@@ -36,26 +35,25 @@ type SocialProfile = {
 
 const socialProfiles: SocialProfile[] = [
   {
-    id: "facebook",
-    label: "Facebook",
-    Icon: FaFacebookF,
-    href: "https://web.facebook.com/fhm.faham",
+    id: "linkedin",
+    label: "LinkedIn",
+    Icon: FaLinkedinIn,
+    href: "https://www.linkedin.com/in/fahamfahim",
   },
+  { id: "github", label: "GitHub", Icon: FaGithub, href: "https://github.com/fahamfhm" },
+  { id: "discord", label: "Discord", Icon: FaDiscord, handle: "faham_fhm" },
   {
     id: "instagram",
     label: "Instagram",
     Icon: FaInstagram,
     href: "https://www.instagram.com/faham_fhm/",
   },
-  { id: "github", label: "GitHub", Icon: FaGithub, href: "https://github.com/fahamfhm" },
   {
-    id: "linkedin",
-    label: "LinkedIn",
-    Icon: FaLinkedinIn,
-    href: "https://www.linkedin.com/in/fahamfahim",
+    id: "facebook",
+    label: "Facebook",
+    Icon: FaFacebookF,
+    href: "https://web.facebook.com/fhm.faham",
   },
-  { id: "discord", label: "Discord", Icon: FaDiscord, handle: "faham_fhm" },
-  { id: "whatsapp", label: "WhatsApp", Icon: FaWhatsapp, href: "https://wa.me/94771692525" },
 ];
 
 const heroSpecialties = [
@@ -111,13 +109,13 @@ export default function Hero() {
           <div className="hero-copy">
             <p className="hero-kicker">
               <span aria-hidden="true" />
-              Cybersecurity <span className="hero-kicker-divider">/</span> Network Technology
+              Open to Opportunities
             </p>
 
             <h1 className="hero-title" id="hero-title">
               {taglineLines.map((line, index) => (
                 <span
-                  className={`hero-title-line${index === 1 ? " is-gradient" : ""}`}
+                  className={`hero-title-line${index === 1 ? " is-outline" : ""}`}
                   key={line}
                 >
                   {line}
@@ -130,9 +128,9 @@ export default function Hero() {
             </p>
 
             <p className="hero-intro">
-              A Network Technology undergraduate and cybersecurity enthusiast, passionate about
-              building secure, scalable and innovative solutions — from robust security systems to
-              real-world software products.
+              I'm a Network Technology undergraduate with a strong interest in cybersecurity and
+              software engineering. I work on developing software applications, exploring security
+              vulnerabilities, and building practical solutions that solve real-world problems.
             </p>
 
             <ul className="hero-specialties" aria-label="Specializations">
@@ -144,42 +142,9 @@ export default function Hero() {
               ))}
             </ul>
 
-            <div className="hero-actions">
-              <a className="btn btn-primary" href="#projects">
-                Explore My Projects
-                <ArrowRight size={15} aria-hidden="true" />
-              </a>
-
-              <button
-                type="button"
-                className="btn btn-quiet"
-                aria-disabled="true"
-                aria-expanded={cvNote}
-                onClick={() => setCvNote((v) => !v)}
-              >
-                <FileText size={15} aria-hidden="true" />
-                Download CV
-              </button>
-            </div>
-
-            {cvNote ? (
-              <p className="cv-note" role="status">
-                No CV file is attached to this build yet — the download would fail. Add{" "}
-                <strong>public/documents/Faham-Fahim-CV.pdf</strong> and this button becomes a real
-                download.{" "}
-                <button
-                  type="button"
-                  className="pc-open"
-                  onClick={() => setCvNote(false)}
-                  style={{ color: "var(--cyan)" }}
-                >
-                  Dismiss <X size={12} aria-hidden="true" />
-                </button>
-              </p>
-            ) : null}
           </div>
 
-          <aside className="hero-side" aria-label="Digital globe and social profiles">
+          <aside className="hero-side" aria-label="Digital globe illustration">
             <div className="hero-visual" aria-hidden="true">
               <svg className="hero-globe-svg" viewBox="0 0 640 560" fill="none">
                 <defs>
@@ -253,38 +218,77 @@ export default function Hero() {
               </p>
             </div>
 
-            <nav className="hero-socials" aria-label="Social profiles">
-              {socialProfiles.map(({ id, label, Icon, href, handle }) =>
-                href ? (
-                  <a
-                    className={`hero-social-link hero-social-link--${id}`}
-                    href={href}
-                    key={id}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open ${label} profile in a new tab`}
-                    title={label}
-                  >
-                    <Icon size={19} aria-hidden="true" />
-                  </a>
-                ) : (
-                  <button
-                    className={`hero-social-link hero-social-link--${id}`}
-                    type="button"
-                    key={id}
-                    onClick={copyDiscord}
-                    aria-label={`Copy Discord username ${handle}`}
-                    title={`Copy Discord username: ${handle}`}
-                  >
-                    <Icon size={19} aria-hidden="true" />
-                  </button>
-                ),
-              )}
-            </nav>
-            <p className="hero-social-status" role="status" aria-live="polite">
-              {socialStatus}
-            </p>
           </aside>
+
+          <div className="hero-controls">
+            <div className="hero-actions">
+              <a className="btn btn-primary" href="#projects">
+                Explore My Projects
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
+
+              <button
+                type="button"
+                className="btn btn-quiet"
+                aria-disabled="true"
+                aria-expanded={cvNote}
+                onClick={() => setCvNote((v) => !v)}
+              >
+                <FileText size={15} aria-hidden="true" />
+                Download CV
+              </button>
+            </div>
+
+            <div className="hero-social-group">
+              <nav className="hero-socials" aria-label="Social profiles">
+                {socialProfiles.map(({ id, label, Icon, href, handle }) =>
+                  href ? (
+                    <a
+                      className={`hero-social-link hero-social-link--${id}`}
+                      href={href}
+                      key={id}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${label} profile in a new tab`}
+                      title={label}
+                    >
+                      <Icon size={19} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <button
+                      className={`hero-social-link hero-social-link--${id}`}
+                      type="button"
+                      key={id}
+                      onClick={copyDiscord}
+                      aria-label={`Copy Discord username ${handle}`}
+                      title={`Copy Discord username: ${handle}`}
+                    >
+                      <Icon size={19} aria-hidden="true" />
+                    </button>
+                  ),
+                )}
+              </nav>
+              <p className="hero-social-status" role="status" aria-live="polite">
+                {socialStatus}
+              </p>
+            </div>
+          </div>
+
+          {cvNote ? (
+            <p className="cv-note hero-cv-note" role="status">
+              No CV file is attached to this build yet — the download would fail. Add{" "}
+              <strong>public/documents/Faham-Fahim-CV.pdf</strong> and this button becomes a real
+              download.{" "}
+              <button
+                type="button"
+                className="pc-open"
+                onClick={() => setCvNote(false)}
+                style={{ color: "var(--cyan)" }}
+              >
+                Dismiss <X size={12} aria-hidden="true" />
+              </button>
+            </p>
+          ) : null}
 
         </div>
       </div>
