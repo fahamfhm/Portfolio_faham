@@ -153,11 +153,13 @@ export default function ProjectDetail({ project, onClose }: ProjectDetailProps) 
               </section>
             ) : null}
 
-            <p className="d-note">
-              Scope note: this entry documents configuration and investigation practice in a
-              controlled lab. No detection accuracy figures, incident counts, exploit results or
-              enterprise findings are claimed.
-            </p>
+            {project.category === "cybersecurity" ? (
+              <p className="d-note">
+                Scope note: this entry is documented only from the confirmed project scope.
+                No detection accuracy figures, incident counts, exploit results or enterprise
+                findings are claimed.
+              </p>
+            ) : null}
           </div>
 
           <aside className="detail-side" aria-label="Project metadata">
@@ -165,7 +167,7 @@ export default function ProjectDetail({ project, onClose }: ProjectDetailProps) 
               <h4>Record</h4>
               <div className="d-side-row">
                 <span>Index</span>
-                <b>{project.index} / 06</b>
+                <b>{project.index}</b>
               </div>
               <div className="d-side-row">
                 <span>Status</span>
@@ -194,14 +196,28 @@ export default function ProjectDetail({ project, onClose }: ProjectDetailProps) 
 
             <div className="d-side-card">
               <h4>Links</h4>
-              <p className="d-link" aria-disabled="true">
-                GitHub repository — to be added
-                <GitBranch size={14} aria-hidden="true" />
-              </p>
-              <p className="d-link" aria-disabled="true">
-                Live demo — not applicable yet
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </p>
+              {project.repo ? (
+                <a className="d-link" href={project.repo} target="_blank" rel="noreferrer">
+                  GitHub repository
+                  <GitBranch size={14} aria-hidden="true" />
+                </a>
+              ) : (
+                <p className="d-link" aria-disabled="true">
+                  GitHub repository — not public
+                  <GitBranch size={14} aria-hidden="true" />
+                </p>
+              )}
+              {project.live ? (
+                <a className="d-link" href={project.live} target="_blank" rel="noreferrer">
+                  Live website
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              ) : (
+                <p className="d-link" aria-disabled="true">
+                  Live demo — not provided
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </p>
+              )}
             </div>
 
             <button type="button" className="btn" onClick={onClose} style={{ width: "100%" }}>

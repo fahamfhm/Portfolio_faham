@@ -1,4 +1,12 @@
-export type Category = "cybersecurity" | "software" | "network";
+
+export type Category =
+  | "web"
+  | "desktop"
+  | "mobile"
+  | "cybersecurity"
+  | "network"
+  | "iot"
+  | "aiml";
 export type StatusTone = "cyan" | "amber" | "indigo" | "muted";
 
 export interface WorkflowStep {
@@ -12,6 +20,7 @@ export interface Project {
   title: string;
   org?: string;
   category: Category;
+  categories?: Category[];
   status: string;
   statusTone: StatusTone;
   statusNote: string;
@@ -27,194 +36,77 @@ export interface Project {
   diagram?: "soc";
   screenshots: number;
   repo: string | null;
+  live?: string | null;
   featured?: boolean;
 }
 
 export const filters: { id: "all" | Category; label: string }[] = [
-  { id: "all", label: "All" },
+  { id: "all", label: "All Projects" },
+  { id: "web", label: "Web" },
+  { id: "desktop", label: "Desktop" },
+  { id: "mobile", label: "Mobile" },
   { id: "cybersecurity", label: "Cybersecurity" },
-  { id: "software", label: "Software Engineering" },
-  { id: "network", label: "Network Technology" },
+  { id: "network", label: "Network" },
+  { id: "iot", label: "IoT" },
+  { id: "aiml", label: "AI/ML" },
 ];
 
+export const categoryLabels: Record<Category, string> = {
+  web: "Web",
+  desktop: "Desktop",
+  mobile: "Mobile",
+  cybersecurity: "Cybersecurity",
+  network: "Network",
+  iot: "IoT",
+  aiml: "AI/ML",
+};
+
+// Use this helper for projects whose technical information
+// still needs to be documented.
+const placeholder = (
+  id: string,
+  index: string,
+  title: string,
+  category: Category = "web",
+  org?: string
+): Project => ({
+  id,
+  index,
+  title,
+  ...(org ? { org } : {}),
+  category,
+  status: "Details to be added",
+  statusTone: "muted",
+  statusNote: "Documentation pending",
+  summary: `${title} is part of my project portfolio. Detailed project information will be added.`,
+  stack: [],
+  features: [],
+  overview:
+    "Project overview, objectives, architecture, implementation details and technical contributions are yet to be documented.",
+  planned: [
+    "Document project objectives and scope.",
+    "Add architecture and implementation details.",
+    "Document technologies and tools used.",
+    "Add project screenshots and repository links where available.",
+  ],
+  screenshots: 0,
+  repo: null,
+});
+
 export const projects: Project[] = [
-  {
-    id: "mini-soc-lab",
-    index: "01",
-    title: "Mini Security Operations Centre (SOC) Lab",
-    category: "cybersecurity",
-    status: "Active practical project",
-    statusTone: "cyan",
-    statusNote: "Active",
-    summary:
-      "A virtualised security monitoring environment built to understand how a SOC collects, monitors and investigates endpoint security events.",
-    stack: ["VMware Workstation", "Ubuntu Server", "Windows 11", "Wazuh SIEM", "Sysmon", "Windows Event Logs"],
-    features: [
-      "Wazuh deployed on Ubuntu Server",
-      "Windows endpoint monitoring integration",
-      "Sysmon configured for detailed Windows telemetry",
-      "Windows event collection forwarded to Wazuh",
-      "Centralised security alert review",
-      "Basic security event investigation practice",
-    ],
-    overview:
-      "This lab reproduces, at a small scale, the shape of a real security operations centre: endpoints generate telemetry, an agent forwards it, and a central platform normalises, indexes and surfaces it for an analyst to investigate. The goal is understanding the pipeline end to end — not claiming enterprise detection capability.",
-    implemented: [
-      "Deployed Wazuh on an Ubuntu Server virtual machine.",
-      "Integrated a Windows 11 endpoint for monitoring.",
-      "Configured Sysmon to produce detailed Windows telemetry.",
-      "Connected Windows event collection to Wazuh.",
-      "Investigated failed login events.",
-      "Explored process creation and process termination monitoring.",
-      "Examined centralised security alerts.",
-      "Practiced basic security event investigation.",
-    ],
-    workflow: [
-      { step: "01 · Generate", detail: "Activity happens on the Windows 11 endpoint — logons, process creation, process termination." },
-      { step: "02 · Collect", detail: "Sysmon and Windows Event Logs record the activity as structured events." },
-      { step: "03 · Forward", detail: "The Wazuh agent on the endpoint ships events to the Ubuntu Server manager." },
-      { step: "04 · Normalise", detail: "Wazuh decodes and indexes the events so they can be searched centrally." },
-      { step: "05 · Detect", detail: "Rules raise alerts for patterns such as repeated failed authentication attempts." },
-      { step: "06 · Investigate", detail: "The event is opened in context — host, user, time, related process — and reasoned about." },
-    ],
-    lessons: [
-      "Telemetry quality decides investigation quality: a missing channel means a blind spot, not a clean host.",
-      "A SIEM is only as useful as the rules and the analyst reading them — the platform does not make decisions.",
-      "Centrally indexing events from two different operating systems teaches normalisation better than reading about it.",
-      "Investigating failed logins is a starting point; it is not incident response, and this lab does not claim to be one.",
-    ],
-    diagram: "soc",
-    screenshots: 4,
-    repo: null,
-    featured: true,
-  },
-  {
-    id: "red-team-lab",
-    index: "02",
-    title: "Red Team and Penetration Testing Lab",
-    category: "cybersecurity",
-    status: "Planned / In development",
-    statusTone: "amber",
-    statusNote: "In development",
-    summary:
-      "A developing practical red-team learning environment, built strictly inside authorised virtual lab infrastructure.",
-    stack: ["VMware Workstation", "Kali Linux", "Windows targets", "Nmap", "Lab documentation"],
-    features: [
-      "Virtualised lab infrastructure",
-      "Network reconnaissance",
-      "Service enumeration",
-      "Vulnerability assessment",
-      "Web application security testing",
-      "Linux and Windows security",
-      "Controlled exploitation in authorised lab environments",
-      "Security documentation and remediation notes",
-    ],
-    overview:
-      "A red-team lab that is being built and studied, not a completed capability. Everything practised here runs against systems I own or have explicit permission to test. No results, findings or exploit successes are claimed for this project.",
-    planned: [
-      "Build an isolated virtualised lab network with clearly defined authorisation boundaries.",
-      "Practice network reconnaissance and service enumeration.",
-      "Work through vulnerability assessment methodology against lab targets.",
-      "Test web application security concepts against deliberately vulnerable applications.",
-      "Study Linux and Windows security hardening from the attacker's perspective.",
-      "Carry out controlled exploitation only inside the authorised lab.",
-      "Document findings and remediation guidance in a structured report.",
-    ],
-    areas: [
-      "Virtualized lab infrastructure",
-      "Network reconnaissance",
-      "Service enumeration",
-      "Vulnerability assessment",
-      "Web application security testing",
-      "Linux security",
-      "Windows security",
-      "Controlled exploitation in authorized lab environments",
-      "Security documentation and remediation",
-    ],
-    screenshots: 0,
-    repo: null,
-  },
-  {
-    id: "network-security-analysis",
-    index: "03",
-    title: "Network Security and Analysis",
-    category: "network",
-    status: "Learning / Practical development",
-    statusTone: "indigo",
-    statusNote: "Learning",
-    summary:
-      "Practical network analysis work: discovering what is on a network, reading the traffic it produces, and reasoning about it from a security point of view.",
-    stack: ["Nmap", "Wireshark", "Linux", "VMware Workstation"],
-    features: [
-      "Network discovery",
-      "Traffic analysis",
-      "Network protocols",
-      "Service identification",
-      "Network troubleshooting",
-      "Security analysis",
-    ],
-    overview:
-      "This is the networking foundation underneath the security work: you cannot defend a network you have not mapped and cannot read. The activities below are the ones I can demonstrate in a lab environment.",
-    areas: [
-      "Network discovery",
-      "Traffic analysis",
-      "Network protocols",
-      "Service identification",
-      "Network troubleshooting",
-      "Security analysis",
-    ],
-    screenshots: 2,
-    repo: null,
-  },
-  {
-    id: "flow-pos",
-    index: "04",
-    title: "Flow POS",
-    org: "FlowSuite",
-    category: "software",
-    status: "Engineering project",
-    statusTone: "indigo",
-    statusNote: "Built",
-    summary:
-      "An offline-first Windows point-of-sale system designed to keep business operations running without continuous internet connectivity.",
-    stack: ["React", "TypeScript", "Electron", "Python", "FastAPI", "SQLite"],
-    features: [
-      "Desktop application architecture",
-      "Local database management",
-      "REST API integration",
-      "Business operations workflows",
-      "Authentication and role-based access control",
-      "Audit logging",
-      "Inventory and sales management",
-    ],
-    overview:
-      "Flow POS treats connectivity as a luxury: the desktop client, the local database and the API all have to behave when the network does not. The engineering interest is in the architecture — how state, permissions and audit trails stay consistent on a machine that may be offline for hours.",
-    implemented: [
-      "Desktop application shell built with Electron and a React + TypeScript frontend.",
-      "Local SQLite database as the system of record for offline operation.",
-      "REST API layer built with Python and FastAPI.",
-      "Authentication and role-based access control.",
-      "Audit logging of operational actions.",
-      "Inventory and sales management workflows.",
-    ],
-    planned: [
-      "Broader deployment across real business environments — not claimed at this stage.",
-      "Additional reporting and integration features.",
-    ],
-    screenshots: 3,
-    repo: null,
-  },
+  // 01 — EdeXa
   {
     id: "edexa",
-    index: "05",
+    index: "01",
     title: "EdeXa",
     org: "EdeXa by FlowSuite",
-    category: "software",
+    category: "web",
+    categories: ["web"],
     status: "Concept / Architecture",
     statusTone: "muted",
     statusNote: "Concept",
     summary:
-      "An educational technology platform concept focused on digital institutional management and structured academic workflows.",
+      "An educational technology platform focused on digital institutional management and structured academic workflows.",
     stack: ["React", "TypeScript", "PostgreSQL", "REST APIs"],
     features: [
       "Application architecture",
@@ -225,7 +117,7 @@ export const projects: Project[] = [
       "Educational technology",
     ],
     overview:
-      "EdeXa is at the design stage: the emphasis is on modelling institutions, roles and academic workflows correctly before writing feature code. PostgreSQL is the intended database technology.",
+      "EdeXa focuses on modelling institutions, roles and academic workflows. PostgreSQL is the intended database technology.",
     implemented: [
       "Concept definition and scope of the institutional management problem.",
       "Initial application architecture and layering decisions.",
@@ -235,50 +127,505 @@ export const projects: Project[] = [
       "Full schema implementation and migrations.",
       "Multi-role access control implementation.",
       "Academic workflow modules and institutional management features.",
-      "Production deployment — not claimed.",
+      "Production deployment.",
     ],
     screenshots: 1,
     repo: null,
+    live: "https://edexa.flowsuite.cc",
+    featured: true,
   },
+
+  // 02 — FlowSuite
   {
-    id: "web-application-development",
-    index: "06",
-    title: "Web Application Development",
-    category: "software",
-    status: "Ongoing category",
-    statusTone: "muted",
-    statusNote: "Ongoing",
+    id: "flowsuite",
+    index: "02",
+    title: "FlowSuite",
+    org: "Software Business / Technology Brand",
+    category: "web",
+    categories: ["web"],
+    status: "Entrepreneurial venture",
+    statusTone: "indigo",
+    statusNote: "Founder",
     summary:
-      "A working category for additional web development work produced alongside my studies and internship — no individual deployments are claimed here.",
-    stack: ["React.js", "JavaScript", "TypeScript", "PHP", "Laravel", "HTML", "CSS", "REST APIs", "MySQL", "MongoDB"],
+      "A software product company and technology brand building practical digital products for businesses and organizations.",
+    stack: ["React", "TypeScript", "Python", "FastAPI", "PostgreSQL", "SQLite"],
     features: [
-      "Frontend interfaces in React, JavaScript and TypeScript",
-      "Server-side development with PHP and Laravel",
-      "REST API design and consumption",
-      "Relational and document data modelling",
-      "Responsive, accessible markup with HTML and CSS",
+      "Independent software products",
+      "Educational technology",
+      "Point-of-sale software",
+      "Business solutions",
+      "Product development",
+      "Technology brand",
     ],
     overview:
-      "Rather than invent project names or deployments, this entry documents the technologies I work with for web development. Individual project entries will replace it as work is completed and can be shown.",
-    areas: [
-      "React.js",
-      "JavaScript",
+      "FlowSuite is the organizational identity behind EdeXa, Flow POS and other software initiatives. It provides the structure for developing and maintaining independent products for business and organizational requirements.",
+    implemented: [
+      "Established the FlowSuite software business identity.",
+      "Created and manages product development initiatives.",
+      "Associated EdeXa and Flow POS with the FlowSuite product ecosystem.",
+    ],
+    planned: [
+      "Expand the portfolio of independent software products.",
+      "Develop additional business and organizational solutions.",
+    ],
+    screenshots: 0,
+    repo: null,
+    live: "https://flowsuite.cc",
+  },
+
+  // 03 — Flow POS
+  {
+    id: "flow-pos",
+    index: "03",
+    title: "Flow POS",
+    org: "FlowSuite",
+    category: "desktop",
+    categories: ["desktop", "web"],
+    status: "Engineering project",
+    statusTone: "indigo",
+    statusNote: "Built",
+    summary:
+      "An offline-first Windows point-of-sale system designed to keep business operations running without continuous internet connectivity.",
+    stack: [
+      "React",
       "TypeScript",
-      "PHP",
-      "Laravel",
-      "HTML",
-      "CSS",
-      "REST APIs",
-      "MySQL",
-      "MongoDB",
+      "Electron",
+      "Python",
+      "FastAPI",
+      "SQLite",
+    ],
+    features: [
+      "Desktop application architecture",
+      "Local database management",
+      "REST API integration",
+      "Business operations workflows",
+      "Authentication and role-based access control",
+      "Audit logging",
+      "Inventory and sales management",
+    ],
+    overview:
+      "Flow POS treats connectivity as a luxury: the desktop client, local database and API must behave reliably when the network is unavailable. The engineering focus includes local state, permissions and audit trails.",
+    implemented: [
+      "Desktop application shell built with Electron and React + TypeScript.",
+      "Local SQLite database for offline operation.",
+      "REST API layer built with Python and FastAPI.",
+      "Authentication and role-based access control.",
+      "Audit logging of operational actions.",
+      "Inventory and sales management workflows.",
+    ],
+    planned: [
+      "Broader deployment across business environments.",
+      "Additional reporting and integration features.",
+    ],
+    screenshots: 3,
+    repo: null,
+    featured: true,
+  },
+
+  // 04 — EduAI
+  {
+    id: "eduai",
+    index: "04",
+    title: "EduAI",
+    org: "Academic team project",
+    category: "aiml",
+    categories: ["aiml", "web"],
+    status: "Completed",
+    statusTone: "cyan",
+    statusNote: "Completed",
+    summary:
+      "An AI-powered adaptive learning platform for Sri Lankan G.C.E. Ordinary Level students, with a backend-focused contribution from my team role.",
+    stack: ["Next.js", "Node.js", "Express.js", "PostgreSQL", "Google Gemini", "OpenAI", "Tailwind CSS"],
+    features: [
+      "AI-assisted tutoring",
+      "Adaptive learning concept",
+      "Smart study planning",
+      "24/7 self-learning access",
+      "Backend application engine",
+      "Vercel deployment",
+    ],
+    overview:
+      "EduAI supports O/L examination preparation through personalized learning, AI tutoring and smart study planning. I participated as a backend-focused team member and helped build the core application engine.",
+    implemented: [
+      "Built team application functionality with a primary focus on the backend.",
+      "Integrated educational platform services with AI providers.",
+      "Contributed to the core application engine.",
+      "Deployed the public project to Vercel.",
+    ],
+    planned: [
+      "Document individual backend modules and implementation details more precisely.",
+      "Confirm the exact scope of assessment, analytics and quiz modules.",
+    ],
+    screenshots: 0,
+    repo: "https://github.com/fahamfhm/Education_Platform",
+    live: "https://eduai-usjp.vercel.app/",
+    featured: true,
+  },
+
+  // 05 — SEDO
+  {
+    id: "sedo",
+    index: "05",
+    title: "SEDO",
+    org: "Social & Educational Development Organization",
+    category: "web",
+    categories: ["web"],
+    status: "Completed",
+    statusTone: "cyan",
+    statusNote: "Completed",
+    summary:
+      "A full-stack nonprofit organization website with membership subscriptions, event management, news publishing and a gallery.",
+    stack: ["React", "Laravel", "MySQL"],
+    features: [
+      "Public organization landing page",
+      "Monthly membership subscriptions",
+      "Event management",
+      "News publishing",
+      "Activity gallery",
+      "Organization information",
+    ],
+    overview:
+      "SEDO gives a nonprofit organization a professional digital presence and supports its recurring membership model and organizational communications.",
+    implemented: [
+      "Developed the public-facing React website.",
+      "Built organization-oriented functionality with Laravel.",
+      "Integrated MySQL database services.",
+      "Implemented digital support for membership subscriptions.",
+      "Organized events, news and gallery content.",
+    ],
+    screenshots: 0,
+    repo: null,
+    featured: false,
+  },
+
+  // 06 — Smart Restaurant
+  placeholder(
+    "smart-restaurant",
+    "06",
+    "Smart Restaurant"
+  ),
+
+  // 07 — Paparazi
+  {
+    id: "paparazi",
+    index: "07",
+    title: "Paparazi",
+    org: "Paparazi Films",
+    category: "web",
+    categories: ["web"],
+    status: "Completed",
+    statusTone: "cyan",
+    statusNote: "Completed",
+    summary:
+      "A Next.js landing page independently designed and developed for a friend's creative film studio.",
+    stack: ["Next.js"],
+    features: [
+      "Studio landing page",
+      "UI/UX design",
+      "Responsive website layout",
+      "Frontend implementation",
+      "Creative brand presentation",
+    ],
+    overview:
+      "Paparazi establishes an online presence for a creative studio through a dedicated landing page that introduces the brand and provides a professional entry point for visitors.",
+    implemented: [
+      "Handled the complete project independently.",
+      "Designed the UI and page structure.",
+      "Implemented the website in Next.js.",
+      "Delivered the public creative studio landing page.",
+    ],
+    screenshots: 0,
+    repo: null,
+    live: "https://paparazi-one.vercel.app/",
+    featured: true,
+  },
+
+  // 08 — Inventory Management
+  {
+    id: "inventory-management",
+    index: "08",
+    title: "Inventory Management System",
+    org: "BPO client engagement",
+    category: "web",
+    categories: ["web"],
+    status: "Completion status to be confirmed",
+    statusTone: "amber",
+    statusNote: "Full-stack",
+    summary:
+      "An independently developed full-stack inventory application for rack and stock management in a BPO company client context.",
+    stack: ["React", "Node.js", "Express.js", "PostgreSQL"],
+    features: [
+      "Rack management",
+      "Storage rack organization",
+      "Stock management",
+      "Inventory updates",
+      "Frontend development",
+      "Backend and database integration",
+    ],
+    overview:
+      "This application digitizes rack and stock management for a BPO company's client. I independently developed the frontend, backend and PostgreSQL integration.",
+    implemented: [
+      "Built rack and storage organization workflows.",
+      "Built stock information and inventory update functionality.",
+      "Implemented the React frontend.",
+      "Integrated the Node.js and Express.js backend.",
+      "Integrated PostgreSQL for inventory records.",
+    ],
+    screenshots: 0,
+    repo: null,
+    featured: false,
+  },
+
+  // 09 — Portfolio
+  {
+    id: "portfolio",
+    index: "09",
+    title: "Personal Portfolio",
+    org: "Faham Fahim",
+    category: "web",
+    categories: ["web"],
+    status: "In development",
+    statusTone: "amber",
+    statusNote: "Active",
+    summary:
+      "A professional portfolio presenting software engineering, cybersecurity, entrepreneurship and technical work.",
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    features: [
+      "Professional project case studies",
+      "Cybersecurity portfolio",
+      "Software engineering experience",
+      "Skills and credentials",
+      "Dark visual interface",
+      "Responsive presentation",
+    ],
+    overview:
+      "This portfolio presents my professional identity, project work, technical skills and business experience through a structured dark-themed interface.",
+    implemented: [
+      "Built the portfolio interface with React, TypeScript and Vite.",
+      "Added project index and project detail views.",
+      "Structured sections for skills, experience, credentials and contact.",
+    ],
+    planned: [
+      "Confirm final domain and deployment details.",
+      "Add final project evidence and screenshots.",
+    ],
+    screenshots: 0,
+    repo: "https://github.com/fahamfhm/Portfolio_faham",
+  },
+
+  // 10 — DCreate
+  {
+    id: "dcreate",
+    index: "10",
+    title: "DCreate",
+    org: "Co-Founder",
+    category: "web",
+    categories: ["web"],
+    status: "Operating SME",
+    statusTone: "indigo",
+    statusNote: "Co-Founder",
+    summary:
+      "A software development SME co-founded to deliver websites, applications and software engineering services.",
+    stack: ["Web Development", "Application Development", "Software Engineering"],
+    features: [
+      "Website development",
+      "Web application development",
+      "Business digital solutions",
+      "Client software delivery",
+      "Software engineering services",
+      "Collaborative business website",
+    ],
+    overview:
+      "DCreate is a software development SME I co-founded with another founder. The business delivers digital solutions for web, application and software engineering requirements.",
+    implemented: [
+      "Co-founded the software development SME.",
+      "Collaborated on design and development of the business website.",
+      "Participated in software development and client delivery activities.",
+    ],
+    screenshots: 0,
+    repo: null,
+    live: "https://www.dcreate.cc/",
+  },
+
+  // 11 — Globus Groups
+  {
+    id: "globus-groups",
+    index: "11",
+    title: "Globus Groups",
+    org: "Client project by DCreate",
+    category: "web",
+    categories: ["web"],
+    status: "Completion status to be confirmed",
+    statusTone: "amber",
+    statusNote: "Client project",
+    summary:
+      "A full-stack business website delivered under DCreate to present an organization's services, products and franchise partners.",
+    stack: ["React", "Node.js", "Express.js", "PostgreSQL"],
+    features: [
+      "Business landing page",
+      "Services showcase",
+      "Product showcase",
+      "Franchise partner presentation",
+      "Full-stack website",
+      "Client collaboration",
+    ],
+    overview:
+      "Globus Groups was a DCreate client engagement that created a centralized public business presentation platform. The original project identity remains even though the client's business name has changed.",
+    implemented: [
+      "Collaborated with the DCreate founder on website design and development.",
+      "Built public business information and showcase sections.",
+      "Presented services, products and franchise partners.",
+      "Delivered the project as a full-stack client website.",
+    ],
+    screenshots: 0,
+    repo: "https://github.com/DCreates/Globus-Final",
+  },
+
+  // 12 — Unique Tanery
+  {
+    id: "unique-tanery",
+    index: "12",
+    title: "Unique Tanery",
+    org: "Client project by DCreate",
+    category: "web",
+    categories: ["web"],
+    status: "Completion status to be confirmed",
+    statusTone: "amber",
+    statusNote: "Client project",
+    summary:
+      "A handmade leather products business website with product presentation, e-commerce and integrated payment functionality.",
+    stack: ["Next.js", "Node.js", "Express.js", "PostgreSQL"],
+    features: [
+      "Business landing page",
+      "Handmade product showcase",
+      "E-commerce storefront",
+      "Online purchasing",
+      "Payment integration",
+      "PostgreSQL backend",
+    ],
+    overview:
+      "Unique Tanery is a DCreate client platform for a handmade leather products business, combining brand presentation and online commerce with payment support.",
+    implemented: [
+      "Built the overall client platform under DCreate.",
+      "Combined public business presentation with product showcasing.",
+      "Added e-commerce and integrated payment capabilities.",
+      "Used Next.js, Node.js, Express.js and PostgreSQL.",
+    ],
+    screenshots: 0,
+    repo: null,
+    live: "https://uniquetanery.lk/",
+    featured: true,
+  },
+
+  // 13 — Mini SOC SIEM
+  {
+    id: "mini-soc-siem",
+    index: "13",
+    title: "Mini SOC – SIEM",
+    category: "cybersecurity",
+    categories: ["cybersecurity", "network"],
+    status: "Active practical project",
+    statusTone: "cyan",
+    statusNote: "Active",
+    summary:
+      "A virtualised security monitoring environment built to understand how a SOC collects, monitors and investigates endpoint security events.",
+    stack: [
+      "VMware Workstation",
+      "Ubuntu Server",
+      "Windows 11",
+      "Wazuh SIEM",
+      "Sysmon",
+      "Windows Event Logs",
+    ],
+    features: [
+      "Wazuh deployed on Ubuntu Server",
+      "Windows endpoint monitoring integration",
+      "Sysmon configured for Windows telemetry",
+      "Windows event collection forwarded to Wazuh",
+      "Centralised security alert review",
+      "Security event investigation practice",
+      "File Integrity Monitoring",
+      "Custom detection rule development",
+    ],
+    overview:
+      "This lab reproduces the core structure of a small security operations centre. Endpoints generate telemetry, agents forward events, and a central platform processes and presents them for investigation. The goal is understanding the monitoring pipeline end to end.",
+    implemented: [
+      "Deployed Wazuh on an Ubuntu Server virtual machine.",
+      "Integrated a Windows 11 endpoint for monitoring.",
+      "Configured Sysmon to produce detailed Windows telemetry.",
+      "Connected Windows event collection to Wazuh.",
+      "Investigated failed login events.",
+      "Explored process creation and termination monitoring.",
+      "Examined centralised security alerts.",
+      "Practised basic security event investigation.",
+    ],
+    workflow: [
+      {
+        step: "01 · Generate",
+        detail:
+          "Activity happens on the Windows endpoint, including logons and process creation.",
+      },
+      {
+        step: "02 · Collect",
+        detail:
+          "Sysmon and Windows Event Logs record activity as structured events.",
+      },
+      {
+        step: "03 · Forward",
+        detail:
+          "The Wazuh agent forwards events to the Ubuntu Server manager.",
+      },
+      {
+        step: "04 · Normalise",
+        detail:
+          "Wazuh decodes and indexes events for centralised searching.",
+      },
+      {
+        step: "05 · Detect",
+        detail:
+          "Detection rules identify patterns such as repeated failed authentication attempts.",
+      },
+      {
+        step: "06 · Investigate",
+        detail:
+          "Events are examined using host, user, process and related context.",
+      },
+    ],
+    lessons: [
+      "Telemetry quality directly affects investigation quality.",
+      "SIEM platforms depend on effective detection rules and analyst investigation.",
+      "Centralised monitoring helps understand event normalisation.",
+      "Failed-login investigation is a starting point for security monitoring.",
+    ],
+    diagram: "soc",
+    screenshots: 4,
+    repo: null,
+    featured: true,
+  },
+
+  // 14 — ATM Security Monitoring
+  {
+    id: "atm-security-monitoring",
+    index: "14",
+    title: "ATM Security Monitoring System",
+    category: "cybersecurity",
+    categories: ["cybersecurity", "iot", "network"],
+    status: "Details to be added",
+    statusTone: "muted",
+    statusNote: "Documentation pending",
+    summary:
+      "A dedicated ATM security monitoring project. Technical scope, architecture and implementation details are yet to be documented.",
+    stack: [],
+    features: [],
+    overview:
+      "This project is maintained separately from Mini SOC – SIEM. Its monitoring objectives, ATM environment, security architecture, detection capabilities and implementation details will be documented once confirmed.",
+    planned: [
+      "Document project objectives and security requirements.",
+      "Define the ATM monitoring architecture.",
+      "Document monitoring components and technologies.",
+      "Add verified implementation details and screenshots.",
     ],
     screenshots: 0,
     repo: null,
   },
 ];
-
-export const categoryLabels: Record<Category, string> = {
-  cybersecurity: "Cybersecurity",
-  software: "Software Engineering",
-  network: "Network Technology",
-};

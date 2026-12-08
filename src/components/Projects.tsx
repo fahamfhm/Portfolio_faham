@@ -5,19 +5,21 @@ import useScrollProgressIndex from "@/hooks/useScrollProgressIndex";
 
 interface ProjectsProps {
   onOpen: (id: string) => void;
+  onViewAll: () => void;
 }
 
-export default function Projects({ onOpen }: ProjectsProps) {
-  const defaultIndex = projects.findIndex((project) => project.featured);
-  const fallbackIndex = defaultIndex >= 0 ? defaultIndex : 0;
+export default function Projects({ onOpen, onViewAll }: ProjectsProps) {
+  const featuredProjects = projects.filter((project) => project.featured);
+  const fallbackIndex = 0;
   const { stageRef, stickyRef, activeIndex, navigateToIndex } =
-    useScrollProgressIndex(projects.length);
+    useScrollProgressIndex(featuredProjects.length);
   const selectedIndex = activeIndex ?? fallbackIndex;
-  const selectedProject = projects[selectedIndex] ?? projects[0];
+  const selectedProject = featuredProjects[selectedIndex] ?? featuredProjects[0];
 
   const moveSelection = (step: number) => {
-    if (projects.length < 2) return;
-    const nextIndex = (selectedIndex + step + projects.length) % projects.length;
+    if (featuredProjects.length < 2) return;
+    const nextIndex =
+      (selectedIndex + step + featuredProjects.length) % featuredProjects.length;
     navigateToIndex(nextIndex);
   };
 
@@ -27,7 +29,7 @@ export default function Projects({ onOpen }: ProjectsProps) {
         <SectionHead
           index="04"
           titleId="projects-title"
-          kicker={`Projects — ${String(projects.length).padStart(2, "0")} entries`}
+          kicker={`Selected projects — ${String(featuredProjects.length).padStart(2, "0")} entries`}
           title="Work that shows how I think"
           epigraph="Each entry states its real status: active, planned, learning or in progress. Nothing here is dressed up as deployed."
         />
@@ -36,7 +38,7 @@ export default function Projects({ onOpen }: ProjectsProps) {
           <div
             className="scroll-index-stage"
             ref={stageRef}
-            style={{ "--scroll-item-count": projects.length } as React.CSSProperties}
+            style={{ "--scroll-item-count": featuredProjects.length } as React.CSSProperties}
           >
             <div className="scroll-index-sticky" ref={stickyRef}>
               <div
@@ -54,7 +56,7 @@ export default function Projects({ onOpen }: ProjectsProps) {
                   <div className="project-visual-content">
                     <div className="project-visual-top">
                       <span>Faham Fahim / Selected work</span>
-                      <span>{selectedProject.index} — {String(projects.length).padStart(2, "0")}</span>
+                      <span>{selectedProject.index} — {String(featuredProjects.length).padStart(2, "0")}</span>
                     </div>
                     <span className="project-visual-index">{selectedProject.index}</span>
                     <div className="project-visual-title">
@@ -80,7 +82,7 @@ export default function Projects({ onOpen }: ProjectsProps) {
                     </span>
                     <span className="project-showcase-count">
                       {String(selectedIndex + 1).padStart(2, "0")} /{" "}
-                      {String(projects.length).padStart(2, "0")}
+                      {String(featuredProjects.length).padStart(2, "0")}
                     </span>
                   </div>
 
@@ -112,12 +114,12 @@ export default function Projects({ onOpen }: ProjectsProps) {
                       className="project-showcase-arrow"
                       aria-label="Previous project"
                       onClick={() => moveSelection(-1)}
-                      disabled={projects.length < 2}
+                      disabled={featuredProjects.length < 2}
                     >
                       <ArrowLeft size={17} aria-hidden="true" />
                     </button>
                     <div className="project-showcase-pages" role="group" aria-label="Choose a featured project">
-                      {projects.map((project, index) => (
+                      {featuredProjects.map((project, index) => (
                         <button
                           type="button"
                           key={project.id}
@@ -135,11 +137,19 @@ export default function Projects({ onOpen }: ProjectsProps) {
                       className="project-showcase-arrow"
                       aria-label="Next project"
                       onClick={() => moveSelection(1)}
-                      disabled={projects.length < 2}
+                      disabled={featuredProjects.length < 2}
                     >
                       <ArrowRight size={17} aria-hidden="true" />
                     </button>
                   </div>
+                  <button
+                    type="button"
+                    className="project-showcase-view-all"
+                    onClick={onViewAll}
+                  >
+                    View all projects
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </button>
                 </div>
               </div>
             </div>

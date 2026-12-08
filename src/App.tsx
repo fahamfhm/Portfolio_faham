@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import About from "@/components/About";
+import AllProjects from "@/components/AllProjects";
 import BackToTop from "@/components/BackToTop";
 import Certifications from "@/components/Certifications";
 import Contact from "@/components/Contact";
@@ -20,6 +21,7 @@ import { useReveal } from "@/hooks/useReveal";
 import { useScrollState } from "@/hooks/useScrollState";
 
 const HASH_RE = /^#\/project\/(.+)$/;
+const ALL_PROJECTS_HASH = "#/projects/all";
 const THEME_STORAGE_KEY = "portfolio-theme";
 
 export default function App() {
@@ -33,6 +35,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [detailId, setDetailId] = useState<string | null>(null);
+  const [allProjectsOpen, setAllProjectsOpen] = useState(false);
   const pushed = useRef(false);
   const finishLoading = useCallback(() => setLoading(false), []);
 
@@ -45,6 +48,7 @@ export default function App() {
     const sync = () => {
       const match = HASH_RE.exec(window.location.hash);
       setDetailId(match ? match[1] : null);
+      setAllProjectsOpen(window.location.hash === ALL_PROJECTS_HASH);
       if (!match) pushed.current = false;
     };
     sync();
@@ -91,8 +95,21 @@ export default function App() {
     }
   }, []);
 
+  const openAllProjects = useCallback(() => {
+    window.history.pushState({ allProjects: true }, "", ALL_PROJECTS_HASH);
+    pushed.current = true;
+    setAllProjectsOpen(true);
+    setDetailId(null);
+  }, []);
+
+  const closeAllProjects = useCallback(() => {
+    window.history.pushState(null, "", "#projects");
+    pushed.current = false;
+    setAllProjectsOpen(false);
+  }, []);
+
   const activeProject = detailId ? (projects.find((p) => p.id === detailId) ?? null) : null;
-  const dialogOpen = menuOpen || Boolean(activeProject);
+  const dialogOpen = menuOpen || Boolean(activeProject) || allProjectsOpen;
 
   useEffect(() => {
     document.body.classList.toggle("is-locked", dialogOpen);
@@ -118,13 +135,19 @@ export default function App() {
       />
 
       <main id="main-content">
-        <Hero />
-        <About />
-        <WorkCredentials />
-        <Skills />
-        <Projects onOpen={open} />
-        <Certifications />
-        <Contact theme={theme} />
+        {allProjectsOpen ? (
+          <AllProjects onClose={closeAllProjects} onOpen={open} />
+        ) : (
+          <>
+            <Hero />
+            <About />
+            <WorkCredentials />
+            <Skills />
+            <Projects onOpen={open} onViewAll={openAllProjects} />
+            <Certifications />
+            <Contact theme={theme} />
+          </>
+        )}
       </main>
 
       <Footer />
