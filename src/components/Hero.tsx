@@ -1,5 +1,18 @@
-import { useEffect, useState } from "react";
-import { ArrowRight, FileText, X } from "lucide-react";
+import { useState } from "react";
+import {
+  Activity,
+  ArrowRight,
+  Cloud,
+  Code2,
+  Database,
+  FileText,
+  Network,
+  Rocket,
+  Server,
+  ShieldCheck,
+  Terminal,
+  X,
+} from "lucide-react";
 import {
   FaDiscord,
   FaFacebookF,
@@ -45,139 +58,30 @@ const socialProfiles: SocialProfile[] = [
   { id: "whatsapp", label: "WhatsApp", Icon: FaWhatsapp, href: "https://wa.me/94771692525" },
 ];
 
-type TerminalSegment = {
-  kind: "command" | "name" | "label" | "value";
-  text: string;
-};
-
-const terminalFields = [
-  { label: "focus", value: profile.positioning[0] },
-  { label: "study", value: profile.positioning[1] },
-  { label: "location", value: profile.location },
+const heroSpecialties = [
+  { label: "Cybersecurity", Icon: ShieldCheck },
+  { label: "Threat Monitoring", Icon: Activity },
+  { label: "IT Infrastructure", Icon: Server },
+  { label: "Product Builder", Icon: Rocket },
 ];
 
-const terminalSegments: TerminalSegment[] = [
-  { kind: "command", text: "whoami" },
-  { kind: "name", text: profile.name },
-  { kind: "command", text: "cat profile.txt" },
-  ...terminalFields.flatMap(({ label, value }) => [
-    { kind: "label" as const, text: label },
-    { kind: "value" as const, text: value },
-  ]),
+const heroTechIcons = [
+  { id: "shield", Icon: ShieldCheck },
+  { id: "activity", Icon: Activity },
+  { id: "network", Icon: Network },
+  { id: "server", Icon: Server },
+  { id: "cloud", Icon: Cloud },
+  { id: "database", Icon: Database },
+  { id: "terminal", Icon: Terminal },
+  { id: "code", Icon: Code2 },
 ];
 
 export default function Hero() {
   const [cvNote, setCvNote] = useState(false);
   const [socialStatus, setSocialStatus] = useState("");
-  const [typedTerminal, setTypedTerminal] = useState(() => terminalSegments.map(() => ""));
-  const [activeTerminalSegment, setActiveTerminalSegment] = useState(0);
   const taglineLines = profile.tagline.match(/[^.]+\.?/g)?.map((line) => line.trim()) ?? [
     profile.tagline,
   ];
-
-  useEffect(() => {
-    const fullTranscript = terminalSegments.map(({ text }) => text);
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    if (motionPreference.matches) {
-      setTypedTerminal(fullTranscript);
-      setActiveTerminalSegment(-1);
-      return;
-    }
-
-    let segmentIndex = 0;
-    let characterIndex = 0;
-    let timerId = 0;
-    let cancelled = false;
-
-    let typeNextCharacter = () => {};
-    const erasePreviousCharacter = () => {
-      if (cancelled) return;
-
-      const segment = terminalSegments[segmentIndex];
-      if (characterIndex > 0) {
-        characterIndex -= 1;
-        const currentSegmentIndex = segmentIndex;
-        const visibleText = segment.text.slice(0, characterIndex);
-        setTypedTerminal((current) => {
-          const next = [...current];
-          next[currentSegmentIndex] = visibleText;
-          return next;
-        });
-        timerId = window.setTimeout(erasePreviousCharacter, 18);
-        return;
-      }
-
-      segmentIndex -= 1;
-      if (segmentIndex < 0) {
-        segmentIndex = 0;
-        characterIndex = 0;
-        setActiveTerminalSegment(0);
-        timerId = window.setTimeout(typeNextCharacter, 700);
-        return;
-      }
-
-      characterIndex = terminalSegments[segmentIndex].text.length;
-      setActiveTerminalSegment(segmentIndex);
-      timerId = window.setTimeout(erasePreviousCharacter, 60);
-    };
-
-    typeNextCharacter = () => {
-      if (cancelled) return;
-
-      if (segmentIndex >= terminalSegments.length) {
-        const lastSegmentIndex = terminalSegments.length - 1;
-        setActiveTerminalSegment(-1);
-        segmentIndex = lastSegmentIndex;
-        characterIndex = terminalSegments[lastSegmentIndex].text.length;
-        timerId = window.setTimeout(() => {
-          if (cancelled) return;
-          setActiveTerminalSegment(lastSegmentIndex);
-          erasePreviousCharacter();
-        }, 1800);
-        return;
-      }
-
-      const segment = terminalSegments[segmentIndex];
-      if (characterIndex < segment.text.length) {
-        characterIndex += 1;
-        const currentSegmentIndex = segmentIndex;
-        const visibleText = segment.text.slice(0, characterIndex);
-        setTypedTerminal((current) => {
-          const next = [...current];
-          next[currentSegmentIndex] = visibleText;
-          return next;
-        });
-        timerId = window.setTimeout(typeNextCharacter, 34);
-        return;
-      }
-
-      segmentIndex += 1;
-      characterIndex = 0;
-      if (segmentIndex < terminalSegments.length) {
-        setActiveTerminalSegment(segmentIndex);
-      }
-      const pause = terminalSegments[segmentIndex - 1].kind === "command" ? 280 : 120;
-      timerId = window.setTimeout(typeNextCharacter, pause);
-    };
-
-    const finishImmediately = (event: MediaQueryListEvent) => {
-      if (!event.matches) return;
-      cancelled = true;
-      window.clearTimeout(timerId);
-      setTypedTerminal(fullTranscript);
-      setActiveTerminalSegment(-1);
-    };
-
-    motionPreference.addEventListener("change", finishImmediately);
-    timerId = window.setTimeout(typeNextCharacter, 1600);
-
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timerId);
-      motionPreference.removeEventListener("change", finishImmediately);
-    };
-  }, []);
 
   const copyDiscord = async () => {
     if (!navigator.clipboard?.writeText) {
@@ -205,10 +109,15 @@ export default function Hero() {
       <div className="wrap hero-inner">
         <div className="hero-lower">
           <div className="hero-copy">
+            <p className="hero-kicker">
+              <span aria-hidden="true" />
+              Cybersecurity <span className="hero-kicker-divider">/</span> Network Technology
+            </p>
+
             <h1 className="hero-title" id="hero-title">
               {taglineLines.map((line, index) => (
                 <span
-                  className={`hero-title-line${index === 1 ? " is-outline" : ""}`}
+                  className={`hero-title-line${index === 1 ? " is-gradient" : ""}`}
                   key={line}
                 >
                   {line}
@@ -217,14 +126,27 @@ export default function Hero() {
             </h1>
 
             <p className="hero-greeting">
-              Hello, I’m <span>{profile.name}</span>
+              Hello, I’m <span>{profile.name}</span>.
             </p>
 
-            <p className="hero-intro">{profile.intro}</p>
+            <p className="hero-intro">
+              A Network Technology undergraduate and cybersecurity enthusiast, passionate about
+              building secure, scalable and innovative solutions — from robust security systems to
+              real-world software products.
+            </p>
+
+            <ul className="hero-specialties" aria-label="Specializations">
+              {heroSpecialties.map(({ label, Icon }) => (
+                <li className="hero-specialty" key={label}>
+                  <Icon size={15} aria-hidden="true" />
+                  {label}
+                </li>
+              ))}
+            </ul>
 
             <div className="hero-actions">
               <a className="btn btn-primary" href="#projects">
-                Explore my work
+                Explore My Projects
                 <ArrowRight size={15} aria-hidden="true" />
               </a>
 
@@ -257,92 +179,77 @@ export default function Hero() {
             ) : null}
           </div>
 
-          <aside className="hero-side" aria-label="Profile and social links">
-            <div className="hero-terminal" role="group" aria-label="Profile terminal">
-              <div className="hero-terminal-bar">
-                <div className="hero-terminal-lights" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <span className="hero-terminal-title">faham@portfolio: ~</span>
-                <span className="hero-terminal-live">
-                  <span aria-hidden="true" />
-                  PROFILE
-                </span>
-              </div>
+          <aside className="hero-side" aria-label="Digital globe and social profiles">
+            <div className="hero-visual" aria-hidden="true">
+              <svg className="hero-globe-svg" viewBox="0 0 640 560" fill="none">
+                <defs>
+                  <radialGradient id="globe-surface" cx="40%" cy="34%" r="70%">
+                    <stop offset="0%" stopColor="#124e82" stopOpacity=".95" />
+                    <stop offset="65%" stopColor="#071b38" stopOpacity=".94" />
+                    <stop offset="100%" stopColor="#050b1b" stopOpacity=".98" />
+                  </radialGradient>
+                  <clipPath id="globe-clip">
+                    <circle cx="320" cy="252" r="158" />
+                  </clipPath>
+                  <filter id="globe-glow" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="9" />
+                  </filter>
+                </defs>
 
-              <div className="hero-terminal-body" aria-hidden="true">
-                <p className="hero-terminal-command">
-                  <span>$</span>{" "}
-                  <span className={activeTerminalSegment === 0 ? "hero-terminal-cursor" : ""}>
-                    {typedTerminal[0]}
+                <ellipse className="hero-globe-orbit" cx="320" cy="252" rx="246" ry="80" />
+                <ellipse
+                  className="hero-globe-orbit hero-globe-orbit--tilted"
+                  cx="320"
+                  cy="252"
+                  rx="246"
+                  ry="80"
+                />
+                <circle className="hero-globe-halo" cx="320" cy="252" r="171" filter="url(#globe-glow)" />
+                <circle className="hero-globe-edge" cx="320" cy="252" r="161" />
+                <circle cx="320" cy="252" r="158" fill="url(#globe-surface)" />
+
+                <g clipPath="url(#globe-clip)">
+                  <ellipse className="hero-globe-grid" cx="320" cy="252" rx="104" ry="158" />
+                  <ellipse className="hero-globe-grid" cx="320" cy="252" rx="48" ry="158" />
+                  <ellipse className="hero-globe-grid" cx="320" cy="252" rx="158" ry="56" />
+                  <ellipse className="hero-globe-grid" cx="320" cy="252" rx="158" ry="108" />
+                  <path
+                    className="hero-globe-continent"
+                    d="m209 176 18-21 34 8 15 18-15 18-24-4-9 19-25-8-10-19 16-11Zm91 22 17-17 33 4 20 17-10 18-24-4-11 20-21-9-18-12 14-17Zm19 47 24 4 15 23-10 35-20 27-16-16-3-31-16-22 8-18 18-2Zm86-60 24-9 24 15-2 22-26 8-17-12 1-24Z"
+                  />
+                  <path className="hero-globe-network" d="m216 169 44 14 66 13 61 33 45 45m-174-91-25 51 43 23 37-18 35 38 49-3m-121-17-10 44 34 29 44-28 37-45" />
+                  <g className="hero-globe-nodes">
+                    <circle cx="216" cy="169" r="4" />
+                    <circle cx="260" cy="183" r="4" />
+                    <circle cx="326" cy="196" r="4" />
+                    <circle cx="387" cy="229" r="4" />
+                    <circle cx="432" cy="274" r="4" />
+                    <circle cx="235" cy="220" r="4" />
+                    <circle cx="278" cy="243" r="4" />
+                    <circle cx="315" cy="225" r="4" />
+                    <circle cx="350" cy="263" r="4" />
+                    <circle cx="399" cy="260" r="4" />
+                    <circle cx="268" cy="307" r="4" />
+                    <circle cx="302" cy="336" r="4" />
+                    <circle cx="346" cy="308" r="4" />
+                  </g>
+                </g>
+
+                <circle className="hero-globe-orbit-point" cx="77" cy="252" r="5" />
+                <circle className="hero-globe-orbit-point hero-globe-orbit-point--violet" cx="563" cy="252" r="5" />
+                <circle className="hero-globe-orbit-point" cx="438" cy="53" r="4" />
+                <circle className="hero-globe-orbit-point hero-globe-orbit-point--violet" cx="198" cy="455" r="4" />
+              </svg>
+
+              <div className="hero-tech-icons">
+                {heroTechIcons.map(({ id, Icon }) => (
+                  <span className={`hero-tech-icon hero-tech-icon--${id}`} key={id}>
+                    <Icon size={20} strokeWidth={1.7} />
                   </span>
-                </p>
-                {typedTerminal[1] || activeTerminalSegment === 1 ? (
-                  <p className="hero-terminal-name">
-                    <span className={activeTerminalSegment === 1 ? "hero-terminal-cursor" : ""}>
-                      {typedTerminal[1]}
-                    </span>
-                  </p>
-                ) : null}
-
-                {typedTerminal[2] || activeTerminalSegment === 2 ? (
-                  <p className="hero-terminal-command">
-                    <span>$</span>{" "}
-                    <span className={activeTerminalSegment === 2 ? "hero-terminal-cursor" : ""}>
-                      {typedTerminal[2]}
-                    </span>
-                  </p>
-                ) : null}
-
-                {terminalFields.some((_, index) => {
-                  const labelIndex = 3 + index * 2;
-                  return (
-                    typedTerminal[labelIndex] ||
-                    typedTerminal[labelIndex + 1] ||
-                    activeTerminalSegment >= labelIndex
-                  );
-                }) ? (
-                  <dl className="hero-terminal-data">
-                    {terminalFields.map(({ label }, index) => {
-                      const labelIndex = 3 + index * 2;
-                      const valueIndex = labelIndex + 1;
-                      if (!typedTerminal[labelIndex] && activeTerminalSegment < labelIndex) {
-                        return null;
-                      }
-
-                      return (
-                        <div key={label}>
-                          <dt>
-                            <span
-                              className={
-                                activeTerminalSegment === labelIndex ? "hero-terminal-cursor" : ""
-                              }
-                            >
-                              {typedTerminal[labelIndex]}
-                            </span>
-                          </dt>
-                          <dd>
-                            <span
-                              className={
-                                activeTerminalSegment === valueIndex
-                                  ? "hero-terminal-cursor"
-                                  : ""
-                              }
-                            >
-                              {typedTerminal[valueIndex]}
-                            </span>
-                          </dd>
-                        </div>
-                      );
-                    })}
-                  </dl>
-                ) : null}
+                ))}
               </div>
-              <p className="visually-hidden">
-                Terminal profile: {profile.name}. Focus: {profile.positioning[0]}. Study:{" "}
-                {profile.positioning[1]}. Location: {profile.location}.
+              <p className="hero-identity">
+                DREAM<span>.</span> DEVELOP<span>.</span> SECURE.
               </p>
             </div>
 
@@ -378,6 +285,7 @@ export default function Hero() {
               {socialStatus}
             </p>
           </aside>
+
         </div>
       </div>
     </section>

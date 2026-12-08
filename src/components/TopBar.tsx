@@ -8,7 +8,8 @@ interface TopBarProps {
   onOpenMenu: () => void;
 }
 
-const primary = nav.filter((n) => n.id !== "home" && n.id !== "contact");
+const primaryOrder = ["home", "projects", "skills", "work-credentials", "about"];
+const primary = primaryOrder.flatMap((id) => nav.filter((item) => item.id === id));
 
 export default function TopBar({ active, stuck, menuOpen, onOpenMenu }: TopBarProps) {
   return (

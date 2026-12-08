@@ -41,7 +41,7 @@ export const profile = {
   name: "Faham Fahim",
   first: "FAHAM",
   last: "FAHIM",
-  tagline: "Securing Technology. Engineering Solutions. Building the Future.",
+  tagline: "Securing Systems. Engineering Solutions. Building What's Next.",
   intro:
     "I'm an ICT undergraduate specializing in Network Technology, passionate about cybersecurity, network security, and software engineering. I enjoy exploring how systems work, understanding security threats, and building practical technology solutions.",
   positioning: [
