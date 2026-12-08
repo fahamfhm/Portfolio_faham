@@ -103,13 +103,17 @@ export default function App() {
   }, []);
 
   const closeAllProjects = useCallback(() => {
-    window.history.pushState(null, "", "#projects");
-    pushed.current = false;
-    setAllProjectsOpen(false);
+    if (window.history.state?.allProjects) {
+      window.history.back();
+    } else {
+      window.history.replaceState(null, "", "#projects");
+      setAllProjectsOpen(false);
+      pushed.current = false;
+    }
   }, []);
 
   const activeProject = detailId ? (projects.find((p) => p.id === detailId) ?? null) : null;
-  const dialogOpen = menuOpen || Boolean(activeProject) || allProjectsOpen;
+  const dialogOpen = menuOpen || Boolean(activeProject);
 
   useEffect(() => {
     document.body.classList.toggle("is-locked", dialogOpen);
