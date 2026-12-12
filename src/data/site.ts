@@ -68,7 +68,7 @@ export interface EducationEntry {
 export const educationHistory: EducationEntry[] = [
   {
     period: "2026 — Present",
-    qualification: "Bachelor of Bussiness Administration (BBA)",
+    qualification: "Bachelor of Business Administration (BBA)",
     institution: "University of the People",
     logo: universityOfPeopleLogo,
   },

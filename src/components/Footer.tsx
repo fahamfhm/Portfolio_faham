@@ -5,20 +5,20 @@ export default function Footer() {
     <footer className="footer">
       <div className="wrap">
         <div className="footer-grid">
-          <div>
+          <div className="footer-intro">
             <p className="footer-name">Faham Fahim</p>
-            <p className="epigraph" style={{ marginTop: 12 }}>
+            <p className="epigraph footer-tagline">
               Securing Technology. Engineering Solutions. Building the Future.
             </p>
-            <p className="mono-sm" style={{ marginTop: 18 }}>
+            <p className="mono-sm footer-positioning">
               Cybersecurity enthusiast · Network technology undergraduate · Software engineer ·
               Technology entrepreneur
             </p>
           </div>
 
-          <div>
+          <div className="footer-column">
             <h4>Sections</h4>
-            <nav aria-label="Footer sections">
+            <nav className="footer-section-nav" aria-label="Footer sections">
               {nav.slice(1).map((item) => (
                 <a className="footer-link" href={`#${item.id}`} key={item.id}>
                   {item.label}
@@ -27,7 +27,7 @@ export default function Footer() {
             </nav>
           </div>
 
-          <div>
+          <div className="footer-column footer-presence">
             <h4>Presence</h4>
             {contact.channels
               .filter((channel) => channel.id !== "location")

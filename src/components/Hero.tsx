@@ -11,7 +11,6 @@ import {
   Server,
   ShieldCheck,
   Terminal,
-  X,
 } from "lucide-react";
 import {
   FaDiscord,
@@ -75,7 +74,6 @@ const heroTechIcons = [
 ];
 
 export default function Hero() {
-  const [cvNote, setCvNote] = useState(false);
   const [socialStatus, setSocialStatus] = useState("");
   const taglineLines = profile.tagline.match(/[^.]+\.?/g)?.map((line) => line.trim()) ?? [
     profile.tagline,
@@ -226,17 +224,13 @@ export default function Hero() {
                 Explore My Projects
                 <ArrowRight size={15} aria-hidden="true" />
               </a>
-
-              <button
-                type="button"
+              <a
                 className="btn btn-quiet"
-                aria-disabled="true"
-                aria-expanded={cvNote}
-                onClick={() => setCvNote((v) => !v)}
+                href="mailto:fahamfahim2003@gmail.com?subject=CV%20Request&body=Hello%20Faham%2C%20could%20you%20please%20share%20your%20CV%3F"
               >
                 <FileText size={15} aria-hidden="true" />
-                Download CV
-              </button>
+                Request CV
+              </a>
             </div>
 
             <div className="hero-social-group">
@@ -273,22 +267,6 @@ export default function Hero() {
               </p>
             </div>
           </div>
-
-          {cvNote ? (
-            <p className="cv-note hero-cv-note" role="status">
-              No CV file is attached to this build yet — the download would fail. Add{" "}
-              <strong>public/documents/Faham-Fahim-CV.pdf</strong> and this button becomes a real
-              download.{" "}
-              <button
-                type="button"
-                className="pc-open"
-                onClick={() => setCvNote(false)}
-                style={{ color: "var(--cyan)" }}
-              >
-                Dismiss <X size={12} aria-hidden="true" />
-              </button>
-            </p>
-          ) : null}
 
         </div>
       </div>
