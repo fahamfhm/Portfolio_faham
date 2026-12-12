@@ -232,21 +232,25 @@ main {
 
 .topbar-cta {
   display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   margin-left: 10px;
   padding: 9px 16px;
   font-family: var(--f-mono);
   font-size: 0.66rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  border: 1px solid rgba(99, 102, 241, 0.5);
-  background: rgba(99, 102, 241, 0.12);
-  color: #c7d2fe;
+  border: 1px solid #2563eb;
+  background: #2563eb;
+  color: #fff;
   border-radius: 3px;
   transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
 
 .topbar-cta:hover {
-  background: rgba(99, 102, 241, 0.24);
+  border-color: #1d4ed8;
+  background: #1d4ed8;
   color: #fff;
 }
 
@@ -289,7 +293,7 @@ main {
     display: flex;
   }
   .topbar-cta {
-    display: inline-block;
+    display: inline-flex;
   }
   .menu-btn {
     display: none;
@@ -1272,7 +1276,7 @@ main {
 }
 
 :root[data-theme="light"] .topbar-cta {
-  color: #3730a3;
+  color: #fff;
 }
 
 :root[data-theme="light"] .topbar-cta:hover {

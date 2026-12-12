@@ -1,4 +1,4 @@
-import { Menu } from "lucide-react";
+import { Mail, Menu } from "lucide-react";
 import { nav } from "@/data/site";
 
 interface TopBarProps {
@@ -8,7 +8,7 @@ interface TopBarProps {
   onOpenMenu: () => void;
 }
 
-const primaryOrder = ["home", "projects", "skills", "work-credentials", "about"];
+const primaryOrder = ["home", "about", "projects"];
 const primary = primaryOrder.flatMap((id) => nav.filter((item) => item.id === id));
 
 export default function TopBar({ active, stuck, menuOpen, onOpenMenu }: TopBarProps) {
@@ -32,14 +32,14 @@ export default function TopBar({ active, stuck, menuOpen, onOpenMenu }: TopBarPr
           ))}
         </nav>
 
-        <a className="topbar-cta" href="#contact">
+        <a
+          className="topbar-cta"
+          href="#contact"
+          aria-current={active === "contact" ? "true" : undefined}
+        >
           Contact
+          <Mail size={14} aria-hidden="true" />
         </a>
-
-        <span className="topbar-status">
-          <i className="led" aria-hidden="true" />
-          SC-100 · Passed 870/1000
-        </span>
 
         <button
           type="button"
